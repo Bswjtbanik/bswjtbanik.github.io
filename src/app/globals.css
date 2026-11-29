@@ -203,6 +203,16 @@ body {
   animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0s);
 }
+@keyframes device-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.96);
+  }
+}
+.anim-device {
+  animation: device-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
 .anim-reveal {
   animation: reveal-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0s);

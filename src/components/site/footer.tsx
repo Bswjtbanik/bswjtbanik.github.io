@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { C } from "@/components/content/claim";
+import { Container } from "@/components/ui/primitives";
+import { publicProfile } from "@/content/public";
+
+export function Footer({ hasWriting }: { hasWriting: boolean }) {
+  const p = publicProfile();
+  return (
+    <footer className="border-t border-line">
+      <Container className="grid gap-10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="lg:col-span-2">
+          <p className="font-semibold tracking-tight">
+            <C p={p.name} />
+          </p>
+          <p className="mt-1 text-fg-muted">
+            <C p={p.title} />
+          </p>
+          <p className="mt-6 max-w-md text-xs leading-relaxed text-fg-subtle">
+            App screens on this site are illustrative wireframes, not production apps. Engineering examples are
+            original and are not taken from any employer or client codebase.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <ul className="grid gap-2 text-fg-muted">
+            <li><Link className="hover:text-fg" href="/#work">Work</Link></li>
+            <li><Link className="hover:text-fg" href="/lab/">Lab</Link></li>
+            {hasWriting ? <li><Link className="hover:text-fg" href="/writing/">Writing</Link></li> : null}
+            <li><Link className="hover:text-fg" href="/#contact">Contact</Link></li>
+          </ul>
+        </nav>
+        <ul className="grid content-start gap-2 text-fg-muted">
+          {p.github ? <li><a className="hover:text-fg" href={p.github.text}>GitHub</a></li> : null}
+          {p.linkedin ? <li><a className="hover:text-fg" href={p.linkedin.text}>LinkedIn</a></li> : null}
+        </ul>
+      </Container>
+    </footer>
+  );
+}

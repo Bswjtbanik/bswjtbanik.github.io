@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { PreviewBanner } from "@/components/content/claim";
 import { MotionProvider } from "@/components/motion-provider";
+import { Footer } from "@/components/site/footer";
+import { Nav } from "@/components/site/nav";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { profile } from "@/content/profile";
-import { show } from "@/content/visibility";
+import { publicArticles, publicProfile } from "@/content/public";
+import { isContentPreview, show } from "@/content/visibility";
 import "./globals.css";
 
 // All three families are SIL Open Font License; next/font self-hosts them at build time.
@@ -49,6 +53,10 @@ export const viewport: Viewport = {
   ],
 };
 
+const publicName = publicProfile().name?.text;
+const brand = publicName ? publicName.split(/\s+/).map((w) => w[0]).join("") : "Portfolio";
+const hasWriting = publicArticles().length > 0;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -66,7 +74,12 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <Nav brand={brand} hasWriting={hasWriting} />
+          {children}
+          <Footer hasWriting={hasWriting} />
+          {isContentPreview ? <PreviewBanner /> : null}
+        </MotionProvider>
       </body>
     </html>
   );
