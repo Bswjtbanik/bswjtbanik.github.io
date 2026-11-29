@@ -3,7 +3,7 @@
 import { useInView } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tokenColor, tokenizeSwift } from "./swift";
+import { tokenColor, tokenize } from "./swift";
 
 /**
  * Highlighted Swift snippet with an optional "typing" reveal. The full source is always
@@ -16,6 +16,7 @@ export function SwiftCode({
   lineNumbers = true,
   className = "",
   startDelay = 400,
+  language = "swift",
 }: {
   code: string;
   typing?: boolean;
@@ -23,6 +24,7 @@ export function SwiftCode({
   lineNumbers?: boolean;
   className?: string;
   startDelay?: number;
+  language?: "swift" | "yaml";
 }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLPreElement>(null);
@@ -72,7 +74,7 @@ export function SwiftCode({
               ) : null}
               <span className="whitespace-pre">
                 {line !== undefined
-                  ? tokenizeSwift(line).map((t, ti) => (
+                  ? tokenize(line, language).map((t, ti) => (
                       <span key={ti} style={{ color: tokenColor[t.kind] }}>
                         {t.text}
                       </span>

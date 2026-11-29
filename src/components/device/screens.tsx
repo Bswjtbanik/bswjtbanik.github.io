@@ -1,6 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Project } from "@/content/schema";
 
+/** The minimum a device screen needs — safe to pass to client components. */
+export type DeviceProject = { slug: string; domain: Project["domain"]; accent: string; name: string };
+
 /**
  * Original, illustrative wireframes per product domain. They intentionally avoid client
  * logos, real data and real UI — they suggest the *kind* of product, not its implementation.
@@ -542,7 +545,7 @@ export function ProjectScreen({
   variant = 0,
   appearance = "dark",
 }: {
-  project: Project;
+  project: DeviceProject;
   variant?: number;
   appearance?: Appearance;
 }) {

@@ -3,8 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useState } from "react";
-import type { Project } from "@/content/schema";
-import { ProjectScreen, SCREEN_COUNT, screenLabels } from "./screens";
+import { ProjectScreen, SCREEN_COUNT, screenLabels, type DeviceProject } from "./screens";
 
 /** Drag/swipe, arrow keys or the dot controls switch between illustrative screens. */
 export function SwipeableScreens({
@@ -13,7 +12,7 @@ export function SwipeableScreens({
   index: controlled,
   onIndexChange,
 }: {
-  project: Project;
+  project: DeviceProject;
   appearance?: "dark" | "light";
   index?: number;
   onIndexChange?: (i: number) => void;
@@ -33,7 +32,7 @@ export function SwipeableScreens({
       tabIndex={0}
       role="group"
       aria-roledescription="carousel"
-      aria-label={`${project.name.value} illustrative screens. Use left and right arrow keys to switch.`}
+      aria-label={`${project.name} illustrative screens. Use left and right arrow keys to switch.`}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") set(index + 1);
         if (e.key === "ArrowLeft") set(index - 1);
@@ -77,7 +76,7 @@ export function ScreenDots({
   onChange,
   className = "",
 }: {
-  project: Project;
+  project: DeviceProject;
   index: number;
   onChange: (i: number) => void;
   className?: string;

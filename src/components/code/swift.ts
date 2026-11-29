@@ -51,3 +51,23 @@ export const tokenColor: Record<TokenKind, string> = {
   attr: "var(--code-keyword)",
   plain: "var(--code-plain)",
 };
+
+/** Minimal YAML highlighting: comments, keys, strings and scalars. */
+export function tokenizeYaml(src: string): Token[] {
+  const out: Token[] = [];
+  const re = /(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|^(\s*-?\s*)([\w.-]+)(:)|(\b\d+\b)|(\s+)|([^\s#"']+)/gm;
+  for (const m of src.matchAll(re)) {
+    const [, comment, str, indent, key, colon, num, ws, other] = m;
+    if (comment) out.push({ kind: "comment", text: comment });
+    else if (str) out.push({ kind: "string", text: str });
+    else if (key !== undefined) {
+      if (indent) out.push({ kind: "plain", text: indent });
+      out.push({ kind: "keyword", text: key }, { kind: "plain", text: colon });
+    } else if (num) out.push({ kind: "number", text: num });
+    else out.push({ kind: "plain", text: ws ?? other ?? "" });
+  }
+  return out;
+}
+
+export const tokenize = (src: string, language: "swift" | "yaml" = "swift") =>
+  language === "yaml" ? tokenizeYaml(src) : tokenizeSwift(src);

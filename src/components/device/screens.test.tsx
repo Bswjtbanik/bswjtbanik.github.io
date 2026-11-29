@@ -1,6 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { projects } from "@/content/projects";
+import { projects as raw } from "@/content/projects";
+
+const projects = raw.map((p) => ({ slug: p.slug, domain: p.domain, accent: p.accent, name: p.name.value }));
 import { IPhone } from "./iphone";
 import { ProjectScreen, onAccent } from "./screens";
 
