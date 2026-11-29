@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [redesign/portfolio-v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Production build (verified content only)
+        run: pnpm build
+      - name: Guard — no prototype routes or unverified content in the export
+        run: |
+          if [ -d out/prototypes ]; then echo "Prototype routes leaked into production"; exit 1; fi
+          if grep -rqE "unverified|development placeholder" out; then echo "Unverified content leaked into production"; exit 1; fi
