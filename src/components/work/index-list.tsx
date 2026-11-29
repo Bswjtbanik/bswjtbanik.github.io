@@ -1,0 +1,87 @@
+"use client";
+
+import Link from "next/link";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { C } from "@/components/content/claim";
+import { IPhone } from "@/components/device/iphone";
+import { ProjectScreen } from "@/components/device/screens";
+import type { PublicProject } from "@/content/public";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
+const domainLabel = { travel: "Travel", remittance: "Remittance", lending: "Lending", banking: "Banking", payments: "Payments" };
+
+/** Editorial index of work (Concept C). On fine pointers a device preview follows the cursor. */
+export function IndexList({ projects }: { projects: PublicProject[] }) {
+  const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 260, damping: 28 });
+  const sy = useSpring(y, { stiffness: 260, damping: 28 });
+
+  return (
+    <div
+      onPointerMove={(e) => {
+        x.set(e.clientX);
+        y.set(e.clientY);
+      }}
+      onPointerLeave={() => setHover(null)}
+    >
+      <ol className="border-t border-fg/70">
+        {projects.map((p, i) => (
+          <li key={p.slug} className="border-b border-line">
+            <Link
+              href={`/work/${p.slug}/`}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                if (hover === null) {
+                  x.jump(e.clientX);
+                  y.jump(e.clientY);
+                  sx.jump(e.clientX);
+                  sy.jump(e.clientY);
+                }
+                setHover(i);
+              }}
+              className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 py-6 sm:grid-cols-[4rem_1fr_9rem_13rem_2rem] sm:gap-4 sm:py-8"
+            >
+              <span className="font-serif text-xl italic" style={{ color: p.accent }}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="type-display text-[clamp(2rem,5vw,4.2rem)] transition-transform duration-500 group-hover:translate-x-2">
+                <C p={p.name} />
+              </span>
+              <span className="hidden text-sm text-fg-muted sm:block">{domainLabel[p.domain]}</span>
+              <span className="hidden text-sm text-fg-muted sm:block">
+                <C p={p.markets} />
+              </span>
+              <ArrowUpRight size={20} aria-hidden className="text-fg-subtle transition-colors group-hover:text-fg" />
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <AnimatePresence>
+        {hover !== null && !reduce ? (
+          <motion.div
+            aria-hidden
+            className="pointer-events-none fixed top-0 left-0 z-30 hidden lg:block"
+            style={{ x: sx, y: sy }}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="translate-x-10 -translate-y-1/2 rotate-[4deg]">
+              <IPhone width={200} label="">
+                <ProjectScreen
+                  project={{ slug: projects[hover].slug, domain: projects[hover].domain, accent: projects[hover].accent, name: projects[hover].name.text }}
+                />
+              </IPhone>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
