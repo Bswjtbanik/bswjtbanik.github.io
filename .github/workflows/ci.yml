@@ -28,7 +28,5 @@ jobs:
       - run: pnpm test
       - name: Production build (verified content only)
         run: pnpm build
-      - name: Guard — no prototype routes or unverified content in the export
-        run: |
-          if [ -d out/prototypes ]; then echo "Prototype routes leaked into production"; exit 1; fi
-          if grep -rqE "unverified|development placeholder" out; then echo "Unverified content leaked into production"; exit 1; fi
+      - name: Leak check — no unverified content in the export
+        run: pnpm test:export
