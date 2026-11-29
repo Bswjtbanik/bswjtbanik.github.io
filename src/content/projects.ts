@@ -1,45 +1,40 @@
 import { z } from "zod";
 import { ProjectSchema, type Project } from "./schema";
 
-const OLD_PAGE = "From the June 2026 page — awaiting confirmation";
-const NO_CONTENT = "No content yet — development placeholder";
+const OLD = "From the June 2026 page — awaiting confirmation";
+const DRAFT = "Drafted copy — provisional until reviewed";
 const DISCLOSURE =
-  "Screens are illustrative wireframes, not the production app. Names, logos and screenshots await usage permission.";
+  "Screens are illustrative wireframes, not the production app. Product names, logos and screenshots await usage permission.";
+
+const old = (value: string) => ({ value, status: "unverified" as const, note: OLD });
+const draft = (value: string) => ({ value, status: "unverified" as const, note: DRAFT });
+const missing = (label: string, note?: string) => ({ value: `[${label}]`, status: "missing" as const, note });
+
+/** Fields every case study needs from Biswajit; none are inferred. */
+const caseStudyGaps = {
+  role: missing("Your role on this project"),
+  period: missing("When you worked on it"),
+  overview: missing("Two or three sentences on the product and your scope"),
+  challenges: [{ title: missing("Engineering challenge"), detail: missing("What made it hard and how you approached it (non-confidential)") }],
+  outcome: missing("Verifiable outcome, if any can be shared"),
+  appStore: missing("Public App Store link"),
+};
 
 export const projects: Project[] = z.array(ProjectSchema).parse([
   {
     slug: "gozayaan",
     name: { value: "GoZayaan", status: "unverified" },
-    tagline: {
-      value: "Flights, hotels and travel, booked in a few taps.",
-      status: "unverified",
-      note: "Draft tagline",
-    },
+    tagline: draft("Flights, hotels and travel, booked in a few taps."),
     domain: "travel",
     accent: "#3d7bff",
+    employer: { value: "gozayaan", status: "unverified" },
     context: { value: "GoZayaan · current role", status: "unverified" },
-    markets: {
-      value: "Bangladesh · Singapore · Malaysia",
-      status: "unverified",
-      note: OLD_PAGE,
-    },
+    markets: old("Bangladesh · Singapore · Malaysia"),
+    ...caseStudyGaps,
     contributions: [
-      {
-        value: "Biometric ECDSA authentication via the Secure Enclave",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      {
-        value: "Deep-link routing for universal links and campaign attribution",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      {
-        value:
-          "Flight-listing sort rules with region-specific carrier priority",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
+      old("Biometric ECDSA authentication via the Secure Enclave"),
+      old("Deep-link routing for universal links and campaign attribution"),
+      old("Flight-listing sort rules with region-specific carrier priority"),
     ],
     stack: ["Swift", "UIKit", "Combine", "MVVM"],
     visuals: "illustrative",
@@ -47,36 +42,18 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "hometown",
-    name: {
-      value: "Hometown",
-      status: "unverified",
-      note: "Confirm public product name and capitalisation",
-    },
-    tagline: {
-      value: "Remittance and travel for people living away from home.",
-      status: "unverified",
-      note: "Draft tagline",
-    },
+    name: { value: "Hometown", status: "unverified", note: "Confirm public product name and capitalisation" },
+    tagline: draft("Remittance and travel for people living away from home."),
     domain: "remittance",
     accent: "#ff9f0a",
-    context: {
-      value: "[employer / client]",
-      status: "missing",
-      note: "Which company was Hometown built under?",
-    },
-    markets: {
-      value: "Singapore · Malaysia",
-      status: "unverified",
-      note: OLD_PAGE,
-    },
+    employer: { value: "[employer]", status: "missing", note: "Which company was Hometown built under?" },
+    context: missing("Company / client"),
+    markets: old("Singapore · Malaysia"),
+    ...caseStudyGaps,
     contributions: [
-      {
-        value: "Malaysian payment methods: FPX, DuitNow and Touch 'n Go",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      { value: "KYC onboarding flow", status: "unverified", note: OLD_PAGE },
-      { value: "Biometric ECDSA login", status: "unverified", note: OLD_PAGE },
+      old("Malaysian payment methods: FPX, DuitNow and Touch 'n Go"),
+      old("KYC onboarding flow"),
+      old("Biometric ECDSA login"),
     ],
     stack: ["Swift", "UIKit", "Combine"],
     visuals: "illustrative",
@@ -85,30 +62,16 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   {
     slug: "hometown-loan",
     name: { value: "Hometown Loan", status: "unverified" },
-    tagline: {
-      value: "A focused lending experience, connected to Hometown.",
-      status: "unverified",
-      note: "Draft tagline",
-    },
+    tagline: draft("A focused lending experience, connected to Hometown."),
     domain: "lending",
     accent: "#30d158",
-    context: { value: "[employer / client]", status: "missing" },
-    markets: {
-      value: "Singapore · Malaysia",
-      status: "unverified",
-      note: OLD_PAGE,
-    },
+    employer: { value: "[employer]", status: "missing" },
+    context: missing("Company / client"),
+    markets: old("Singapore · Malaysia"),
+    ...caseStudyGaps,
     contributions: [
-      {
-        value: "Hybrid SwiftUI + UIKit architecture using Combine",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      {
-        value: "Deep link back into Hometown after successful repayment",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
+      old("Hybrid SwiftUI + UIKit architecture using Combine"),
+      old("Deep link back into Hometown after successful repayment"),
     ],
     stack: ["Swift", "SwiftUI", "UIKit", "Combine"],
     visuals: "illustrative",
@@ -117,30 +80,17 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   {
     slug: "nrbc-planet",
     name: { value: "NRBC Planet", status: "unverified" },
-    tagline: {
-      value: "Everyday banking for NRBC Bank customers.",
-      status: "unverified",
-      note: "Draft tagline",
-    },
+    tagline: draft("Everyday banking for NRBC Bank customers."),
     domain: "banking",
     accent: "#bf5af2",
-    context: {
-      value: "CIBL Technology Consultants · client project",
-      status: "unverified",
-    },
+    employer: { value: "cibl", status: "unverified", note: OLD },
+    context: { value: "CIBL Technology Consultants · client project", status: "unverified", note: OLD },
     markets: { value: "Bangladesh", status: "unverified" },
+    ...caseStudyGaps,
     contributions: [
-      {
-        value: "Liveness check during onboarding",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      {
-        value: "Biometric login and PIN management",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      { value: "Fund-transfer suite", status: "unverified", note: OLD_PAGE },
+      old("Liveness check during onboarding"),
+      old("Biometric login and PIN management"),
+      old("Fund-transfer suite"),
     ],
     stack: ["Swift", "UIKit", "Alamofire"],
     visuals: "illustrative",
@@ -148,85 +98,48 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "shahjalal-touchpay",
-    name: {
-      value: "ShahjalalTouchPay",
-      status: "unverified",
-      note: "Confirm public product name",
-    },
-    tagline: {
-      value: "[One-line description]",
-      status: "missing",
-      note: NO_CONTENT,
-    },
+    name: { value: "ShahjalalTouchPay", status: "unverified", note: "Confirm public product name" },
+    tagline: missing("One-line description"),
     domain: "payments",
     accent: "#00c7be",
-    context: { value: "[employer / client]", status: "missing" },
+    employer: { value: "[employer]", status: "missing" },
+    context: missing("Company / client"),
     markets: { value: "Bangladesh", status: "unverified" },
-    contributions: [
-      { value: "[Verified contribution]", status: "missing", note: NO_CONTENT },
-    ],
+    ...caseStudyGaps,
+    contributions: [missing("Verified contribution")],
     stack: ["Swift"],
     visuals: "illustrative",
     disclosure: DISCLOSURE,
   },
   {
     slug: "myprime",
-    name: {
-      value: "MyPrime",
-      status: "unverified",
-      note: "Confirm public product name",
-    },
-    tagline: {
-      value: "[One-line description]",
-      status: "missing",
-      note: NO_CONTENT,
-    },
+    name: { value: "MyPrime", status: "unverified", note: "Confirm public product name" },
+    tagline: missing("One-line description"),
     domain: "banking",
     accent: "#ff375f",
-    context: {
-      value: "CIBL Technology Consultants · client project",
-      status: "unverified",
-      note: "Assumed from the June 2026 'PrimeBank' mention",
-    },
+    employer: { value: "cibl", status: "unverified", note: "Assumed from the June 2026 'PrimeBank' mention" },
+    context: { value: "CIBL Technology Consultants · client project", status: "unverified", note: "Assumed from the June 2026 'PrimeBank' mention" },
     markets: { value: "Bangladesh", status: "unverified" },
-    contributions: [
-      { value: "[Verified contribution]", status: "missing", note: NO_CONTENT },
-    ],
+    ...caseStudyGaps,
+    contributions: [missing("Verified contribution")],
     stack: ["Swift"],
     visuals: "illustrative",
     disclosure: DISCLOSURE,
   },
   {
     slug: "national-bank",
-    name: {
-      value: "National Bank PLC",
-      status: "unverified",
-      note: "Same app as 'NBL iPower'?",
-    },
-    tagline: {
-      value: "Retail banking, transfers and QR payments.",
-      status: "unverified",
-      note: "Draft tagline",
-    },
+    name: { value: "National Bank PLC", status: "unverified", note: "Same app as 'NBL iPower'?" },
+    tagline: draft("Retail banking, transfers and QR payments."),
     domain: "banking",
     accent: "#64d2ff",
-    context: {
-      value: "CIBL Technology Consultants · client project",
-      status: "unverified",
-    },
+    employer: { value: "cibl", status: "unverified", note: OLD },
+    context: { value: "CIBL Technology Consultants · client project", status: "unverified", note: OLD },
     markets: { value: "Bangladesh", status: "unverified" },
+    ...caseStudyGaps,
     contributions: [
-      { value: "QR payments", status: "unverified", note: OLD_PAGE },
-      {
-        value: "NPSB / BEFTN / RTGS transfers and beneficiary management",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
-      {
-        value: "Fixed-deposit open and close flows",
-        status: "unverified",
-        note: OLD_PAGE,
-      },
+      old("QR payments"),
+      old("NPSB / BEFTN / RTGS transfers and beneficiary management"),
+      old("Fixed-deposit open and close flows"),
     ],
     stack: ["Swift", "UIKit", "Alamofire"],
     visuals: "illustrative",

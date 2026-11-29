@@ -1,0 +1,68 @@
+Most iOS apps that talk to an authenticated API eventually meet the same bug. The access token expires, the
+home screen appears, and four or five requests fire at once. Each one notices the expired token, each one
+starts a refresh, and the server — reasonably — rotates the refresh token on the first call and rejects the
+rest. The user is signed out for no reason they can see.
+
+The fix is a rule, not a retry loop: **while a refresh is in flight, everyone waits for that refresh.**
+
+<Diagram id="token-refresh" />
+
+## Why an actor fits
+
+The state we need to protect is tiny — the current token and, optionally, the task that is refreshing it.
+An `actor` serialises access to that state for us, so the check-then-start sequence can't interleave.
+
+```swift
+actor TokenStore {
+    private var token: Token
+    private var refreshTask: Task<Token, Error>?
+
+    func validToken() async throws -> Token {
+        if let task = refreshTask { return try await task.value }
+        guard token.isExpired else { return token }
+
+        let task = Task { try await api.refresh(token) }
+        refreshTask = task
+        defer { refreshTask = nil }
+
+        token = try await task.value
+        return token
+    }
+}
+```
+
+The first caller to see an expired token creates the task and stores it. Every caller that arrives while it
+is running finds `refreshTask` and awaits the same value. Because the actor is re-entrant at `await`, the
+others are not blocked from *entering* — they are simply handed the work already in progress.
+
+> The goal isn't fewer lines of code. It's making the wrong thing impossible to express.
+
+## Details that matter in production
+
+- **Clear the task on failure too.** The `defer` resets `refreshTask` whether the refresh succeeds or throws,
+  so one failed refresh doesn't poison every later call.
+- **Decide who signs the user out.** A thrown refresh error should reach a single owner — usually the session
+  coordinator — rather than every caller racing to show a login screen.
+- **Retry the original request once.** After a `401`, fetch a valid token and replay the request exactly once.
+  A second `401` is a real authentication failure.
+- **Test the concurrency, not just the happy path.** Fire several calls with `async let` against a fake API
+  that counts refreshes, and assert the count is one.
+
+```swift
+func testConcurrentCallersShareOneRefresh() async throws {
+    let api = FakeAuthAPI(tokenExpired: true)
+    let store = TokenStore(api: api)
+
+    async let a = store.validToken()
+    async let b = store.validToken()
+    async let c = store.validToken()
+    _ = try await (a, b, c)
+
+    XCTAssertEqual(api.refreshCount, 1)
+}
+```
+
+## What this pattern doesn't solve
+
+It coalesces refreshes inside one process. If an app extension or a second device shares the same refresh
+token, you still need server-side tolerance — for example, a short grace window for the previous token.
