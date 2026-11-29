@@ -136,7 +136,7 @@ export function Hero({
         {front ? (
           <motion.div
             style={{ scale: stageScale, y: stageY }}
-            className="relative order-2 mx-auto h-[400px] w-full max-w-[400px] sm:h-[600px] lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:h-[660px] lg:max-w-none lg:self-center"
+            className="relative order-2 mx-auto h-[400px] w-full max-w-[400px] sm:h-[600px] sm:max-w-[600px] lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:h-[660px] lg:max-w-none lg:self-center"
           >
             {back ? (
               <motion.div
@@ -157,7 +157,7 @@ export function Hero({
                 </IPhone>
               </motion.div>
             </div>
-            <div className="anim-rise absolute top-[6%] -left-[6%] z-20 hidden items-center gap-2 rounded-full border border-line-strong bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md [--d:0.9s] sm:flex">
+            <div className="anim-rise absolute top-[12%] -left-[14%] z-20 hidden items-center gap-2 rounded-full border border-line-strong bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md [--d:0.9s] lg:flex">
               <Check size={12} className="text-success" aria-hidden /> Build Succeeded
             </div>
             <div className="anim-rise absolute bottom-[-2%] -left-[38%] z-20 hidden w-[380px] overflow-hidden rounded-2xl border border-line-strong bg-[var(--code-bg)] p-4 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.65)] [--d:0.7s] xl:block">
