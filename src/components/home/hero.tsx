@@ -160,14 +160,14 @@ export function Hero({
             <div className="anim-rise absolute top-[6%] -left-[6%] z-20 hidden items-center gap-2 rounded-full border border-line-strong bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md [--d:0.9s] sm:flex">
               <Check size={12} className="text-success" aria-hidden /> Build Succeeded
             </div>
-            <div className="anim-rise absolute bottom-[-2%] -left-[38%] z-20 hidden w-[340px] rounded-2xl border border-line-strong bg-[var(--code-bg)]/90 p-4 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.65)] backdrop-blur-xl [--d:0.7s] xl:block">
+            <div className="anim-rise absolute bottom-[-2%] -left-[38%] z-20 hidden w-[380px] overflow-hidden rounded-2xl border border-line-strong bg-[var(--code-bg)] p-4 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.65)] [--d:0.7s] xl:block">
               <div className="mb-3 flex items-center gap-1.5" aria-hidden>
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" />
                 <span className="size-2.5 rounded-full bg-[#28c840]" />
                 <span className="ml-3 font-mono text-[11px] text-fg-subtle">ShipIt.swift</span>
               </div>
-              <SwiftCode code={heroSnippet} typing speed={24} startDelay={1200} className="text-[11.5px]" />
+              <SwiftCode code={heroSnippet} typing speed={24} startDelay={1200} className="text-[11px]" />
             </div>
           </motion.div>
         ) : null}

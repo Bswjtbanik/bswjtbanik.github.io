@@ -28,14 +28,7 @@ export function Journey({
       </div>
 
       {roles.map((r) => (
-        <motion.li
-          key={r.id}
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-15% 0px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative grid gap-8 lg:grid-cols-12"
-        >
+        <li key={r.id} className="relative grid gap-8 lg:grid-cols-12">
           <span className="absolute top-1.5 -left-9 size-[15px] rounded-full border-2 border-accent bg-bg sm:-left-14 sm:size-[23px]" aria-hidden />
           <div className="lg:col-span-4">
             <p className="font-mono text-sm text-fg-subtle">
@@ -86,7 +79,7 @@ export function Journey({
               </div>
             ) : null}
           </div>
-        </motion.li>
+        </li>
       ))}
 
       {education ? (

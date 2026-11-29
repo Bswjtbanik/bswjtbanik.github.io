@@ -50,7 +50,7 @@
   --accent-fill: #0071e3;
   --accent-fg: #ffffff;
   --swift: #c4361f; /* 5.3:1 on #fbfbfd */
-  --success: #1f8a3b;
+  --success: #1a7f37; /* 5.1:1 on #fbfbfd */
   --shadow-device: 0 50px 100px -30px rgb(0 0 0 / 0.28), 0 30px 60px -40px rgb(0 0 0 / 0.3);
   --device-frame: #1d1d1f;
   --device-edge: #3a3a3e;
@@ -115,6 +115,14 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Project accents are tuned for OLED black. As text in light mode, darken them for AA contrast. */
+.project-ink {
+  color: var(--ink);
+}
+[data-theme="light"] .project-ink {
+  color: color-mix(in oklab, var(--ink) 62%, black);
 }
 
 /* Display type: tight tracking at large sizes, like Apple product pages. */

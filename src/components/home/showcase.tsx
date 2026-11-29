@@ -51,7 +51,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
         />
         <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 content-center items-center gap-5 px-5 pt-20 pb-3 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-24">
           <div className="lg:col-span-5" aria-live="polite">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.article
                 key={p.slug}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 22 }}
@@ -60,7 +60,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
                 transition={{ duration: 0.5, ease }}
               >
                 <p className="flex items-baseline gap-3">
-                  <span className="font-serif text-4xl leading-none italic lg:text-5xl" style={{ color: p.accent }}>
+                  <span className="project-ink font-serif text-4xl leading-none italic lg:text-5xl" style={{ ["--ink" as string]: p.accent }}>
                     {String(active + 1).padStart(2, "0")}
                   </span>
                   <span className="type-eyebrow">

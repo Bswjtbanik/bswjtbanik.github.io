@@ -225,7 +225,7 @@ export function Workspace({ items }: { items: PublicLabItem[] }) {
             <span className="font-mono text-[10px] text-fg-subtle">original example</span>
           </div>
           <div className="min-h-0 flex-1 overflow-auto p-4 sm:p-6" tabIndex={-1}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={selected.id}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}

@@ -46,7 +46,7 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
               }}
               className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 py-6 sm:grid-cols-[4rem_1fr_9rem_13rem_2rem] sm:gap-4 sm:py-8"
             >
-              <span className="font-serif text-xl italic" style={{ color: p.accent }}>
+              <span className="project-ink font-serif text-xl italic" style={{ ["--ink" as string]: p.accent }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="type-display text-[clamp(2rem,5vw,4.2rem)] transition-transform duration-500 group-hover:translate-x-2">

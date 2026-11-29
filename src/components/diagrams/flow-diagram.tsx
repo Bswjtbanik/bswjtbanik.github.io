@@ -110,7 +110,7 @@ export function FlowDiagram({
           <p className="type-eyebrow">
             Step {step + 1} / {spec.steps.length}
           </p>
-          <h4 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{current.title}</h4>
+          <p className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{current.title}</p>
           <p className="mt-2 text-[15px] text-fg-muted">{current.detail}</p>
         </div>
         <div>

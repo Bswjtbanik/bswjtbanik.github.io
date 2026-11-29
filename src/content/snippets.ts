@@ -9,10 +9,11 @@ export const heroSnippet = `struct Release: Sendable {
 
 @MainActor
 final class ShipIt {
-    func release(_ feature: Feature) async throws -> Release {
-        try await feature.verify(.unitTests, .uiTests)
-        let build = try await pipeline.archive(feature)
-        return try await build.submit(to: .appStore)
+    func release(_ feature: Feature)
+        async throws -> Release {
+        try await feature.verify(.unit, .ui)
+        let build = try await archive(feature)
+        return try await build.submit()
     }
 }`;
 

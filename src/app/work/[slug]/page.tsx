@@ -47,7 +47,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <ArrowLeft size={14} aria-hidden /> All work
             </Link>
             <p className="mt-10 flex items-baseline gap-3">
-              <span className="font-serif text-5xl leading-none italic" style={{ color: p.accent }}>
+              <span className="project-ink font-serif text-5xl leading-none italic" style={{ ["--ink" as string]: p.accent }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="type-eyebrow">{domainLabel[p.domain]} · case study</span>
@@ -181,7 +181,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <Container className="flex items-end justify-between gap-6 py-16 sm:py-24">
             <div>
               <p className="type-eyebrow">Next case study</p>
-              <p className="type-display mt-4 text-[clamp(2.5rem,7vw,6rem)] transition-colors group-hover:text-[var(--project-next)]" style={{ ["--project-next" as string]: next.accent }}>
+              <p className="type-display mt-4 text-[clamp(2.5rem,7vw,6rem)] transition-colors " style={{ ["--ink" as string]: next.accent }}>
                 {next.name.text}
               </p>
             </div>

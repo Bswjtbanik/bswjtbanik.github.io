@@ -58,7 +58,7 @@ export function SwiftCode({
   return (
     <pre
       ref={ref}
-      className={`font-mono text-[13px] leading-[1.7] ${className}`}
+      className={`font-mono leading-[1.7] ${/text-\[/.test(className) ? "" : "text-[13px]"} ${className}`}
     >
       <span className="sr-only">{code}</span>
       <code aria-hidden className="grid">

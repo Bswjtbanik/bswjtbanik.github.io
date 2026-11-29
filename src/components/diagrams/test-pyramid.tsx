@@ -56,7 +56,7 @@ export function TestPyramid({ accent = "var(--accent)", stacked = false }: { acc
       <div className="flex flex-col justify-between gap-6 rounded-3xl border border-line bg-surface-1 p-6" aria-live="polite">
         <div>
           <p className="type-eyebrow">{l.share} · select a layer</p>
-          <h4 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{l.name}</h4>
+          <p className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{l.name}</p>
           <p className="mt-2 text-[15px] text-fg-muted">{l.what}</p>
         </div>
         <p className="font-mono text-xs text-fg-subtle">{l.tools}</p>
