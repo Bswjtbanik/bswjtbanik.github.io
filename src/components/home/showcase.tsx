@@ -7,6 +7,7 @@ import { useRef, useState } from "react";
 import { C } from "@/components/content/claim";
 import { AppIcon } from "@/components/device/app-icon";
 import { IPhone } from "@/components/device/iphone";
+import { ProjectBackdrop } from "@/components/work/project-backdrop";
 import { hasShots } from "@/components/device/screens";
 import { ScreenDots, SwipeableScreens } from "@/components/device/swipeable-screens";
 import type { PublicProject } from "@/content/public";
@@ -49,6 +50,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
   return (
     <div ref={ref} style={{ height: `${projects.length * 85 + 15}svh` }} className="relative">
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden [--copy-h:400px] sm:[--copy-h:380px] lg:[--copy-h:190px]">
+        <ProjectBackdrop key={p.domain} domain={p.domain} accent={p.accent} className="anim-fade -z-10 opacity-60" />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 transition-[background] duration-1000"

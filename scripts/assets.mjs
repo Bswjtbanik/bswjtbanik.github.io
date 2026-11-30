@@ -25,7 +25,8 @@ const ICON_MAX = 512;
 /** Smaller widths for srcset: devices on the page are ~200–300 CSS px wide. */
 const VARIANTS = { screen: [480, 960], icon: [192] };
 
-export const isApproved = (entry) => entry.permission.status === "verified" && entry.review.status === "verified";
+/** Both claims verified and no hard exclusion (e.g. visible personal data). */
+export const isApproved = (entry) => !entry.exclude && entry.permission.status === "verified" && entry.review.status === "verified";
 export const baseName = (file) => file.replace(/\.[^.]+$/, "");
 const OUTPUT = /^(.+)\.(\d+)x(\d+)(?:\.w(\d+))?\.(avif|webp)$/;
 
@@ -94,7 +95,9 @@ export async function processAssets({ root = process.cwd(), mode = "production",
       } else if (have && mode === "preview") {
         await encode(src, prevDir, baseName(e.file), e.max, e.variants);
         previewNames.add(baseName(e.file));
-        state = "preview only";
+        state = e.exclude ? `preview only — excluded (${e.exclude})` : "preview only";
+      } else if (have && e.exclude) {
+        state = `excluded (${e.exclude})`;
       } else if (have) {
         state = "awaiting permission";
       } else {

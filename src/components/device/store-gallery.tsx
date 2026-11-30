@@ -23,7 +23,22 @@ export function StoreGallery({ shots, name }: { shots: Shot[]; name: string }) {
 
   return (
     <div>
-      <ul ref={rail} className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-1 pb-4 [scrollbar-width:thin]" aria-label={`${name} App Store screenshots`}>
+      <ul
+        ref={rail}
+        className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-1 pb-4 [scrollbar-width:thin]"
+        aria-label={`${name} App Store screenshots. Use left and right arrow keys to move between them.`}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          const buttons = [...(rail.current?.querySelectorAll("button") ?? [])];
+          const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+          const next = buttons[Math.max(0, Math.min(buttons.length - 1, (at < 0 ? 0 : at) + (e.key === "ArrowRight" ? 1 : -1)))];
+          if (next) {
+            e.preventDefault();
+            next.focus();
+            next.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+          }
+        }}
+      >
         {shots.map((s, k) => (
           <li key={s.webp} className="shrink-0 snap-start">
             <button
@@ -43,7 +58,7 @@ export function StoreGallery({ shots, name }: { shots: Shot[]; name: string }) {
               </picture>
               {!s.approved ? (
                 <span className="absolute inset-x-2 bottom-2 rounded-full border border-dashed border-swift/70 bg-black/75 px-2 py-0.5 text-center font-mono text-[10px] text-swift">
-                  Preview · permission pending
+                  {s.excluded ? "Excluded · personal data" : "Preview · permission pending"}
                 </span>
               ) : null}
             </button>

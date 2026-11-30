@@ -79,8 +79,9 @@ function projectAssets(p: Project, name: string) {
   const icon = findImage(p.slug, m.icon.file, isApproved(m.icon));
   const all = m.screenshots.flatMap((s): Shot[] => {
     const i = m.screenshots.filter((x) => x.kind === s.kind).indexOf(s); // numbered within its kind
-    const img = findImage(p.slug, s.file, isApproved(s));
-    if (!img) return [];
+    const found = findImage(p.slug, s.file, isApproved(s));
+    if (!found) return [];
+    const img = s.exclude ? { ...found, excluded: s.exclude } : found;
     const caption = pub(s.caption);
     const fallback = s.kind === "home" ? "home screen" : s.kind === "store" ? `App Store screenshot ${i + 1}` : `screenshot ${i + 1}`;
     // Placeholder captions ("[Caption …]") never become alt text.

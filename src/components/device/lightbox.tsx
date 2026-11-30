@@ -2,6 +2,8 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
+
+const SWIPE = 50;
 import { srcSet, type Shot } from "./media";
 
 /**
@@ -28,6 +30,7 @@ export function Lightbox({
   const n = shots.length;
   const shot = shots[index];
   const go = (k: number) => onIndex(((k % n) + n) % n);
+  const startX = useRef<number | null>(null);
 
   useEffect(() => {
     const d = ref.current;
@@ -49,14 +52,24 @@ export function Lightbox({
       className="m-auto h-dvh max-h-none w-dvw max-w-none bg-transparent p-0 backdrop:bg-black/90 backdrop:backdrop-blur-sm"
     >
       {open ? (
-        <div className="pointer-events-none flex h-full flex-col items-center justify-center gap-4 p-4 sm:p-8">
-          <picture className="pointer-events-auto min-h-0">
+        <div
+          className="pointer-events-none flex h-full touch-pan-y flex-col items-center justify-center gap-4 p-4 sm:p-8"
+          onPointerDown={(e) => (startX.current = e.clientX)}
+          onPointerCancel={() => (startX.current = null)}
+          onPointerUp={(e) => {
+            if (startX.current === null) return;
+            const dx = e.clientX - startX.current;
+            startX.current = null;
+            if (Math.abs(dx) > SWIPE) go(index + (dx < 0 ? 1 : -1));
+          }}
+        >
+          <picture key={index} className="anim-fade pointer-events-auto min-h-0">
             <source srcSet={srcSet(shot, "avif")} sizes="100vw" type="image/avif" />
-            <img src={shot.webp} srcSet={srcSet(shot, "webp")} sizes="100vw" alt={shot.alt} width={shot.width} height={shot.height} className="max-h-[82dvh] w-auto rounded-2xl object-contain" />
+            <img src={shot.webp} srcSet={srcSet(shot, "webp")} sizes="100vw" alt={shot.alt} width={shot.width} height={shot.height} draggable={false} className="max-h-[82dvh] w-auto rounded-2xl object-contain select-none" />
           </picture>
           <p className="pointer-events-auto rounded-full bg-black/80 px-4 py-1.5 text-center text-sm text-white">
             {shot.caption?.text ?? shot.alt} · {index + 1} / {n}
-            {!shot.approved ? " · preview only, permission pending" : ""}
+            {shot.excluded ? " · excluded from the published site: personal data" : !shot.approved ? " · preview only, permission pending" : ""}
           </p>
         </div>
       ) : null}

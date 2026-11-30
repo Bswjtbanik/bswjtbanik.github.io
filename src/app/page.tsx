@@ -8,6 +8,7 @@ import { Expertise } from "@/components/home/expertise";
 import { Hero } from "@/components/home/hero";
 import { Journey } from "@/components/home/journey";
 import { Showcase } from "@/components/home/showcase";
+import { AppGrid } from "@/components/work/app-grid";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import { toDevice } from "@/lib/device";
 import {
@@ -45,6 +46,17 @@ export default function Home() {
             <SectionHeading id="work-title" eyebrow="Featured iOS projects" title="Selected work." muted="Travel, fintech and banking." intro={copy.workIntro} />
           </Container>
           <Showcase projects={projects} />
+        </section>
+      ) : null}
+
+      {projects.length ? (
+        <section id="apps" aria-labelledby="apps-title" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+          <Container>
+            <SectionHeading id="apps-title" eyebrow="On the App Store" title="Every app," muted="at a glance." />
+            <div className="mt-12">
+              <AppGrid projects={projects} />
+            </div>
+          </Container>
         </section>
       ) : null}
 

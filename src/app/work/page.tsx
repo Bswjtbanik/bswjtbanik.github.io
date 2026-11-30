@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { C } from "@/components/content/claim";
 import { Container } from "@/components/ui/primitives";
+import { AppGrid } from "@/components/work/app-grid";
 import { IndexList } from "@/components/work/index-list";
 import { publicCopy, publicProjects } from "@/content/public";
 
@@ -30,9 +31,24 @@ export default function WorkIndex() {
             </p>
           </div>
         </header>
-        <div className="mt-16">
-          {projects.length ? <IndexList projects={projects} /> : <p className="text-fg-muted">Case studies are being prepared.</p>}
-        </div>
+        {projects.length ? (
+          <>
+            <section aria-labelledby="apps-h" className="mt-16">
+              <h2 id="apps-h" className="sr-only">
+                Apps
+              </h2>
+              <AppGrid projects={projects} />
+            </section>
+            <section aria-labelledby="index-h" className="mt-24">
+              <h2 id="index-h" className="type-eyebrow mb-6">
+                Index
+              </h2>
+              <IndexList projects={projects} filterable={false} />
+            </section>
+          </>
+        ) : (
+          <p className="mt-16 text-fg-muted">Case studies are being prepared.</p>
+        )}
       </Container>
     </main>
   );

@@ -24,6 +24,7 @@ Node 22+ and pnpm (`corepack enable`).
 | `pnpm check` | All of the above, in order |
 | `pnpm assets -- --mode preview\|production` | Optimise app icons/screenshots and refresh `assets/CHECKLIST.md` (runs automatically before dev and builds) |
 | `pnpm assets:fetch` | Collect official icons + App Store screenshots via Apple's Lookup API (identity-checked, preview only) |
+| `pnpm assets:approve -- <slug> <file…>\|--all-store` | Record the owner's publication approval (refuses assets flagged `exclude`) |
 | `pnpm screens -- [routes]` | Playwright screenshots to `.screenshots/` (`--themes dark,light --stops 0,1.5 --reduced`) |
 
 ## Site map
@@ -68,6 +69,10 @@ permission is always left `missing` — downloading a public asset does not gran
 republish it. A review survives a re-fetch only while the file is byte-identical. App Store
 screenshots are the publisher's marketing images (own device frames, headlines), so they are tagged
 `store` and shown unmodified in an "On the App Store" gallery — never inside the site's device frames.
+
+Screenshots showing personal data (names, account/card numbers, balances, contact details) carry
+`"exclude": "personal-data"` in the manifest: the pipeline, the public boundary and the approval
+command all refuse them, whatever their claims say.
 
 Without approved screenshots, a project keeps its illustrative wireframes; the two are never mixed
 in one device gallery. Icons are shown only when an approved official icon exists.

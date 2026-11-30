@@ -11,6 +11,7 @@ import { AppIcon } from "@/components/device/app-icon";
 import { srcSet } from "@/components/device/media";
 import { LazyScreenshotGallery, LazyStoreGallery } from "@/components/device/lazy-galleries";
 import { PhoneSpread } from "@/components/work/phone-spread";
+import { ProjectBackdrop } from "@/components/work/project-backdrop";
 import { publicProject, publicProjects, type Pub } from "@/content/public";
 import { toDevice } from "@/lib/device";
 import { staticSlugs } from "@/lib/static-params";
@@ -74,7 +75,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   return (
     <main id="main" style={{ ["--project" as string]: p.accent }}>
       {/* Opening spread */}
-      <section className="relative overflow-hidden pt-28 sm:pt-36">
+      <section className="relative isolate overflow-hidden pt-28 sm:pt-36">
+        <ProjectBackdrop domain={p.domain} accent={p.accent} className="-z-10 opacity-70" />
         <Container className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Link href="/work/" className="inline-flex items-center gap-2 text-sm text-fg-muted hover:text-fg">
@@ -351,7 +353,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <Container className="flex items-end justify-between gap-6 py-16 sm:py-24">
             <div>
               <p className="type-eyebrow">Next case study</p>
-              <p className="type-display mt-4 flex items-center gap-[0.25em] text-[clamp(2.5rem,7vw,6rem)]">
+              <p
+                className={`type-display mt-4 flex min-w-0 items-center gap-[0.25em] ${isLongWord(next.name.text) ? "text-[clamp(1.5rem,5vw,4.6rem)]" : "text-[clamp(2.5rem,7vw,6rem)]"}`}
+              >
                 <AppIcon icon={next.assets.icon} size="0.8em" />
                 {next.name.text}
               </p>

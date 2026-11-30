@@ -21,7 +21,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import path from "node:path";
 
 type Claim = { value: string; status: "verified" | "unverified" | "missing"; note?: string };
-type Entry = { file: string; sha256?: string; permission: Claim; review: Claim; kind?: "home" | "feature" | "store"; caption?: Claim };
+type Entry = { file: string; sha256?: string; permission: Claim; review: Claim; kind?: "home" | "feature" | "store"; caption?: Claim; exclude?: string };
 type ProjectAssets = { store?: StoreRecord; source: Claim; icon: Entry; screenshots: Entry[] };
 type StoreRecord = {
   id: number;
@@ -202,6 +202,7 @@ export async function fetchAppAssets({
             caption: prev?.caption ?? missing(`[Caption for App Store screenshot ${i + 1}]`),
             permission: prev?.permission ?? missing("[Permission to republish this App Store screenshot]", "Public App Store screenshot — downloading it does not grant permission to republish"),
             review: prev?.review ?? missing("[Checked: no personal, customer or internal data visible]", "Not reviewed yet"),
+            ...(prev?.exclude ? { exclude: prev.exclude } : {}),
           };
         });
         p.screenshots = [...own, ...fetched];

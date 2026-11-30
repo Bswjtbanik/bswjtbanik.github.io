@@ -11,6 +11,7 @@ import { DeviceScreen } from "@/components/device/screens";
 import type { PublicProject } from "@/content/public";
 import { deviceAspect, toDevice } from "@/lib/device";
 import { categoryLabel, categoryOrder } from "@/lib/taxonomy";
+import { isLongWord } from "@/lib/text";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Filter = PublicProject["category"] | "all";
@@ -19,7 +20,7 @@ type Filter = PublicProject["category"] | "all";
  * Editorial index of work (Concept C) with category filtering. On fine pointers a device preview
  * follows the cursor. Numbering stays tied to the full catalogue so it matches the case studies.
  */
-export function IndexList({ projects }: { projects: PublicProject[] }) {
+export function IndexList({ projects, filterable = true }: { projects: PublicProject[]; filterable?: boolean }) {
   const reduce = useReducedMotion();
   const [filter, setFilter] = useState<Filter>("all");
   const [hover, setHover] = useState<number | null>(null);
@@ -41,6 +42,7 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
       }}
       onPointerLeave={() => setHover(null)}
     >
+      {filterable ? (
       <div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">
         {filters.map((f) => {
           const on = filter === f;
@@ -61,6 +63,7 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
           );
         })}
       </div>
+      ) : null}
       <p className="sr-only" aria-live="polite">
         {shown.length} {shown.length === 1 ? "project" : "projects"} shown
       </p>
@@ -93,7 +96,9 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
               <span className="project-ink font-serif text-xl italic" style={{ ["--ink" as string]: p.accent }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="type-display flex min-w-0 items-center gap-[0.3em] text-[clamp(2rem,5vw,4.2rem)] transition-transform duration-500 group-hover:translate-x-2">
+              <span
+                className={`type-display flex min-w-0 items-center gap-[0.3em] transition-transform duration-500 group-hover:translate-x-2 ${isLongWord(p.name.text) ? "text-[clamp(1.5rem,4.4vw,3.6rem)]" : "text-[clamp(2rem,5vw,4.2rem)]"}`}
+              >
                 {p.assets.icon ? <AppIcon icon={p.assets.icon} size="0.85em" /> : anyIcon ? <span aria-hidden className="inline-block size-[0.85em] shrink-0" /> : null}
                 <C p={p.name} />
               </span>

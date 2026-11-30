@@ -14,7 +14,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:export",
     "test:export": "vitest run tests/",
     "assets": "node scripts/assets.mjs",
-    "assets:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-app-assets.ts && node scripts/assets.mjs --mode preview"
+    "assets:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-app-assets.ts && node scripts/assets.mjs --mode preview",
+    "assets:approve": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/approve-assets.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

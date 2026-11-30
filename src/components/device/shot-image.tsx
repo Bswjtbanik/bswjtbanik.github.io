@@ -36,7 +36,7 @@ export function ShotImage({
       </picture>
       {!shot.approved ? (
         <span className="absolute bottom-[4%] left-1/2 z-10 -translate-x-1/2 rounded-full border border-dashed border-swift/70 bg-black/75 px-[2.5cqi] py-[0.8cqi] font-mono text-[2.6cqi] whitespace-nowrap text-swift">
-          Preview · permission pending
+          {shot.excluded ? "Excluded · personal data" : "Preview · permission pending"}
         </span>
       ) : null}
     </div>

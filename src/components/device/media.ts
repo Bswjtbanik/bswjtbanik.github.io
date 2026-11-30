@@ -10,6 +10,8 @@ export type AssetImage = {
   widths: number[];
   /** False only in preview builds: permission or review is not yet verified. */
   approved: boolean;
+  /** Preview builds only: hard-excluded from production, with the reason. */
+  excluded?: string;
 };
 
 export type Shot = AssetImage & { kind: "home" | "feature" | "store"; caption: Pub | null; alt: string };

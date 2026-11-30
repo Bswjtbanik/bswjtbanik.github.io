@@ -13,6 +13,8 @@ const Entry = z.object({
   sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   permission: StringClaim,
   review: StringClaim,
+  /** Hard stop: never published, whatever the claims say (e.g. visible personal data). */
+  exclude: z.enum(["personal-data"]).optional(),
 });
 /**
  * home / feature: raw app screens, shown inside the device frame.
@@ -49,5 +51,5 @@ export const AssetManifestSchema = z.object({
 
 export type AssetManifest = z.infer<typeof AssetManifestSchema>;
 export const assetManifest: AssetManifest = AssetManifestSchema.parse(raw);
-export const isApproved = (e: { permission: { status: string }; review: { status: string } }) =>
-  e.permission.status === "verified" && e.review.status === "verified";
+export const isApproved = (e: { permission: { status: string }; review: { status: string }; exclude?: string }) =>
+  !e.exclude && e.permission.status === "verified" && e.review.status === "verified";

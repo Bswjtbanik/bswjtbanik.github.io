@@ -96,6 +96,32 @@ describe("asset pipeline", () => {
     expect(ls("public/projects/demo")).toContain("home.1179x2556.w480.avif");
   });
 
+  it("never publishes an excluded asset, even with both claims verified", async () => {
+    manifest(true, true);
+    const file = path.join(root, "src/content/assets.json");
+    const { readFileSync } = await import("node:fs");
+    const m = JSON.parse(readFileSync(file, "utf8"));
+    m.projects.demo.screenshots[0].exclude = "personal-data";
+    writeFileSync(file, JSON.stringify(m));
+    await processAssets({ root, mode: "production", ...quiet });
+    expect(ls("public/projects/demo").some((f) => f.startsWith("home."))).toBe(false);
+  });
+
+  it("approval script verifies claims but refuses excluded assets", async () => {
+    manifest(false, false);
+    const file = path.join(root, "src/content/assets.json");
+    const { readFileSync } = await import("node:fs");
+    const m = JSON.parse(readFileSync(file, "utf8"));
+    m.projects.demo.screenshots[0].exclude = "personal-data";
+    writeFileSync(file, JSON.stringify(m));
+    const { approveAssets } = await import("../../scripts/approve-assets");
+    const r = approveAssets({ root, slug: "demo", files: ["icon.png", "home.png"], date: "2026-11-30" });
+    expect(r).toEqual({ done: ["icon.png"], refused: ["home.png (excluded: personal-data)"] });
+    const after = JSON.parse(readFileSync(file, "utf8")).projects.demo;
+    expect([after.icon.permission.status, after.icon.review.status]).toEqual(["verified", "verified"]);
+    expect(after.screenshots[0].permission.status).toBe("missing");
+  });
+
   it("writes a checklist of every expected asset", async () => {
     manifest(false, false);
     rmSync(path.join(root, "assets/projects/demo/icon.png"));
