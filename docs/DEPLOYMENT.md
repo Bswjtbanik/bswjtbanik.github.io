@@ -57,6 +57,23 @@ open https://bswjtbanik.github.io/
 | Redeploy an earlier good build without touching git | GitHub → Actions → *Deploy to GitHub Pages* → pick the last good run → **Re-run all jobs** (or `gh run rerun <run-id>`). It rebuilds and redeploys that run's commit. |
 | Restore the pre-v2 site entirely | `git revert -m 1 <v2-merge-commit> && git push origin master`, then Settings → Pages → Source: **Deploy from a branch** → `master` / root (or `gh api -X PUT repos/Bswjtbanik/bswjtbanik.github.io/pages -f build_type=legacy -f "source[branch]=master" -f "source[path]=/"`). The revert removes the deploy workflow, so branch-based Pages serves the restored legacy files. The `legacy-site-2026-11` tag holds the exact previous site. |
 
+## Holding page (site offline)
+
+GitHub does not allow unpublishing Pages for a `username.github.io` repository, so "offline" means
+serving the minimal page in `holding/` (name, title, contact links; `noindex`).
+
+```sh
+gh workflow disable deploy.yml --repo Bswjtbanik/bswjtbanik.github.io   # stop portfolio deploys
+gh workflow run holding-page.yml --repo Bswjtbanik/bswjtbanik.github.io # show the holding page
+```
+
+Bring the portfolio back:
+
+```sh
+gh workflow enable deploy.yml --repo Bswjtbanik/bswjtbanik.github.io
+gh workflow run deploy.yml --repo Bswjtbanik/bswjtbanik.github.io
+```
+
 ## Publishing app icons and screenshots
 
 Downloaded App Store assets live in the git-ignored `assets/projects/<slug>/` and are never uploaded.
