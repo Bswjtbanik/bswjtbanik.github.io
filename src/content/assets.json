@@ -1,0 +1,1455 @@
+{
+  "$comment": "Asset manifest. Originals live in assets/projects/<slug>/ (git-ignored). An asset is published only when BOTH permission and review are 'verified'. See assets/README.md.",
+  "projects": {
+    "gozayaan": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/gozayaan/id1635126688 (App Store ID 1635126688, com.gozayaan.xyz, Go Zayaan PTE Limited), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "ee0bc4250a5f82b16be6c8c1afce07d8ffe1f8c299b0db72856266e7cc4c2d2f",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/gozayaan/id1635126688 (App Store ID 1635126688, com.gozayaan.xyz, Go Zayaan PTE Limited), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing",
+            "note": "Replace the illustrative home screen once publication permission is confirmed"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "5cc958689d232b9d632f23578538ee7f645df5fa478c841ad4b079782108c667",
+          "kind": "store",
+          "caption": {
+            "value": "Browse, compare, book",
+            "status": "unverified",
+            "note": "Headline of the App Store listing image"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed at full resolution: no personal data",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026 at full resolution: generic greeting ('Hello, Traveler'), public 2022 fares, public hotel names and a listing promo code; no personal, customer or internal data. Ready for Biswajit's publication review."
+          }
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "29f9cdb1e1cda4694e7c4bb3304d903cc86de36693dfaafb78a1e8a0519a1ec9",
+          "kind": "store",
+          "caption": {
+            "value": "Find the best deals for travel",
+            "status": "unverified",
+            "note": "Headline of the App Store listing image"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed at full resolution: no personal data",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026 at full resolution: generic greeting ('Hello, Traveler'), public 2022 fares, public hotel names and a listing promo code; no personal, customer or internal data. Ready for Biswajit's publication review."
+          }
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "540ccd30abb49b0c9d5011e717deb3bcf1adcd7c733b9ac7df2ad075f0c31e81",
+          "kind": "store",
+          "caption": {
+            "value": "Book flights to your destinations",
+            "status": "unverified",
+            "note": "Headline of the App Store listing image"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed at full resolution: no personal data",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026 at full resolution: generic greeting ('Hello, Traveler'), public 2022 fares, public hotel names and a listing promo code; no personal, customer or internal data. Ready for Biswajit's publication review."
+          }
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "972708f53858aad6e959e1b8efdfc615c4cffef7a55c9565a5a82e082518c281",
+          "kind": "store",
+          "caption": {
+            "value": "Hotels available for all locations",
+            "status": "unverified",
+            "note": "Headline of the App Store listing image"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed at full resolution: no personal data",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026 at full resolution: generic greeting ('Hello, Traveler'), public 2022 fares, public hotel names and a listing promo code; no personal, customer or internal data. Ready for Biswajit's publication review."
+          }
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "5d319216b651b5396da16a6006c8e42edb2b282dfe870d1cf3f279ba60e937fb",
+          "kind": "store",
+          "caption": {
+            "value": "Flexible online payment",
+            "status": "unverified",
+            "note": "Headline of the App Store listing image"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed at full resolution: no personal data",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026 at full resolution: generic greeting ('Hello, Traveler'), public 2022 fares, public hotel names and a listing promo code; no personal, customer or internal data. Ready for Biswajit's publication review."
+          }
+        }
+      ],
+      "store": {
+        "id": 1635126688,
+        "url": "https://apps.apple.com/my/app/gozayaan/id1635126688",
+        "name": "GoZayaan",
+        "developer": "Go Zayaan PTE Limited",
+        "bundleId": "com.gozayaan.xyz",
+        "storefront": "my",
+        "version": "1.1.21",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 5
+      }
+    },
+    "hometown": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/hometown-remittance-more/id6443832036 (App Store ID 6443832036, com.gz.hometown, Go Zayaan PTE Limited), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "21c9c1e72e37bd4e911c0a1f03829b9fee0819accff146cd57b49970c82eef80",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/hometown-remittance-more/id6443832036 (App Store ID 6443832036, com.gz.hometown, Go Zayaan PTE Limited), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "d33a48eaf0d1a11f56aacc8fb48b5b1eefd6c072616490fdea0bf0c90cf2bae8",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "e334a6136c2dc5232fb7183090032b2ee2ce931b0f0795a52063190c20695c92",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "b67788e9416774641cd425c59af117db57b1efdcba08780645139558b8d92a7f",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "68ca9b8937ffbba4a0ccc6c4e70ba3f14aa46cefcf930b6aea56b74352a6ef2c",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "fcc39f503d0f1bf13e204e8cb887f1e811a79bda6ef3ccef730403fb18960022",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 5]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-6.png",
+          "sha256": "8c9c1fee86f9b4af04b3ba2ca59957f37683650fa87433f674ac256181555a0a",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 6]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-7.png",
+          "sha256": "f2fe864e5bf66d0c8d9a6ccb3a684fcb8f2dbe5acab2f1d24944ca4f89800792",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 7]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-8.png",
+          "sha256": "2c954f361549ec79c5c0b3f806548d7fc92101a742009b9e80151c7d4e883062",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 8]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        },
+        {
+          "file": "appstore-9.png",
+          "sha256": "ee36dd8a764fc2333ffaa11c0909625deda8f93fcf65bfd29fab841dba058702",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 9]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Needs a closer review]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026 at contact-sheet size: Bengali marketing composite; small on-screen text (names, booking references) could not be fully checked."
+          }
+        }
+      ],
+      "store": {
+        "id": 6443832036,
+        "url": "https://apps.apple.com/my/app/hometown-remittance-more/id6443832036",
+        "name": "Hometown - Remittance & More",
+        "developer": "Go Zayaan PTE Limited",
+        "bundleId": "com.gz.hometown",
+        "storefront": "my",
+        "version": "3.0.14",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 9
+      }
+    },
+    "hometown-loan": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/hometown-loan/id6758653751 (App Store ID 6758653751, com.hometown.loan, GO HOMETOWN SDN. BHD.), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "671fd0bbd7288234c4629d384aa57916b0a8f7071bea8123250304b27959f8a6",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/hometown-loan/id6758653751 (App Store ID 6758653751, com.hometown.loan, GO HOMETOWN SDN. BHD.), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "9c658941cc71b689556b78cb2677999c691c1d2b02a2462298bd8b3d0772b353",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a person's full name in the greeting. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "2860432e7683623c6cd002b2f2a793b90c588c36646e6c3dc9f843871521588e",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a person's full name in the greeting. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "5baca1c027605a7875f95f861f518a31f029ba8ea29235eaa5c7496f87cc6687",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "aa1e00a052b33b3642fbd3db7d7f3655465c7892ee4a5852b9bc8994e5867253",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        }
+      ],
+      "store": {
+        "id": 6758653751,
+        "url": "https://apps.apple.com/my/app/hometown-loan/id6758653751",
+        "name": "Hometown Loan",
+        "developer": "GO HOMETOWN SDN. BHD.",
+        "bundleId": "com.hometown.loan",
+        "storefront": "my",
+        "version": "1.0.1",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 4
+      }
+    },
+    "myprime": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/myprime/id1351821868 (App Store ID 1351821868, bd.com.primebank.pib.primebank, Prime Bank Limited), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "14716a2cb51aa61cab62dedc8243e7dd80b8471b951bf9f00c10eb213c2228d4",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/myprime/id1351821868 (App Store ID 1351821868, bd.com.primebank.pib.primebank, Prime Bank Limited), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "8f060741bf7d3d6c7ab436cdd987ae795463f48eb9cbf769128849e6c4b376b1",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a login ID. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "59099d1b2249e2d0c9f75b981c3ffc2420ed3056d77059d8ae53f29caa0f36cb",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name, account number and balance. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "9157131a767442288a4aa7f72459b4324969dd91638a394d0687d3cb78a53662",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "62375f09819ae16b5978bf570fa60babe504439a142176c8dcde3e3e07f3ed55",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "280eb5642bfb26351c811571b7e6c3a7ccfc977c84eb0eb5e5f059a8308715d5",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 5]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        }
+      ],
+      "store": {
+        "id": 1351821868,
+        "url": "https://apps.apple.com/my/app/myprime/id1351821868",
+        "name": "MyPrime",
+        "developer": "Prime Bank Limited",
+        "bundleId": "bd.com.primebank.pib.primebank",
+        "storefront": "my",
+        "version": "2.0.34",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 5
+      }
+    },
+    "connect-internet-banking": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/connect-internet-banking/id1513471000 (App Store ID 1513471000, com.shimantobank.connect, SHIMANTO BANK LIMITED), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "cfba9805a91fb387c3dd32d1dfc98747fa11dd315207f07e53b72947ec1833f3",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/connect-internet-banking/id1513471000 (App Store ID 1513471000, com.shimantobank.connect, SHIMANTO BANK LIMITED), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "9aeb51c044ab385d151ac669a8e07be0aa74a9fafd50929646b96d217181a832",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a login ID. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "aab2ef91ded8239b81fd22c99203c4bc8edbbd61743ce0fb10c9bd6026d2e860",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name on a card. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "ca00f580ad59c4d4944e5be84e99f847bc57aac1c4e0f9192338c38062d3048c",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "f8cc87df5ab2915458ac4d491a464759dc298da45f7c6ac03d318f5577d49bc8",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "54701b87a65a85884162a384f56974020744db81aab1b7a2209dda02629f382e",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 5]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-6.png",
+          "sha256": "8d7275d13b5614707d6128564ba0d8363cc2302aba21e04bdf130d4c837a2d8f",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 6]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-7.png",
+          "sha256": "4b78f3bed3d6acc3057c792a50b5939d92f3b7c7615dcd2433cb241365b726b6",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 7]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        }
+      ],
+      "store": {
+        "id": 1513471000,
+        "url": "https://apps.apple.com/my/app/connect-internet-banking/id1513471000",
+        "name": "Connect Internet Banking",
+        "developer": "SHIMANTO BANK LIMITED",
+        "bundleId": "com.shimantobank.connect",
+        "storefront": "my",
+        "version": "2.0.25",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 7
+      }
+    },
+    "nblipower": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/nbl-apps/id1529330952 (App Store ID 1529330952, com.cibl.NBL-iPower, National Bank Limited), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "9f82c071b1bb0452a7e563ed53430332a3d702d4070defd8d852f29d2d9f8c57",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/nbl-apps/id1529330952 (App Store ID 1529330952, com.cibl.NBL-iPower, National Bank Limited), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "3b8537d8e34db687fa750a0689f546abc79b68578f3abf61646be47069f0508a",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "1a65c9ec031e6d8a0c215fc1b15d3e75cf3df67923db8150fd80c55402bf1acf",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows customer names and a partial card number. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "2479aa30dae0ca8477fdf54ba86c5a090bd925e43e70f101551bb5039b041414",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name and email address. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "8dcad23c578c0d8bbcb2cf3dfb36a031c6183303b34d4e665804ad93e75221b0",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows account and card numbers. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "47d43961b8eaf3be971c37a861969b9e4c4f3cb38034b7d8b297ddeadbbeb8f9",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 5]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        }
+      ],
+      "store": {
+        "id": 1529330952,
+        "url": "https://apps.apple.com/my/app/nbl-apps/id1529330952",
+        "name": "NBL Apps",
+        "developer": "National Bank Limited",
+        "bundleId": "com.cibl.NBL-iPower",
+        "storefront": "my",
+        "version": "5.0.10",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 5
+      }
+    },
+    "nrbc-planet": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/nrbc-planet/id1473237220 (App Store ID 1473237220, com.nrbc.NRBC-PLANET, NRB Commercial Bank Limited), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "e59529b703789579b5dd4d13307d430b676ad049af1d81e3c6da0ef5afb26785",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/nrbc-planet/id1473237220 (App Store ID 1473237220, com.nrbc.NRBC-PLANET, NRB Commercial Bank Limited), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "3417ad7ddd51fb4ee4cfad70a0e5b708d8c43b0566f5b37eabdbad6c56d532a6",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "cd41dbf5e8ad61e06cd08753b183e1dda07eaa9de579824c9f4b03d13e9fafd3",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "f2d943948bba917e11fae8645e5a899b1b6b6e5572319a24c73629dc6efd4bc1",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "d1223d99a12c667452d19a5f4cb6086e1dbf5a2d11d4cdc9b707bf9a83220cee",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "0b15eba8123ad7e430d709d8ccd32661f0e2908386f717dc8619414006dd7c7a",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 5]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-6.png",
+          "sha256": "31cac8c3a7f314699c48e3095081a5fbc335d10b94331590ffdd6eba75be88b9",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 6]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-7.png",
+          "sha256": "63310c0a8da62a2d37175966b0a89d97994250af9e79854685742300fc646bf1",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 7]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-8.png",
+          "sha256": "32f9d427c76f1da8b2732b1760d83f2164a616ab181688b3128ba0d7dac6c624",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 8]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows branch staff names, email addresses and phone numbers. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-9.png",
+          "sha256": "e7358f75b656772965258c2adff74821c6a16d6e058b08409a36a14c26f3352c",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 9]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        }
+      ],
+      "store": {
+        "id": 1473237220,
+        "url": "https://apps.apple.com/my/app/nrbc-planet/id1473237220",
+        "name": "NRBC PLANET",
+        "developer": "NRB Commercial Bank Limited",
+        "bundleId": "com.nrbc.NRBC-PLANET",
+        "storefront": "my",
+        "version": "5.2",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 9
+      }
+    },
+    "shahjalal-touchpay": {
+      "source": {
+        "value": "Apple App Store listing, retrieved 2026-11-30",
+        "status": "unverified",
+        "note": "https://apps.apple.com/my/app/shahjalaltouchpay/id6745006423 (App Store ID 6745006423, com.sjbplc.shahjalaltouchpay, Shahjalal Islami Bank Limited), retrieved 2026-11-30"
+      },
+      "icon": {
+        "file": "icon.png",
+        "sha256": "7c361df83a185d560cca5b4653274917701b39c4b951042fa11d19083e665b90",
+        "permission": {
+          "value": "[Permission to republish the official app icon]",
+          "status": "missing",
+          "note": "Public App Store artwork \u2014 downloading it does not grant permission to republish"
+        },
+        "review": {
+          "value": "Official listing artwork, unmodified",
+          "status": "unverified",
+          "note": "Identity checked by script: https://apps.apple.com/my/app/shahjalaltouchpay/id6745006423 (App Store ID 6745006423, com.sjbplc.shahjalaltouchpay, Shahjalal Islami Bank Limited), retrieved 2026-11-30"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        },
+        {
+          "file": "appstore-1.png",
+          "sha256": "8999d4d7f2e2e12c832398d3d9696af3cce0d6dd3a4f355e4f65d83829bc5874",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 1]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a user ID. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-2.png",
+          "sha256": "b1fe26d1bb8efe3e6dbd764b8c40107677f16ec8c396bb76372deba95bb0e6f2",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 2]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name and account number. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-3.png",
+          "sha256": "f19ca578435b18bc617589fc2bb4a16e8cf680ea8d826ecc5672496bad8d4a48",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 3]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name and partial card number. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-4.png",
+          "sha256": "69a0e011940650d0d9a10fb171c73a25611b2b69307219c581fb02e36b9498f1",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 4]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "[Contains personal data]",
+            "status": "missing",
+            "note": "Reviewed 30 Nov 2026: shows a customer name and partial card number. Do not republish as-is."
+          },
+          "exclude": "personal-data"
+        },
+        {
+          "file": "appstore-5.png",
+          "sha256": "5c1704946447766b6bed6fe250f5c542061cfe718094d09cb70e36a58c6da0f2",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 5]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-6.png",
+          "sha256": "238ae510769abc38a530e6bce74e87cf4478d0773821c8c4a992b31a003b61d4",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 6]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-7.png",
+          "sha256": "885025113566905439176ff0e4e43b4a49b331d2902df93bc7a566babb091b5c",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 7]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        },
+        {
+          "file": "appstore-8.png",
+          "sha256": "12cd71d631f6f25f2e979de1ee9a7e4971fe55ceb4782aaffcd56606831ce629",
+          "kind": "store",
+          "caption": {
+            "value": "[Caption for App Store screenshot 8]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to republish this App Store screenshot]",
+            "status": "missing",
+            "note": "Public App Store screenshot \u2014 downloading it does not grant permission to republish"
+          },
+          "review": {
+            "value": "Reviewed: no personal data seen",
+            "status": "unverified",
+            "note": "Reviewed 30 Nov 2026: marketing composite with its own device frame; no personal data seen. Show unmodified, outside device mockups."
+          }
+        }
+      ],
+      "store": {
+        "id": 6745006423,
+        "url": "https://apps.apple.com/my/app/shahjalaltouchpay/id6745006423",
+        "name": "ShahjalalTouchPay",
+        "developer": "Shahjalal Islami Bank Limited",
+        "bundleId": "com.sjbplc.shahjalaltouchpay",
+        "storefront": "my",
+        "version": "1.1.16",
+        "retrieved": "2026-11-30",
+        "icon": {
+          "file": "icon.png",
+          "width": 1024,
+          "height": 1024
+        },
+        "screenshots": 8
+      }
+    }
+  }
+}
