@@ -1,0 +1,80 @@
+name: Deploy to GitHub Pages
+
+# Publishes https://bswjtbanik.github.io from master. Requires Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel a deployment that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # version from package.json "packageManager"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Asset permission gate — committed files
+        # Only approved, non-excluded, complete outputs may be in public/projects; no private originals tracked.
+        run: pnpm assets:verify
+
+      - name: Production static export
+        # Verified content only. Originals are never in CI: approved assets come from committed public/projects/.
+        run: pnpm build
+
+      - name: Content leak check — no unverified claim, note or draft in the export
+        run: pnpm test:export
+
+      - name: Asset permission gate — export
+        run: pnpm assets:verify --out out
+
+      - name: Guard — never deploy a preview build
+        run: |
+          test -z "${NEXT_PUBLIC_CONTENT_PREVIEW:-}"
+          if grep -rqs "dotted = unverified" out; then echo "Preview banner found in export" >&2; exit 1; fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # deploy to Pages
+      id-token: write # verify the deployment originates from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

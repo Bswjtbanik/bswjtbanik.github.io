@@ -20,7 +20,8 @@ export function Footer({ sections }: { sections: PublicSections }) {
             {anyShots
               ? "App screenshots are shown with permission; all other app screens are illustrative wireframes."
               : "App screens on this site are illustrative wireframes, not production apps."}{" "}
-            Engineering examples are original and are not taken from any employer or client codebase.
+            Engineering examples are original and are not taken from any employer or client codebase. Product and
+            company names belong to their owners; their use implies no endorsement.
           </p>
         </div>
         <nav aria-label="Footer">

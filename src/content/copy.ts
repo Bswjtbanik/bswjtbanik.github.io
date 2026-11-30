@@ -7,6 +7,8 @@ import { StringClaim } from "./schema";
  */
 const DRAFT = "Drafted copy — provisional until reviewed";
 const d = (value: string) => ({ value, status: "unverified" as const, note: DRAFT });
+/** Copy supplied word-for-word by Biswajit in the launch brief (30 Nov 2026). */
+const own = (value: string) => ({ value, status: "verified" as const, note: "Provided by Biswajit, 30 Nov 2026 (launch brief)" });
 
 export const copy = z
   .object({
@@ -20,9 +22,10 @@ export const copy = z
     contactLine: StringClaim,
   })
   .parse({
-    heroLines: [d("iOS,"), d("engineered"), d("for trust.")],
-    heroSummary: d(
-      "I design and build iOS apps for travel, remittance and banking — products where trust, security and craft matter as much as features.",
+    // "Engineering exceptional mobile experiences." — one claim per displayed line.
+    heroLines: [own("Engineering"), own("exceptional"), own("mobile"), own("experiences.")],
+    heroSummary: own(
+      "Senior iOS Engineer with 8+ years of professional experience across travel technology, fintech, and digital banking.",
     ),
     workIntro: d("Eight products across travel technology, fintech and digital banking, used by people moving money and moving countries."),
     expertiseIntro: d("The toolkit behind the work — deep in native iOS, careful with security, pragmatic about delivery."),

@@ -16,24 +16,35 @@ async function load(mode: "production" | "preview") {
 }
 
 describe("public boundary — production", () => {
-  it("publishes nothing that is not verified", async () => {
+  it("publishes exactly the launch content: identity, timeline, factual project references — nothing unconfirmed", async () => {
     const pub = await load("production");
-    expect(pub.publicProjects()).toEqual([]);
-    // The confirmed timeline is public: both employers with dates. Titles, highlights and stack are not.
-    expect(pub.publicExperience().map((r) => [r.company?.text, r.start?.text, r.end?.text, r.title, r.highlights, r.stack])).toEqual([
-      ["GoZayaan", "Sep 2021", "Present", null, [], []],
-      ["CIBL Technology Consultants Ltd.", "Aug 2018", "Sep 2021", null, [], []],
+    // Identity and contact are fully public.
+    const profile = pub.publicProfile();
+    expect(Object.entries(profile).filter(([, v]) => v === null).map(([k]) => k)).toEqual([]);
+    expect(profile.email?.text).toMatch(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/);
+    expect(pub.publicCopy().heroLines.map((l) => l.text).join(" ")).toBe("Engineering exceptional mobile experiences.");
+    expect(pub.publicCopy().workIntro).toBeNull(); // drafted copy stays private
+    // Timeline: both employers with dates and titles; highlights and stack stay private.
+    expect(pub.publicExperience().map((r) => [r.company?.text, r.title?.text, r.start?.text, r.end?.text, r.highlights, r.stack])).toEqual([
+      ["GoZayaan", "Senior Software Engineer — iOS", "Sep 2021", "Present", [], []],
+      ["CIBL Technology Consultants Ltd.", "iOS Engineering", "Aug 2018", "Sep 2021", [], []],
     ]);
-    // Navigation only links sections that render.
-    expect(pub.publicSections()).toEqual({ work: false, expertise: false, journey: true, writing: false, contact: true });
-    expect(pub.publicExpertise()).toEqual([]);
+    expect(pub.publicEducation()).toMatchObject({ degree: { text: "Bachelor of Science in Computer Science and Engineering" }, period: null });
+    // Projects: factual references only.
+    const projects = pub.publicProjects();
+    expect(projects).toHaveLength(8);
+    for (const p of projects) {
+      expect([p.tagline, p.role, p.period, p.overview, p.outcome, p.architecture], p.slug).toEqual([null, null, null, null, null, null]);
+      expect([p.contributions, p.stack, p.challenges], p.slug).toEqual([[], [], []]);
+      expect(p.appStore?.text, p.slug).toMatch(/^https:\/\/apps\.apple\.com\//);
+      expect(p.employerName?.status, p.slug).toBe("verified");
+      expect(p.assets, p.slug).toEqual({ icon: null, shots: [], storeShots: [], source: null }); // no asset is approved yet
+      expect(p.permissions, p.slug).toEqual({ branding: null, screenshots: null });
+    }
+    // Every linked section renders; nothing optional leaves an empty shell.
+    expect(pub.publicSections()).toEqual({ work: true, expertise: true, about: true, journey: true, writing: false, contact: true });
     expect(pub.publicArticles()).toEqual([]);
     expect(pub.publicLabItems()).toEqual([]);
-    expect(pub.publicEducation()).toBeNull();
-    const published = Object.entries(pub.publicProfile()).filter(([, v]) => v !== null).map(([k]) => k);
-    expect(published).toEqual(["currentCompany", "previousCompany", "email"]);
-    expect(pub.publicProfile().email?.text).toMatch(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/);
-    expect(pub.publicCopy().heroLines).toEqual([]);
   });
 });
 
@@ -44,7 +55,7 @@ describe("public boundary — preview", () => {
     expect(projects.map((p) => p.slug)).toEqual([
       "gozayaan", "hometown", "hometown-loan", "myprime", "connect-internet-banking", "nblipower", "nrbc-planet", "shahjalal-touchpay",
     ]);
-    expect(projects[0].name.note).toMatch(/branding permission/);
+    expect(projects[0].name.note).toMatch(/factual project reference/i);
     expect(projects.some((p) => p.contributions.some((c) => c.note))).toBe(true);
   });
 
@@ -66,8 +77,8 @@ describe("public boundary — preview", () => {
       expect(p.role.status, p.slug).toBe("missing");
       for (const c of [...p.stack, ...p.contributions]) expect(c.status, p.slug).not.toBe("verified");
       for (const f of [p.product.summary, ...p.product.features]) expect(f.note, p.slug).toMatch(/App Store listing/);
+      for (const c of [p.tagline, p.outcome, p.period, p.overview]) expect(c.status, p.slug).not.toBe("verified");
     }
-    for (const p of projects) expect(p.name.status, p.slug).not.toBe("verified"); // branding permission pending
   });
 
   it("publishes the owner-supplied MyPrime App Store link verbatim", async () => {
@@ -92,11 +103,11 @@ describe("public boundary — preview", () => {
     expect(ht.employerName).toMatchObject({ text: "GoZayaan", status: "verified" });
   });
 
-  it("separates the employer (CIBL, verified) from the client bank (pending branding permission)", async () => {
+  it("separates the employer (CIBL) from the client bank", async () => {
     const pub = await load("preview");
     const nbl = pub.publicProject("nblipower")!;
     expect(nbl.employerName).toMatchObject({ text: "CIBL Technology Consultants Ltd.", status: "verified" });
-    expect(nbl.context).toMatchObject({ text: "National Bank PLC", status: "unverified" });
+    expect(nbl.context).toMatchObject({ text: "National Bank PLC", status: "verified" });
     expect(nbl.product.appStoreName?.text).toBe("NBL Apps");
   });
 

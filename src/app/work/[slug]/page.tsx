@@ -25,7 +25,9 @@ export const generateStaticParams = () => staticSlugs(publicProjects());
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = publicProject((await params).slug);
   if (!p) return {};
-  return { title: p.name.text, description: p.tagline?.text };
+  // Tagline when approved; otherwise the published listing summary; otherwise a factual one-liner.
+  const description = p.tagline?.text ?? p.product.summary?.text ?? `${p.name.text} — ${categoryLabel[p.category]} iOS project case study.`;
+  return { title: p.name.text, description };
 }
 
 /** Case study: Concept C's editorial layout with Concept A's device presentation. */

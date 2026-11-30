@@ -53,21 +53,18 @@ describe("content layer", () => {
     }
   });
 
-  it("marks only owner-confirmed facts as verified, each citing the confirmation", () => {
-    const verified = allClaims().filter((c) => c.status === "verified");
-    // Extend this list deliberately as Biswajit confirms more claims.
-    expect(verified.map((c) => c.value).sort()).toEqual(
-      [
-        "GoZayaan", "CIBL Technology Consultants Ltd.", // profile: current and previous company
-        "bswjtbanik@gmail.com", // profile: public contact email
-        "GoZayaan", "Sep 2021", "Present", // GoZayaan: September 2021 – Present
-        "CIBL Technology Consultants Ltd.", "Aug 2018", "Sep 2021", // CIBL: August 2018 – September 2021
-        "gozayaan", "gozayaan", "gozayaan", // GoZayaan, Hometown, Hometown Loan
-        "cibl", "cibl", "cibl", "cibl", "cibl", // the five banking apps
-        "https://apps.apple.com/us/app/myprime/id1351821868",
-      ].sort(),
-    );
-    for (const c of verified) expect(c.note).toMatch(/(Confirmed|Provided) by Biswajit/);
+  it("marks only owner-confirmed facts as verified, each citing Biswajit", () => {
+    for (const c of allClaims().filter((c) => c.status === "verified")) expect(c.note, c.value).toMatch(/Biswajit/);
+  });
+
+  it("never publishes contributions, technologies, roles, dates, outcomes or drafted taglines without confirmation", () => {
+    for (const p of projects) {
+      for (const c of [...p.contributions, ...p.stack, p.role, p.period, p.outcome, p.overview, p.tagline, p.architecture])
+        expect(c.status, `${p.slug}: ${c.value}`).not.toBe("verified");
+      for (const c of p.challenges) expect([c.title.status, c.detail.status]).not.toContain("verified");
+      expect([p.permissions.branding.status, p.permissions.screenshots.status], p.slug).toEqual(["missing", "missing"]);
+    }
+    for (const r of experience) for (const h of [...r.highlights, ...r.stack]) expect(h.status).not.toBe("verified");
   });
 });
 

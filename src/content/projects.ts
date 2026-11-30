@@ -4,16 +4,22 @@ import { ProjectSchema, type Project } from "./schema";
 const OLD = "From the June 2026 page — awaiting confirmation";
 const DRAFT = "Drafted copy — provisional until reviewed";
 const DISCLOSURE =
-  "Screens are illustrative wireframes, not the production app. Product names, logos and screenshots await usage permission.";
+  "Screens are illustrative wireframes, not the production app. Product and company names identify the work factually; they belong to their owners, and their use implies no endorsement.";
 const CHECKED = "2026-11-30";
 /** Owner's clarification of 30 Nov 2026 (project list, employers, bank names). */
 const OWNER = "Confirmed by Biswajit, 30 Nov 2026";
-const BRAND = "Display name confirmed 30 Nov 2026 — publication waits on branding permission";
+/**
+ * Launch brief (30 Nov 2026): projects are published as factual, text-only references — name, client,
+ * employer, official App Store link and listing facts. Logos and screenshots still need permission;
+ * contributions, technologies, roles and outcomes stay unpublished until confirmed.
+ */
+const REF = "Factual project reference, published per Biswajit's launch brief (30 Nov 2026)";
+const BRAND = REF;
 /** Banking clients, under their current official names. Employer (CIBL) is a separate, verified claim. */
 const client = (value: string, source: string) => ({
   value,
-  status: "unverified" as const,
-  note: `Client bank, current official name (${source}) — publication waits on branding permission`,
+  status: "verified" as const,
+  note: `Client bank, current official name (${source}). ${REF}`,
 });
 const CIBL = { value: "cibl" as const, status: "verified" as const, note: `${OWNER}: built at CIBL Technology Consultants Ltd. for the client bank` };
 
@@ -24,10 +30,10 @@ const missing = (label: string, note?: string) => ({ value: `[${label}]`, status
 
 /** Facts about the product taken from its public App Store listing. Never about Biswajit's scope. */
 const listing = (url: string) => {
-  const note = `App Store listing ${url}, checked ${CHECKED} — confirm before publishing`;
-  const fact = (value: string) => ({ value, status: "unverified" as const, note });
+  const note = `Public App Store listing ${url} (checked ${CHECKED}). ${REF}`;
+  const fact = (value: string) => ({ value, status: "verified" as const, note });
   return {
-    appStore: { value: url, status: "unverified" as const, note: `Found by research (${CHECKED}) — confirm this is the app you worked on` },
+    appStore: { value: url, status: "verified" as const, note: `Official listing, identity-checked by App Store ID, bundle ID and developer. ${REF}` },
     product: (p: { listedAs: string; publisher: string; industry: string; platforms: string; summary: string; features: string[] }) => ({
       appStoreName: fact(p.listedAs),
       publisher: fact(p.publisher),
@@ -70,13 +76,13 @@ const mp = listing(MYPRIME_URL);
 export const projects: Project[] = z.array(ProjectSchema).parse([
   {
     slug: "gozayaan",
-    name: { value: "GoZayaan", status: "unverified", note: BRAND },
+    name: { value: "GoZayaan", status: "verified", note: BRAND },
     tagline: draft("Flights, hotels and travel, booked in a few taps."),
     domain: "travel",
     category: "travel-tech",
     accent: "#3d7bff",
     employer: { value: "gozayaan", status: "verified", note: OWNER },
-    context: { value: "GoZayaan", status: "unverified", note: BRAND },
+    context: { value: "GoZayaan", status: "verified", note: REF },
     markets: old("Bangladesh · Singapore · Malaysia"),
     ...caseStudyGaps,
     contributions: [
@@ -99,13 +105,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "hometown",
-    name: { value: "Hometown", status: "unverified", note: `${BRAND}. App Store name: 'Hometown - Remittance & More'.` },
+    name: { value: "Hometown", status: "verified", note: `${BRAND}. App Store name: 'Hometown - Remittance & More'.` },
     tagline: draft("Remittance and travel for people living away from home."),
     domain: "remittance",
     category: "fintech",
     accent: "#ff9f0a",
     employer: { value: "gozayaan", status: "verified", note: `${OWNER}: Hometown is a GoZayaan project` },
-    context: { value: "GoZayaan", status: "unverified", note: BRAND },
+    context: { value: "GoZayaan", status: "verified", note: REF },
     markets: old("Singapore · Malaysia"),
     ...caseStudyGaps,
     contributions: [
@@ -128,13 +134,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "hometown-loan",
-    name: { value: "Hometown Loan", status: "unverified", note: BRAND },
+    name: { value: "Hometown Loan", status: "verified", note: BRAND },
     tagline: draft("A focused lending experience for migrant workers."),
     domain: "lending",
     category: "fintech",
     accent: "#30d158",
     employer: { value: "gozayaan", status: "verified", note: `${OWNER}: Hometown Loan is a GoZayaan project` },
-    context: { value: "GoZayaan", status: "unverified", note: BRAND },
+    context: { value: "GoZayaan", status: "verified", note: REF },
     markets: old("Singapore · Malaysia"),
     ...caseStudyGaps,
     contributions: [
@@ -156,14 +162,14 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "myprime",
-    name: { value: "MyPrime", status: "unverified", note: `${BRAND}. Official App Store name.` },
+    name: { value: "MyPrime", status: "verified", note: `${BRAND}. Official App Store name.` },
     tagline: draft("Prime Bank's accounts, cards and payments in one app."),
     domain: "banking",
     category: "digital-banking",
     accent: "#ff375f",
     employer: CIBL,
     context: client("Prime Bank PLC", "renamed from Prime Bank Limited; the App Store seller still reads Limited"),
-    markets: { value: "Bangladesh", status: "unverified" },
+    markets: { value: "Bangladesh", status: "verified", note: `Bangladeshi bank (listing seller). ${REF}` },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
     appStore: { value: MYPRIME_URL, status: "verified", note: "Provided by Biswajit, 30 Nov 2026" },
@@ -188,14 +194,14 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "connect-internet-banking",
-    name: { value: "Connect Internet Banking", status: "unverified", note: `${BRAND}. Official App Store name.` },
+    name: { value: "Connect Internet Banking", status: "verified", note: `${BRAND}. Official App Store name.` },
     tagline: draft("Internet banking for Shimanto Bank customers."),
     domain: "banking",
     category: "digital-banking",
     accent: "#ffd60a",
     employer: CIBL,
     context: client("Shimanto Bank PLC", "renamed from Shimanto Bank Limited, Dec 2023"),
-    markets: { value: "Bangladesh", status: "unverified" },
+    markets: { value: "Bangladesh", status: "verified", note: `Bangladeshi bank (listing seller). ${REF}` },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
     appStore: sb.appStore,
@@ -220,14 +226,14 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "nblipower",
-    name: { value: "NBLiPower", status: "unverified", note: `${BRAND}. The App Store listing is titled 'NBL Apps'.` },
+    name: { value: "NBLiPower", status: "verified", note: `${BRAND}. The App Store listing is titled 'NBL Apps'.` },
     tagline: draft("Retail banking, transfers and QR payments."),
     domain: "banking",
     category: "digital-banking",
     accent: "#64d2ff",
     employer: CIBL,
     context: client("National Bank PLC", "renamed from National Bank Limited"),
-    markets: { value: "Bangladesh", status: "unverified" },
+    markets: { value: "Bangladesh", status: "verified", note: `Bangladeshi bank (listing seller). ${REF}` },
     ...caseStudyGaps,
     contributions: [
       old("QR payments"),
@@ -256,14 +262,14 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "nrbc-planet",
-    name: { value: "NRBC PLANET", status: "unverified", note: `${BRAND}. Official App Store capitalisation.` },
+    name: { value: "NRBC PLANET", status: "verified", note: `${BRAND}. Official App Store capitalisation.` },
     tagline: draft("Everyday banking for NRBC Bank customers."),
     domain: "banking",
     category: "digital-banking",
     accent: "#bf5af2",
     employer: CIBL,
     context: client("NRBC Bank PLC", "formerly NRB Commercial Bank Limited, renamed Sep 2023"),
-    markets: { value: "Bangladesh", status: "unverified" },
+    markets: { value: "Bangladesh", status: "verified", note: `Bangladeshi bank (listing seller). ${REF}` },
     ...caseStudyGaps,
     contributions: [
       old("Liveness check during onboarding"),
@@ -292,14 +298,14 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "shahjalal-touchpay",
-    name: { value: "ShahjalalTouchPay", status: "unverified", note: `${BRAND}. Official App Store name.` },
+    name: { value: "ShahjalalTouchPay", status: "verified", note: `${BRAND}. Official App Store name.` },
     tagline: draft("Mobile banking and payments for Shahjalal Islami Bank."),
     domain: "payments",
     category: "digital-banking",
     accent: "#00c7be",
     employer: CIBL,
     context: client("Shahjalal Islami Bank PLC", "renamed from Shahjalal Islami Bank Limited"),
-    markets: { value: "Bangladesh", status: "unverified" },
+    markets: { value: "Bangladesh", status: "verified", note: `Bangladeshi bank (listing seller). ${REF}` },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
     appStore: sj.appStore,

@@ -11,11 +11,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run src/",
     "screens": "node scripts/screens.mjs --out .screenshots",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:export",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:export && pnpm assets:verify --out out",
     "test:export": "vitest run tests/",
     "assets": "node scripts/assets.mjs",
     "assets:fetch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-app-assets.ts && node scripts/assets.mjs --mode preview",
-    "assets:approve": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/approve-assets.ts"
+    "assets:approve": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/approve-assets.ts",
+    "assets:verify": "node scripts/verify-assets.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

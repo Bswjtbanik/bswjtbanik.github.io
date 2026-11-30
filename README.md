@@ -21,11 +21,17 @@ Node 22+ and pnpm (`corepack enable`).
 | `pnpm serve` | Serves `out/` at http://127.0.0.1:3200 like GitHub Pages |
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` | Quality gates |
 | `pnpm test:export` | Leak check: fails if anything unverified is in `out/` (run after `pnpm build`) |
-| `pnpm check` | All of the above, in order |
+| `pnpm check` | All of the above, in order, plus the asset permission gate on the export |
 | `pnpm assets -- --mode preview\|production` | Optimise app icons/screenshots and refresh `assets/CHECKLIST.md` (runs automatically before dev and builds) |
 | `pnpm assets:fetch` | Collect official icons + App Store screenshots via Apple's Lookup API (identity-checked, preview only) |
 | `pnpm assets:approve -- <slug> <file…>\|--all-store` | Record the owner's publication approval (refuses assets flagged `exclude`) |
+| `pnpm assets:verify [-- --out out]` | Deployment gate: only approved, complete, non-excluded assets committed/exported |
 | `pnpm screens -- [routes]` | Playwright screenshots to `.screenshots/` (`--themes dark,light --stops 0,1.5 --reduced`) |
+
+## Deployment
+
+GitHub Pages via GitHub Actions from `master` — see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the
+workflow, launch commands and rollback.
 
 ## Site map
 

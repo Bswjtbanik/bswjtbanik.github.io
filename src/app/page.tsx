@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUpRight, FileCode2, Mail } from "lucide-react";
 import { tokenColor, tokenizeSwift } from "@/components/code/swift";
 import { C } from "@/components/content/claim";
 import { topics } from "@/components/diagrams/registry";
+import { About } from "@/components/home/about";
+import { Domains } from "@/components/home/domains";
 import { Engineering } from "@/components/home/engineering";
 import { Expertise } from "@/components/home/expertise";
 import { Hero } from "@/components/home/hero";
@@ -40,6 +42,8 @@ export default function Home() {
     <main id="main">
       <Hero profile={profile} copy={copy} devices={devices} />
 
+      <About profile={profile} roles={roles} education={education} />
+
       {projects.length ? (
         <section id="work" aria-labelledby="work-title" className="scroll-mt-16 pt-24 sm:pt-32">
           <Container>
@@ -66,6 +70,15 @@ export default function Home() {
             <SectionHeading id="expertise-title" eyebrow="Expertise" title="The toolkit" muted="behind the work." intro={copy.expertiseIntro} />
             <div className="mt-14">
               <Expertise groups={groups} />
+            </div>
+          </Container>
+        </section>
+      ) : projects.length ? (
+        <section id="expertise" aria-labelledby="expertise-title" className="scroll-mt-16 border-t border-line py-24 sm:py-32">
+          <Container>
+            <SectionHeading id="expertise-title" eyebrow="Expertise" title="Three domains," muted="one platform." />
+            <div className="mt-14">
+              <Domains projects={projects} years={profile.experienceYears} />
             </div>
           </Container>
         </section>

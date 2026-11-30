@@ -1,30 +1,23 @@
 import { EducationSchema, ProfileSchema, type Education, type Profile } from "./schema";
 
-const BRIEF = "Owner's working profile (Nov 2026 brief) — awaiting final confirmation";
+/** Supplied by Biswajit in the launch brief of 30 Nov 2026. */
+const LAUNCH = "Provided by Biswajit, 30 Nov 2026 (launch brief)";
 
 export const profile: Profile = ProfileSchema.parse({
-  name: { value: "Biswajit Banik", status: "unverified", note: BRIEF },
-  title: { value: "Senior Software Engineer — iOS", status: "unverified", note: BRIEF },
-  experienceYears: { value: "8+", status: "unverified", note: BRIEF },
-  location: { value: "Dhaka, Bangladesh", status: "unverified", note: BRIEF },
+  name: { value: "Biswajit Banik", status: "verified", note: LAUNCH },
+  title: { value: "Senior Software Engineer — iOS", status: "verified", note: LAUNCH },
+  experienceYears: { value: "8+", status: "verified", note: LAUNCH },
+  location: { value: "Dhaka, Bangladesh", status: "verified", note: LAUNCH },
   currentCompany: { value: "GoZayaan", status: "verified", note: "Confirmed by Biswajit, 30 Nov 2026 (final employment history)" },
   previousCompany: { value: "CIBL Technology Consultants Ltd.", status: "verified", note: "Confirmed by Biswajit, 30 Nov 2026 (final employment history)" },
-  github: { value: "https://github.com/Bswjtbanik", status: "unverified", note: BRIEF },
-  linkedin: {
-    value: "https://www.linkedin.com/in/biswajit-banik-1b418972",
-    status: "unverified",
-    note: "From the June 2026 page — confirm it is current",
-  },
+  github: { value: "https://github.com/Bswjtbanik", status: "verified", note: LAUNCH },
+  linkedin: { value: "https://www.linkedin.com/in/biswajit-banik-1b418972", status: "verified", note: LAUNCH },
   email: { value: "bswjtbanik@gmail.com", status: "verified", note: "Provided by Biswajit as the public contact email, 30 Nov 2026" },
-  availability: {
-    value: "[Open to Senior, Staff and Lead iOS roles — remote / relocation preferences]",
-    status: "missing",
-    note: "Confirm what you are open to and where",
-  },
+  availability: { value: "Open to international opportunities", status: "verified", note: LAUNCH },
 });
 
 export const education: Education = EducationSchema.parse({
-  institution: { value: "American International University-Bangladesh (AIUB)", status: "unverified", note: BRIEF },
-  degree: { value: "BSc in Computer Science and Engineering", status: "unverified", note: BRIEF },
-  period: { value: "[Graduation year]", status: "missing", note: "Not provided" },
+  institution: { value: "American International University-Bangladesh (AIUB)", status: "verified", note: LAUNCH },
+  degree: { value: "Bachelor of Science in Computer Science and Engineering", status: "verified", note: LAUNCH },
+  period: { value: "[Graduation year]", status: "missing", note: "Omitted until available (launch brief)" },
 });

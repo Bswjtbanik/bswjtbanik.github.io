@@ -201,7 +201,9 @@ export const publicSections = () => {
   const p = publicProfile();
   return {
     work: publicProjects().length > 0,
-    expertise: publicExpertise().length > 0,
+    // Falls back to domain expertise derived from published projects (see components/home/domains).
+    expertise: publicExpertise().length > 0 || publicProjects().length > 0,
+    about: Boolean(p.name || p.title),
     journey: publicExperience().length > 0,
     writing: publicArticles().length > 0,
     contact: Boolean(p.email || p.linkedin || p.github),

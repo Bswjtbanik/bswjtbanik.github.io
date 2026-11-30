@@ -57,6 +57,7 @@ const ALLOWED = new Set([
   "MVVM",
   "TestFlight", // generic CI/CD diagram in the Lab
   "Travel", // category / domain UI label
+  "Secure Enclave", // label in the generic banking reference-architecture diagram
 ]);
 
 /** A string verified anywhere is public (e.g. "GoZayaan" as employer and as a product name). */

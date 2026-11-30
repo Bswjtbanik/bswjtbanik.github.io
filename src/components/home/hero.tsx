@@ -64,7 +64,10 @@ export function Hero({
             <C p={profile.location} />
           </p>
 
-          <h1 id="hero-title" className="type-display mt-5 text-[clamp(3rem,13vw,8.6rem)] sm:mt-6">
+          <h1
+            id="hero-title"
+            className={`type-display mt-5 sm:mt-6 ${lines.some((l) => l.text.length > 10) ? "text-[clamp(2.7rem,9.5vw,6.6rem)]" : "text-[clamp(3rem,13vw,8.6rem)]"}`}
+          >
             {lines.length ? (
               lines.map((l, i) => (
                 <span key={i} className="block overflow-hidden pb-[0.07em]">
@@ -73,7 +76,7 @@ export function Hero({
                     style={{ ["--d" as string]: `${0.08 + i * 0.09}s` }}
                   >
                     <C p={l} />
-                  </span>
+                  </span>{" "}
                 </span>
               ))
             ) : (
