@@ -15,7 +15,7 @@ export const profile: Profile = ProfileSchema.parse({
     status: "unverified",
     note: "From the June 2026 page — confirm it is current",
   },
-  email: { value: "[public contact email]", status: "missing", note: "No public email provided" },
+  email: { value: "bswjtbanik@gmail.com", status: "verified", note: "Provided by Biswajit as the public contact email, 30 Nov 2026" },
   availability: {
     value: "[Open to Senior, Staff and Lead iOS roles — remote / relocation preferences]",
     status: "missing",

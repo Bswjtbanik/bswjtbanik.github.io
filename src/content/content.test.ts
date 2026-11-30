@@ -59,6 +59,7 @@ describe("content layer", () => {
     expect(verified.map((c) => c.value).sort()).toEqual(
       [
         "GoZayaan", "CIBL Technology Consultants Ltd.", // profile: current and previous company
+        "bswjtbanik@gmail.com", // profile: public contact email
         "GoZayaan", "Sep 2021", "Present", // GoZayaan: September 2021 – Present
         "CIBL Technology Consultants Ltd.", "Aug 2018", "Sep 2021", // CIBL: August 2018 – September 2021
         "gozayaan", "gozayaan", "gozayaan", // GoZayaan, Hometown, Hometown Loan

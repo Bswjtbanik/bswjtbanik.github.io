@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileCode2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileCode2, Mail } from "lucide-react";
 import { tokenColor, tokenizeSwift } from "@/components/code/swift";
 import { C } from "@/components/content/claim";
 import { topics } from "@/components/diagrams/registry";
@@ -145,8 +145,14 @@ export default function Home() {
           </div>
           <ul className="mt-10 flex flex-wrap gap-3">
             {profile.email ? (
-              <li className="inline-flex items-center rounded-full border border-line-strong px-6 py-3.5">
-                <C p={profile.email} />
+              <li>
+                <a
+                  href={`mailto:${profile.email.text}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-accent-fill px-6 py-3.5 font-medium text-accent-fg transition-[filter] hover:brightness-110"
+                >
+                  <Mail size={16} aria-hidden />
+                  <C p={profile.email} />
+                </a>
               </li>
             ) : null}
             {profile.linkedin ? (

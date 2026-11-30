@@ -32,8 +32,9 @@ export function Footer({ sections }: { sections: PublicSections }) {
             {sections.contact ? <li><Link className="hover:text-fg" href="/#contact">Contact</Link></li> : null}
           </ul>
         </nav>
-        {p.github || p.linkedin ? (
+        {p.email || p.github || p.linkedin ? (
         <ul className="grid content-start gap-2 text-fg-muted">
+          {p.email ? <li><a className="hover:text-fg" href={`mailto:${p.email.text}`}>{p.email.text}</a></li> : null}
           {p.github ? <li><a className="hover:text-fg" href={p.github.text}>GitHub</a></li> : null}
           {p.linkedin ? <li><a className="hover:text-fg" href={p.linkedin.text}>LinkedIn</a></li> : null}
         </ul>

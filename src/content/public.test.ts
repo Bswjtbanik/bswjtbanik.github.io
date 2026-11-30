@@ -25,13 +25,14 @@ describe("public boundary — production", () => {
       ["CIBL Technology Consultants Ltd.", "Aug 2018", "Sep 2021", null, [], []],
     ]);
     // Navigation only links sections that render.
-    expect(pub.publicSections()).toEqual({ work: false, expertise: false, journey: true, writing: false, contact: false });
+    expect(pub.publicSections()).toEqual({ work: false, expertise: false, journey: true, writing: false, contact: true });
     expect(pub.publicExpertise()).toEqual([]);
     expect(pub.publicArticles()).toEqual([]);
     expect(pub.publicLabItems()).toEqual([]);
     expect(pub.publicEducation()).toBeNull();
     const published = Object.entries(pub.publicProfile()).filter(([, v]) => v !== null).map(([k]) => k);
-    expect(published).toEqual(["currentCompany", "previousCompany"]);
+    expect(published).toEqual(["currentCompany", "previousCompany", "email"]);
+    expect(pub.publicProfile().email?.text).toMatch(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/);
     expect(pub.publicCopy().heroLines).toEqual([]);
   });
 });
