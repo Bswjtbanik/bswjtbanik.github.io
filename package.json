@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "build:preview": "NEXT_PUBLIC_CONTENT_PREVIEW=1 next build",
+    "dev": "node scripts/assets.mjs --mode preview && next dev",
+    "build": "node scripts/assets.mjs --mode production && next build",
+    "build:preview": "node scripts/assets.mjs --mode preview && NEXT_PUBLIC_CONTENT_PREVIEW=1 next build",
     "serve": "node scripts/serve.mjs out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run src/",
     "screens": "node scripts/screens.mjs --out .screenshots",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:export",
-    "test:export": "vitest run tests/"
+    "test:export": "vitest run tests/",
+    "assets": "node scripts/assets.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -41,6 +42,7 @@
     "jsdom": "^31.0.1",
     "lighthouse": "^13.6.0",
     "prettier": "^3.10.1",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

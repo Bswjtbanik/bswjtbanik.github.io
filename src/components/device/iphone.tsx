@@ -14,7 +14,15 @@ type Props = {
   label: string;
   className?: string;
   glow?: string;
+  /**
+   * Width ÷ height of a real screenshot shown on screen. The frame adapts so the screenshot fills
+   * the display exactly — never cropped or stretched. Omitted: the default 9:19.5 proportion.
+   */
+  screenAspect?: number;
 };
+
+/** Screen inset is 3.3cqi on each side, so the frame is 6.6cqi larger than the display. */
+const frameAspect = (screen?: number) => (screen ? 100 / (93.4 / screen + 6.6) : 9 / 19.5);
 
 /**
  * Generic modern smartphone frame drawn entirely in CSS — not Apple device artwork.
@@ -27,6 +35,7 @@ export function IPhone({
   label,
   className = "",
   glow,
+  screenAspect,
 }: Props) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +58,7 @@ export function IPhone({
     <div
       ref={ref}
       className={`relative [container-type:inline-size] [perspective:1400px] ${className}`}
-      style={{ width, aspectRatio: "9 / 19.5" }}
+      style={{ width, aspectRatio: frameAspect(screenAspect) }}
       onPointerMove={(e) => {
         if (!tilt || e.pointerType !== "mouse" || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
@@ -104,10 +113,13 @@ export function IPhone({
           <div className="absolute inset-0 overflow-hidden text-[3.4cqi]">
             {children}
           </div>
-          <div
-            aria-hidden
-            className="absolute top-[3cqi] left-1/2 z-20 h-[8.5cqi] w-[30cqi] -translate-x-1/2 rounded-full bg-black"
-          />
+          {/* Island only on tall, modern displays; older 16:9 screenshots have no cut-out. */}
+          {!screenAspect || screenAspect < 0.5 ? (
+            <div
+              aria-hidden
+              className="absolute top-[3cqi] left-1/2 z-20 h-[8.5cqi] w-[30cqi] -translate-x-1/2 rounded-full bg-black"
+            />
+          ) : null}
           {tilt ? (
             <motion.div
               aria-hidden

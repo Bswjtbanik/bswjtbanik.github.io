@@ -1,0 +1,286 @@
+{
+  "$comment": "Asset manifest. Originals live in assets/projects/<slug>/ (git-ignored). An asset is published only when BOTH permission and review are 'verified'. See assets/README.md.",
+  "projects": {
+    "gozayaan": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing",
+            "note": "Replace the illustrative home screen once publication permission is confirmed"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "hometown": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "hometown-loan": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "myprime": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "connect-internet-banking": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "nblipower": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "nrbc-planet": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    },
+    "shahjalal-touchpay": {
+      "source": {
+        "value": "[Who supplied the assets and where they came from]",
+        "status": "missing"
+      },
+      "icon": {
+        "file": "icon.png",
+        "permission": {
+          "value": "[Permission to publish the official app icon]",
+          "status": "missing"
+        },
+        "review": {
+          "value": "[Checked: official, unmodified icon]",
+          "status": "missing"
+        }
+      },
+      "screenshots": [
+        {
+          "file": "home.png",
+          "kind": "home",
+          "caption": {
+            "value": "[Caption for the home screen]",
+            "status": "missing"
+          },
+          "permission": {
+            "value": "[Permission to publish this screenshot]",
+            "status": "missing"
+          },
+          "review": {
+            "value": "[Checked: no customer data, internal environments, credentials or confidential data]",
+            "status": "missing"
+          }
+        }
+      ]
+    }
+  }
+}

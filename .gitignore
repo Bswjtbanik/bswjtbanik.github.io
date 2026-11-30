@@ -44,3 +44,9 @@ next-env.d.ts
 /.screenshots/
 /playwright-report/
 /test-results/
+
+# project assets: originals are private; preview-only outputs are never committed
+/assets/projects/**
+!/assets/projects/*/
+!/assets/projects/*/README.md
+/public/projects/*/preview/

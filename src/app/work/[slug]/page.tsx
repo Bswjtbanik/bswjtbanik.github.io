@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Info, Plus } from "lucide-react";
 import { C } from "@/components/content/claim";
 import { Container } from "@/components/ui/primitives";
 import { FlowDiagram } from "@/components/diagrams/flow-diagram";
 import { referenceArchitectures } from "@/components/diagrams/reference-architectures";
+import { AppIcon } from "@/components/device/app-icon";
+import { srcSet } from "@/components/device/media";
+import { ScreenshotGallery } from "@/components/device/screenshot-gallery";
 import { PhoneSpread } from "@/components/work/phone-spread";
 import { publicProject, publicProjects, type Pub } from "@/content/public";
+import { toDevice } from "@/lib/device";
 import { staticSlugs } from "@/lib/static-params";
 import { categoryLabel, domainLabel } from "@/lib/taxonomy";
 
@@ -29,7 +34,14 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const all = publicProjects();
   const i = all.findIndex((x) => x.slug === slug);
   const next = all[(i + 1) % all.length];
-  const device = { slug: p.slug, domain: p.domain, accent: p.accent, name: p.name.text };
+  const device = toDevice(p);
+  const shots = p.assets.shots;
+  const real = shots.length > 0;
+  // The hero device's first screenshot is the likely LCP element: start fetching it from <head>.
+  if (real) {
+    const sizes = "(max-width: 640px) 60vw, 300px";
+    preload(shots[0].avif, { as: "image", type: "image/avif", imageSrcSet: srcSet(shots[0], "avif"), imageSizes: sizes, fetchPriority: "high" });
+  }
 
   const facts: [string, Pub | null | string][] = [
     ["Category", categoryLabel[p.category]],
@@ -47,6 +59,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const reference = referenceArchitectures[p.domain];
 
   const sections = [
+    { id: "screens", label: "Screens", show: real },
     { id: "product", label: "The product", show: Boolean(p.product.summary || p.product.features.length || p.overview) },
     { id: "contributions", label: "My contributions", show: p.contributions.length > 0 },
     { id: "technology", label: "Technology", show: p.stack.length > 0 },
@@ -72,7 +85,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 {categoryLabel[p.category]} · {domainLabel[p.domain]}
               </span>
             </p>
-            <h1 className="type-display mt-5 text-[clamp(3.2rem,8vw,7.5rem)]">
+            {p.assets.icon ? <AppIcon icon={p.assets.icon} size={88} className="mt-8" /> : null}
+            <h1 className={`type-display text-[clamp(3.2rem,8vw,7.5rem)] ${p.assets.icon ? "mt-4" : "mt-5"}`}>
               <C p={p.name} />
             </h1>
             {p.tagline ? (
@@ -99,7 +113,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </div>
           <div className="lg:col-span-6">
             <PhoneSpread project={device} />
-            <p className="mt-2 text-center font-mono text-[11px] text-fg-subtle">Illustrative wireframes · swipe the centre device</p>
+            <p className="mt-2 text-center font-mono text-[11px] text-fg-subtle">
+              {real ? "App screenshots" : "Illustrative wireframes"} · swipe the centre device
+            </p>
           </div>
         </Container>
       </section>
@@ -136,6 +152,22 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </aside>
 
         <article className="grid min-w-0 gap-20 lg:col-span-9 xl:col-span-8">
+          {real ? (
+            <section id="screens" aria-labelledby="screens-h" className="scroll-mt-28">
+              <h2 id="screens-h" className="type-display text-3xl sm:text-4xl">
+                Screens
+              </h2>
+              <div className="mt-10 rounded-[2rem] border border-line p-6 sm:p-10" style={{ background: `color-mix(in srgb, ${p.accent} 6%, var(--surface-1))` }}>
+                <ScreenshotGallery shots={shots} name={p.name.text} accent={p.accent} />
+              </div>
+              {p.assets.source ? (
+                <p className="mt-4 font-mono text-[11px] text-fg-subtle">
+                  Source: <C p={p.assets.source} />
+                </p>
+              ) : null}
+            </section>
+          ) : null}
+
           {sections.some((x) => x.id === "product") ? (
             <section id="product" aria-labelledby="product-h" className="scroll-mt-28">
               <h2 id="product-h" className="type-eyebrow">The product</h2>
@@ -254,7 +286,14 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <aside className="flex gap-3 rounded-2xl border border-line bg-surface-1 p-5 text-sm text-fg-muted">
             <Info size={16} className="mt-0.5 shrink-0 text-fg-subtle" aria-hidden />
             <div className="space-y-2">
-              <p>{p.disclosure} Implementation details are kept at a level that respects client confidentiality.</p>
+              <p>
+                {!real
+                  ? p.disclosure
+                  : shots.every((s) => s.approved)
+                    ? "Screenshots are published with permission and were checked for customer and confidential data."
+                    : "Preview: screenshots marked “permission pending” are excluded from the published site."}{" "}
+                Implementation details are kept at a level that respects client confidentiality.
+              </p>
               {p.permissions.branding || p.permissions.screenshots ? (
                 <p className="flex flex-wrap gap-x-4 gap-y-1">
                   {p.permissions.branding ? (
@@ -279,7 +318,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <Container className="flex items-end justify-between gap-6 py-16 sm:py-24">
             <div>
               <p className="type-eyebrow">Next case study</p>
-              <p className="type-display mt-4 text-[clamp(2.5rem,7vw,6rem)] transition-colors " style={{ ["--ink" as string]: next.accent }}>
+              <p className="type-display mt-4 flex items-center gap-[0.25em] text-[clamp(2.5rem,7vw,6rem)]">
+                <AppIcon icon={next.assets.icon} size="0.8em" />
                 {next.name.text}
               </p>
             </div>

@@ -1,4 +1,8 @@
 import "server-only";
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
+import type { AssetImage, Shot } from "@/components/device/media";
+import { assetManifest, isApproved } from "./assets";
 import { articles } from "./articles";
 import { copy } from "./copy";
 import { experience } from "./experience";
@@ -50,6 +54,38 @@ export const publicCopy = () => ({
 });
 export type PublicCopy = ReturnType<typeof publicCopy>;
 
+/* ── Project assets ──────────────────────────────────────────────────── */
+const OUTPUT = /^(.+)\.(\d+)x(\d+)(?:\.w(\d+))?\.(avif|webp)$/;
+
+/** Finds the optimised pair for `file` written by scripts/assets.mjs, if it exists. */
+function findImage(slug: string, file: string, approved: boolean): AssetImage | null {
+  const sub = approved ? "" : "preview";
+  if (!approved && !isContentPreview) return null; // unapproved assets never reach production
+  const dir = path.join(process.cwd(), "public/projects", slug, sub);
+  if (!existsSync(dir)) return null;
+  const base = file.replace(/\.[^.]+$/, "");
+  const outputs = readdirSync(dir).map((f) => OUTPUT.exec(f)).filter((m) => m?.[1] === base) as RegExpExecArray[];
+  const hit = outputs.find((m) => !m[4] && m[5] === "webp");
+  if (!hit) return null;
+  const has = (w: string, f: string) => outputs.some((m) => m[4] === w && m[5] === f);
+  const widths = [...new Set(outputs.map((m) => m[4]).filter((w): w is string => !!w && has(w, "avif") && has(w, "webp")))].map(Number).sort((a, b) => a - b);
+  const stem = `/projects/${slug}/${sub ? `${sub}/` : ""}${base}.${hit[2]}x${hit[3]}`;
+  return { avif: `${stem}.avif`, webp: `${stem}.webp`, width: +hit[2], height: +hit[3], widths, approved };
+}
+
+function projectAssets(p: Project, name: string) {
+  const m = assetManifest.projects[p.slug];
+  if (!m) return { icon: null, shots: [] as Shot[], source: null };
+  const icon = findImage(p.slug, m.icon.file, isApproved(m.icon));
+  const shots = m.screenshots.flatMap((s, i): Shot[] => {
+    const img = findImage(p.slug, s.file, isApproved(s));
+    if (!img) return [];
+    const caption = pub(s.caption);
+    return [{ ...img, kind: s.kind, caption, alt: `${name} — ${caption?.text ?? (s.kind === "home" ? "home screen" : `screenshot ${i + 1}`)}` }];
+  });
+  return { icon, shots, source: icon || shots.length ? pub(m.source) : null };
+}
+
 /* ── Projects ────────────────────────────────────────────────────────── */
 const RANK: Record<ClaimStatus, number> = { verified: 2, unverified: 1, missing: 0 };
 /** The employer shown on a case study is only as verified as both the link and the company name. */
@@ -96,6 +132,7 @@ function toPublicProject(p: Project) {
     },
     architecture: pub(p.architecture),
     permissions: { branding: pub(p.permissions.branding), screenshots: pub(p.permissions.screenshots) },
+    assets: projectAssets(p, name.text),
   };
 }
 export type PublicProject = NonNullable<ReturnType<typeof toPublicProject>>;
@@ -118,7 +155,7 @@ export const publicExperience = () =>
       location: pub(r.location),
       highlights: pubs(r.highlights),
       stack: pubs(r.stack),
-      projects: publicProjects().filter((p) => p.employer === r.id).map((p) => ({ slug: p.slug, name: p.name, accent: p.accent })),
+      projects: publicProjects().filter((p) => p.employer === r.id).map((p) => ({ slug: p.slug, name: p.name, accent: p.accent, icon: p.assets.icon })),
     }))
     .filter((r) => r.company !== null);
 export type PublicRole = ReturnType<typeof publicExperience>[number];

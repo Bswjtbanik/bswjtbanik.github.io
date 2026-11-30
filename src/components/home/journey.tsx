@@ -5,6 +5,7 @@ import { motion, useScroll } from "motion/react";
 import { GraduationCap } from "lucide-react";
 import { useRef } from "react";
 import { C } from "@/components/content/claim";
+import { AppIcon } from "@/components/device/app-icon";
 import type { Pub, PublicRole } from "@/content/public";
 
 /**
@@ -74,7 +75,7 @@ export function Journey({
                     href={`/work/${p.slug}/`}
                     className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm transition-colors hover:border-line-strong"
                   >
-                    <span className="size-2 rounded-full" style={{ background: p.accent }} aria-hidden />
+                    {p.icon ? <AppIcon icon={p.icon} size={18} /> : <span className="size-2 rounded-full" style={{ background: p.accent }} aria-hidden />}
                     <C p={p.name} />
                   </Link>
                 ))}

@@ -6,8 +6,10 @@ import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { C } from "@/components/content/claim";
 import { IPhone } from "@/components/device/iphone";
-import { ProjectScreen } from "@/components/device/screens";
+import { AppIcon } from "@/components/device/app-icon";
+import { DeviceScreen } from "@/components/device/screens";
 import type { PublicProject } from "@/content/public";
+import { deviceAspect, toDevice } from "@/lib/device";
 import { categoryLabel, categoryOrder } from "@/lib/taxonomy";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -23,6 +25,8 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
   const [hover, setHover] = useState<number | null>(null);
   const counts = Object.fromEntries(categoryOrder.map((c) => [c, projects.filter((p) => p.category === c).length]));
   const filters: Filter[] = ["all", ...categoryOrder.filter((c) => counts[c] > 0)];
+  // When some projects have icons, reserve the slot on every row so names stay aligned.
+  const anyIcon = projects.some((p) => p.assets.icon);
   const shown = projects.map((p, i) => ({ p, i })).filter(({ p }) => filter === "all" || p.category === filter);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -89,7 +93,8 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
               <span className="project-ink font-serif text-xl italic" style={{ ["--ink" as string]: p.accent }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="type-display text-[clamp(2rem,5vw,4.2rem)] transition-transform duration-500 group-hover:translate-x-2">
+              <span className="type-display flex min-w-0 items-center gap-[0.3em] text-[clamp(2rem,5vw,4.2rem)] transition-transform duration-500 group-hover:translate-x-2">
+                {p.assets.icon ? <AppIcon icon={p.assets.icon} size="0.85em" /> : anyIcon ? <span aria-hidden className="inline-block size-[0.85em] shrink-0" /> : null}
                 <C p={p.name} />
               </span>
               <span className="hidden text-sm text-fg-muted sm:block">{categoryLabel[p.category]}</span>
@@ -114,10 +119,8 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="translate-x-10 -translate-y-1/2 rotate-[4deg]">
-              <IPhone width={200} label="">
-                <ProjectScreen
-                  project={{ slug: projects[hover].slug, domain: projects[hover].domain, accent: projects[hover].accent, name: projects[hover].name.text }}
-                />
+              <IPhone width={200} label="" screenAspect={deviceAspect(toDevice(projects[hover]))}>
+                <DeviceScreen project={toDevice(projects[hover])} />
               </IPhone>
             </div>
           </motion.div>

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { C } from "@/components/content/claim";
 import { Container } from "@/components/ui/primitives";
-import { publicProfile, type PublicSections } from "@/content/public";
+import { publicProfile, publicProjects, type PublicSections } from "@/content/public";
 
 export function Footer({ sections }: { sections: PublicSections }) {
   const p = publicProfile();
+  const anyShots = publicProjects().some((x) => x.assets.shots.length > 0);
   return (
     <footer className="border-t border-line">
       <Container className="grid gap-10 py-14 text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -16,8 +17,10 @@ export function Footer({ sections }: { sections: PublicSections }) {
             <C p={p.title} />
           </p>
           <p className="mt-6 max-w-md text-xs leading-relaxed text-fg-subtle">
-            App screens on this site are illustrative wireframes, not production apps. Engineering examples are
-            original and are not taken from any employer or client codebase.
+            {anyShots
+              ? "App screenshots are shown with permission; all other app screens are illustrative wireframes."
+              : "App screens on this site are illustrative wireframes, not production apps."}{" "}
+            Engineering examples are original and are not taken from any employer or client codebase.
           </p>
         </div>
         <nav aria-label="Footer">

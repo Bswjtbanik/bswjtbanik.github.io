@@ -13,6 +13,7 @@ import { experience } from "@/content/experience";
 import { expertise } from "@/content/expertise";
 import { labItems } from "@/content/lab";
 import { education, profile } from "@/content/profile";
+import { assetManifest, isApproved } from "@/content/assets";
 import { projects } from "@/content/projects";
 import type { Claim } from "@/content/schema";
 
@@ -38,6 +39,11 @@ const claims: Claim<string>[] = [
   ]),
   ...expertise.flatMap((g) => [g.summary, ...g.items]),
   ...labItems.flatMap((i) => [i.title, i.summary, i.url]),
+  ...Object.values(assetManifest.projects).flatMap((a) => [
+    a.source,
+    ...[a.icon, ...a.screenshots].flatMap((e) => [e.permission, e.review]),
+    ...a.screenshots.map((s) => s.caption),
+  ]),
 ] as Claim<string>[];
 
 /** Strings that may legitimately appear in non-claim content (diagrams, code samples, UI labels). */
@@ -87,5 +93,24 @@ describe.runIf(existsSync(OUT))("production export", () => {
   it("does not ship the unpublished article body", () => {
     const body = "The fix is a rule, not a retry loop";
     expect(corpus.filter(([, t]) => t.includes(body)).map(([f]) => f)).toEqual([]);
+  });
+});
+
+describe("production export — project assets", () => {
+  const dir = path.join(OUT, "projects");
+  const approved = new Set(
+    Object.entries(assetManifest.projects).flatMap(([slug, a]) =>
+      [a.icon, ...a.screenshots].filter(isApproved).map((e) => `${slug}/${e.file.replace(/\.[^.]+$/, "")}`),
+    ),
+  );
+
+  it("contains only assets whose permission and review are verified", () => {
+    if (!existsSync(dir)) return;
+    const shipped = files(dir).map((f) => path.relative(dir, f)).filter((f) => !f.endsWith(".gitkeep"));
+    const unapproved = shipped.filter((f) => {
+      const m = /^([^/]+)\/([^/]+?)\.\d+x\d+(?:\.w\d+)?\.(avif|webp)$/.exec(f);
+      return !m || !approved.has(`${m[1]}/${m[2]}`);
+    });
+    expect(unapproved).toEqual([]);
   });
 });

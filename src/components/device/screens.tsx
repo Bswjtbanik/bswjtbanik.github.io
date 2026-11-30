@@ -1,8 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Project } from "@/content/schema";
+import type { Shot } from "./media";
+import { ShotImage } from "./shot-image";
 
-/** The minimum a device screen needs — safe to pass to client components. */
-export type DeviceProject = { slug: string; domain: Project["domain"]; accent: string; name: string };
+/**
+ * The minimum a device screen needs — safe to pass to client components. `shots` are authorised
+ * real screenshots (or, in preview builds only, pending ones); without them, wireframes are used.
+ */
+export type DeviceProject = { slug: string; domain: Project["domain"]; accent: string; name: string; shots?: Shot[] };
 
 /**
  * Original, illustrative wireframes per product domain. They intentionally avoid client
@@ -553,6 +558,31 @@ export function ProjectScreen({
   return (
     <Screen accent={project.accent} variant={variant} appearance={appearance} />
   );
+}
+
+/** Real screenshots replace wireframes as a set — the two are never mixed in one gallery. */
+export const hasShots = (p: DeviceProject) => (p.shots?.length ?? 0) > 0;
+export const screenCount = (p: DeviceProject) => (hasShots(p) ? p.shots!.length : SCREEN_COUNT);
+export const screenLabel = (p: DeviceProject, i: number) =>
+  hasShots(p) ? (p.shots![i].caption?.text ?? p.shots![i].alt) : screenLabels[p.domain][i];
+
+/** One screen: the real screenshot at `index` when available, otherwise the matching wireframe. */
+export function DeviceScreen({
+  project,
+  index = 0,
+  appearance = "dark",
+  eager = false,
+}: {
+  project: DeviceProject;
+  index?: number;
+  appearance?: Appearance;
+  eager?: boolean;
+}) {
+  if (hasShots(project)) {
+    const shot = project.shots![index % project.shots!.length];
+    return <ShotImage shot={shot} eager={eager} />;
+  }
+  return <ProjectScreen project={project} variant={index} appearance={appearance} />;
 }
 
 export const screenLabels: Record<Project["domain"], string[]> = {

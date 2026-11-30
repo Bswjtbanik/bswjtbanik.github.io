@@ -3,9 +3,12 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useState } from "react";
-import { ProjectScreen, SCREEN_COUNT, screenLabels, type DeviceProject } from "./screens";
+import { DeviceScreen, hasShots, screenCount, screenLabel, type DeviceProject } from "./screens";
 
-/** Drag/swipe, arrow keys or the dot controls switch between illustrative screens. */
+/**
+ * Drag/swipe, arrow keys or the dot controls switch screens: the project's real screenshots when
+ * authorised ones exist, otherwise its illustrative wireframes.
+ */
 export function SwipeableScreens({
   project,
   appearance = "dark",
@@ -20,8 +23,10 @@ export function SwipeableScreens({
   const [internal, setInternal] = useState(0);
   const index = controlled ?? internal;
   const reduce = useReducedMotion();
+  const count = screenCount(project);
+  const real = hasShots(project);
   const set = (i: number) => {
-    const n = (i + SCREEN_COUNT) % SCREEN_COUNT;
+    const n = (i + count) % count;
     setInternal(n);
     onIndexChange?.(n);
   };
@@ -32,7 +37,7 @@ export function SwipeableScreens({
       tabIndex={0}
       role="group"
       aria-roledescription="carousel"
-      aria-label={`${project.name} illustrative screens. Use left and right arrow keys to switch.`}
+      aria-label={`${project.name} ${real ? "screenshots" : "illustrative screens"}.${count > 1 ? " Use left and right arrow keys to switch." : ""}`}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") set(index + 1);
         if (e.key === "ArrowLeft") set(index - 1);
@@ -49,7 +54,7 @@ export function SwipeableScreens({
             duration: reduce ? 0.01 : 0.45,
             ease: [0.16, 1, 0.3, 1],
           }}
-          drag={reduce ? false : "x"}
+          drag={reduce || count < 2 ? false : "x"}
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.25}
           onDragEnd={(_, info) => {
@@ -57,13 +62,9 @@ export function SwipeableScreens({
             else if (info.offset.x > 50) set(index - 1);
           }}
           aria-roledescription="slide"
-          aria-label={`${screenLabels[project.domain][index]} (${index + 1} of ${SCREEN_COUNT})`}
+          aria-label={`${screenLabel(project, index)} (${index + 1} of ${count})`}
         >
-          <ProjectScreen
-            project={project}
-            variant={index}
-            appearance={appearance}
-          />
+          <DeviceScreen project={project} index={index} appearance={appearance} eager={index === 0} />
         </motion.div>
       </AnimatePresence>
     </div>
@@ -81,11 +82,13 @@ export function ScreenDots({
   onChange: (i: number) => void;
   className?: string;
 }) {
+  const count = screenCount(project);
+  if (count < 2) return null;
   return (
     <div className={`flex items-center justify-center gap-1 ${className}`}>
-      {screenLabels[project.domain].map((label, i) => (
+      {Array.from({ length: count }, (_, i) => screenLabel(project, i)).map((label, i) => (
         <button
-          key={label}
+          key={`${label}-${i}`}
           type="button"
           onClick={() => onChange(i)}
           aria-label={`Show ${label}`}

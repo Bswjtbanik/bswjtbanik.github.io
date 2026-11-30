@@ -5,9 +5,12 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { ArrowRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { C } from "@/components/content/claim";
+import { AppIcon } from "@/components/device/app-icon";
 import { IPhone } from "@/components/device/iphone";
+import { hasShots } from "@/components/device/screens";
 import { ScreenDots, SwipeableScreens } from "@/components/device/swipeable-screens";
 import type { PublicProject } from "@/content/public";
+import { deviceAspect, toDevice } from "@/lib/device";
 import { categoryLabel } from "@/lib/taxonomy";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -33,7 +36,8 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
   });
 
   const p = projects[active];
-  const device = { slug: p.slug, domain: p.domain, accent: p.accent, name: p.name.text };
+  const device = toDevice(p);
+  const real = hasShots(device);
   const jump = (i: number) => {
     const el = ref.current;
     if (!el) return;
@@ -67,7 +71,8 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
                     {categoryLabel[p.category]} · <C p={p.markets} />
                   </span>
                 </p>
-                <h3 className="type-display mt-3 text-[clamp(2.3rem,5.6vw,5.2rem)] lg:mt-5">
+                <h3 className="type-display mt-3 flex items-center gap-[0.25em] text-[clamp(2.3rem,5.6vw,5.2rem)] lg:mt-5">
+                  <AppIcon icon={p.assets.icon} size="0.9em" />
                   <C p={p.name} />
                 </h3>
                 {p.tagline ? (
@@ -100,13 +105,14 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
               width="min(290px, 56vw, calc((100svh - var(--copy-h)) * 0.43))"
               interactive
               glow={p.accent}
-              label={`${p.name.text} — illustrative wireframe`}
+              screenAspect={deviceAspect(device)}
+              label={`${p.name.text} — ${real ? "screenshots" : "illustrative wireframe"}`}
             >
               <SwipeableScreens project={device} index={screen} onIndexChange={setScreen} />
             </IPhone>
             <ScreenDots project={device} index={screen} onChange={setScreen} className="mt-3" />
             <p className="font-mono text-[11px] text-fg-subtle">
-              Illustrative wireframe<span className="hidden sm:inline"> · swipe or ← →</span>
+              {real ? "App screenshots" : "Illustrative wireframe"}<span className="hidden sm:inline"> · swipe or ← →</span>
             </p>
           </div>
 

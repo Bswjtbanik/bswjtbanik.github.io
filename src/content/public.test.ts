@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -120,5 +121,42 @@ describe("client/server boundary", () => {
       return src.split("\n").some((line) => RAW.test(line) && !/^\s*import\s+type\b/.test(line));
     });
     expect(offenders.map((f) => path.relative(process.cwd(), f))).toEqual([]);
+  });
+});
+
+describe("project assets at the boundary", () => {
+  const roots: string[] = [];
+  afterEach(() => {
+    vi.restoreAllMocks();
+    for (const r of roots.splice(0)) rmSync(r, { recursive: true, force: true });
+  });
+  function fakePublic(files: string[]) {
+    const root = mkdtempSync(path.join(tmpdir(), "pub-"));
+    roots.push(root);
+    for (const f of files) {
+      mkdirSync(path.dirname(path.join(root, "public/projects", f)), { recursive: true });
+      writeFileSync(path.join(root, "public/projects", f), "");
+    }
+    vi.spyOn(process, "cwd").mockReturnValue(root);
+  }
+
+  it("never hands unapproved (preview-folder) assets to production pages", async () => {
+    fakePublic(["gozayaan/preview/home.1179x2556.webp", "gozayaan/preview/icon.512x512.webp"]);
+    vi.stubEnv("NODE_ENV", "production");
+    vi.resetModules();
+    const { projects } = await import("./projects");
+    const gz = projects.find((p) => p.slug === "gozayaan")!;
+    gz.name = { ...gz.name, status: "verified" }; // pretend the project itself were public
+    const pub = await import("./public");
+    const p = pub.publicProject("gozayaan")!;
+    expect(p.assets).toEqual({ icon: null, shots: [], source: null });
+  });
+
+  it("shows pending assets in preview, flagged as not approved, with size from the file name", async () => {
+    fakePublic(["gozayaan/preview/home.1179x2556.webp", "gozayaan/preview/home.1179x2556.avif", "gozayaan/preview/home.1179x2556.w480.avif", "gozayaan/preview/home.1179x2556.w480.webp"]);
+    const pub = await load("preview");
+    const shot = pub.publicProject("gozayaan")!.assets.shots[0];
+    expect(shot).toMatchObject({ webp: "/projects/gozayaan/preview/home.1179x2556.webp", width: 1179, height: 2556, widths: [480], approved: false, kind: "home" });
+    expect(pub.publicProject("hometown")!.assets.shots).toEqual([]); // fallback: wireframes
   });
 });

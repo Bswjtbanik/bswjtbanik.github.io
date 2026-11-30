@@ -8,10 +8,11 @@ import { SwiftCode } from "@/components/code/swift-code";
 import { C } from "@/components/content/claim";
 import { IPhone } from "@/components/device/iphone";
 import type { DeviceProject } from "@/components/device/screens";
-import { ProjectScreen } from "@/components/device/screens";
+import { DeviceScreen, hasShots } from "@/components/device/screens";
 import { SwipeableScreens } from "@/components/device/swipeable-screens";
 import type { PublicCopy, PublicProfile } from "@/content/public";
 import { heroSnippet } from "@/content/snippets";
+import { deviceAspect } from "@/lib/device";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export function Hero({
@@ -34,6 +35,7 @@ export function Hero({
 
   const lines = copy.heroLines.length ? copy.heroLines : profile.name ? [profile.name] : [];
   const [front, back] = devices;
+  const overlayZ = front && hasShots(front) ? "z-[5]" : "z-20";
 
   const meta = [
     ["Experience", profile.experienceYears && { ...profile.experienceYears, text: `${profile.experienceYears.text} years` }],
@@ -136,6 +138,8 @@ export function Hero({
         {front ? (
           <motion.div
             style={{ scale: stageScale, y: stageY }}
+            // Over a real screenshot, decorations tuck behind the device so the app's UI stays fully visible.
+            data-real={hasShots(front) || undefined}
             className="relative order-2 mx-auto h-[400px] w-full max-w-[400px] sm:h-[600px] sm:max-w-[600px] lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:h-[660px] lg:max-w-none lg:self-center"
           >
             {back ? (
@@ -144,23 +148,23 @@ export function Hero({
                 className="anim-device absolute top-[3%] right-[4%] z-0 [--d:0.35s] sm:right-[8%] lg:right-[3%]"
               >
                 <div className="rotate-[9deg] opacity-90">
-                  <IPhone width="clamp(140px, 36vw, 230px)" label={`${back.name} — illustrative wireframe`}>
-                    <ProjectScreen project={back} appearance="light" />
+                  <IPhone width="clamp(140px, 36vw, 230px)" screenAspect={deviceAspect(back)} label={`${back.name} — ${hasShots(back) ? "screenshot" : "illustrative wireframe"}`}>
+                    <DeviceScreen project={back} appearance="light" />
                   </IPhone>
                 </div>
               </motion.div>
             ) : null}
             <div className="anim-device absolute bottom-[1%] left-[6%] z-10 [--d:0.2s] sm:left-[12%] lg:left-[8%]">
               <motion.div animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}>
-                <IPhone width="clamp(170px, 46vw, 290px)" interactive glow={front.accent} label={`${front.name} — illustrative wireframe, swipeable`}>
+                <IPhone width="clamp(170px, 46vw, 290px)" interactive glow={front.accent} screenAspect={deviceAspect(front)} label={`${front.name} — ${hasShots(front) ? "screenshots" : "illustrative wireframe"}, swipeable`}>
                   <SwipeableScreens project={front} />
                 </IPhone>
               </motion.div>
             </div>
-            <div className="anim-rise absolute top-[12%] -left-[14%] z-20 hidden items-center gap-2 rounded-full border border-line-strong bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md [--d:0.9s] lg:flex">
+            <div className={`anim-rise absolute top-[12%] hidden items-center ${overlayZ} ${front && hasShots(front) ? "-left-[26%]" : "-left-[14%]"} gap-2 rounded-full border border-line-strong bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md [--d:0.9s] lg:flex`}>
               <Check size={12} className="text-success" aria-hidden /> Build Succeeded
             </div>
-            <div className="anim-rise absolute bottom-[-2%] -left-[38%] z-20 hidden w-[380px] overflow-hidden rounded-2xl border border-line-strong bg-[var(--code-bg)] p-4 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.65)] [--d:0.7s] xl:block">
+            <div className={`anim-rise absolute bottom-[-2%] -left-[38%] hidden w-[380px] ${overlayZ} overflow-hidden rounded-2xl border border-line-strong bg-[var(--code-bg)] p-4 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.65)] [--d:0.7s] xl:block`}>
               <div className="mb-3 flex items-center gap-1.5" aria-hidden>
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" />

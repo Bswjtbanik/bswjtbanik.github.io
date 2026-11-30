@@ -23,7 +23,11 @@ export default function WorkIndex() {
             <p className="text-lg">
               <C p={copy.workIntro} />
             </p>
-            <p className="mt-3 font-mono text-[11px] text-fg-subtle">All device screens are illustrative wireframes.</p>
+            <p className="mt-3 font-mono text-[11px] text-fg-subtle">
+              {projects.some((p) => p.assets.shots.length)
+                ? "Real screenshots appear where authorised; other screens are illustrative wireframes."
+                : "All device screens are illustrative wireframes."}
+            </p>
           </div>
         </header>
         <div className="mt-16">

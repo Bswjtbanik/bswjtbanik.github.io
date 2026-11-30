@@ -9,6 +9,7 @@ import { Hero } from "@/components/home/hero";
 import { Journey } from "@/components/home/journey";
 import { Showcase } from "@/components/home/showcase";
 import { Container, SectionHeading } from "@/components/ui/primitives";
+import { toDevice } from "@/lib/device";
 import {
   publicArticles,
   publicCopy,
@@ -29,7 +30,6 @@ export default function Home() {
   const education = publicEducation();
   const articles = publicArticles();
   const sections = publicSections();
-  const toDevice = (p: (typeof projects)[number]) => ({ slug: p.slug, domain: p.domain, accent: p.accent, name: p.name.text });
   // Front: first project. Behind it, a contrasting product (remittance if available).
   const front = projects[0];
   const back = projects.find((p) => p.domain === "remittance" && p !== front) ?? projects[1];
