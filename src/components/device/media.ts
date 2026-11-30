@@ -12,7 +12,7 @@ export type AssetImage = {
   approved: boolean;
 };
 
-export type Shot = AssetImage & { kind: "home" | "feature"; caption: Pub | null; alt: string };
+export type Shot = AssetImage & { kind: "home" | "feature" | "store"; caption: Pub | null; alt: string };
 
 /** srcset for one format: smaller variants plus the full-size file. */
 export const srcSet = (img: AssetImage, format: "avif" | "webp") => {

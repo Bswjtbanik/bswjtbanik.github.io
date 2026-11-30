@@ -10,11 +10,13 @@ import { referenceArchitectures } from "@/components/diagrams/reference-architec
 import { AppIcon } from "@/components/device/app-icon";
 import { srcSet } from "@/components/device/media";
 import { ScreenshotGallery } from "@/components/device/screenshot-gallery";
+import { StoreGallery } from "@/components/device/store-gallery";
 import { PhoneSpread } from "@/components/work/phone-spread";
 import { publicProject, publicProjects, type Pub } from "@/content/public";
 import { toDevice } from "@/lib/device";
 import { staticSlugs } from "@/lib/static-params";
 import { categoryLabel, domainLabel } from "@/lib/taxonomy";
+import { isLongWord } from "@/lib/text";
 
 
 export const dynamicParams = false;
@@ -37,6 +39,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const device = toDevice(p);
   const shots = p.assets.shots;
   const real = shots.length > 0;
+  const storeShots = p.assets.storeShots;
   // The hero device's first screenshot is the likely LCP element: start fetching it from <head>.
   if (real) {
     const sizes = "(max-width: 640px) 60vw, 300px";
@@ -60,6 +63,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
   const sections = [
     { id: "screens", label: "Screens", show: real },
+    { id: "app-store", label: "On the App Store", show: storeShots.length > 0 },
     { id: "product", label: "The product", show: Boolean(p.product.summary || p.product.features.length || p.overview) },
     { id: "contributions", label: "My contributions", show: p.contributions.length > 0 },
     { id: "technology", label: "Technology", show: p.stack.length > 0 },
@@ -86,7 +90,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               </span>
             </p>
             {p.assets.icon ? <AppIcon icon={p.assets.icon} size={88} className="mt-8" /> : null}
-            <h1 className={`type-display text-[clamp(3.2rem,8vw,7.5rem)] ${p.assets.icon ? "mt-4" : "mt-5"}`}>
+            <h1
+              className={`type-display ${isLongWord(p.name.text) ? "text-[clamp(2.6rem,5.6vw,5.4rem)]" : "text-[clamp(3.2rem,8vw,7.5rem)]"} ${p.assets.icon ? "mt-4" : "mt-5"}`}
+            >
               <C p={p.name} />
             </h1>
             {p.tagline ? (
@@ -165,6 +171,34 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                   Source: <C p={p.assets.source} />
                 </p>
               ) : null}
+            </section>
+          ) : null}
+
+          {storeShots.length ? (
+            <section id="app-store" aria-labelledby="app-store-h" className="min-w-0 scroll-mt-28">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2 id="app-store-h" className="type-display flex items-center gap-3 text-3xl sm:text-4xl">
+                  <AppIcon icon={p.assets.icon} size="1.1em" />
+                  On the App Store
+                </h2>
+                {p.appStore && p.appStore.status !== "missing" ? (
+                  <a href={p.appStore.text} rel="noopener" className="inline-flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg">
+                    View listing <ArrowUpRight size={14} aria-hidden />
+                  </a>
+                ) : null}
+              </div>
+              <div className="mt-8 min-w-0">
+                <StoreGallery shots={storeShots} name={p.name.text} />
+              </div>
+              <p className="mt-3 font-mono text-[11px] text-fg-subtle">
+                {p.product.publisher ? (
+                  <>
+                    Published by <C p={p.product.publisher} /> · shown unmodified, as listed on the App Store
+                  </>
+                ) : (
+                  "Shown unmodified, as listed on the App Store"
+                )}
+              </p>
             </section>
           ) : null}
 

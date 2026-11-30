@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { useState } from "react";
 import { C } from "@/components/content/claim";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { IPhone } from "./iphone";
+import { Lightbox } from "./lightbox";
 import type { Shot } from "./media";
 import { ShotImage } from "./shot-image";
 
@@ -20,18 +21,10 @@ export function ScreenshotGallery({ shots, name, accent }: { shots: Shot[]; name
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const [full, setFull] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const n = shots.length;
   const go = (k: number) => setI(((k % n) + n) % n);
   const shot = shots[i];
   const aspect = shots[0].width / shots[0].height;
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (full && !d.open) d.showModal();
-    if (!full && d.open) d.close();
-  }, [full]);
 
   const keys = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight") go(i + 1);
@@ -113,39 +106,7 @@ export function ScreenshotGallery({ shots, name, accent }: { shots: Shot[]; name
         </div>
       </div>
 
-      <dialog
-        ref={dialog}
-        onClose={() => setFull(false)}
-        onKeyDown={keys}
-        onClick={(e) => e.target === e.currentTarget && setFull(false)}
-        aria-label={`${name} screenshot ${i + 1} of ${n}`}
-        className="m-auto h-dvh max-h-none w-dvw max-w-none bg-transparent p-0 backdrop:bg-black/90 backdrop:backdrop-blur-sm"
-      >
-        {full ? (
-        <div className="pointer-events-none flex h-full flex-col items-center justify-center gap-4 p-4 sm:p-8">
-          <picture className="pointer-events-auto min-h-0">
-            <source srcSet={shot.avif} type="image/avif" />
-            <img src={shot.webp} alt={shot.alt} width={shot.width} height={shot.height} className="max-h-[82dvh] w-auto rounded-2xl object-contain" />
-          </picture>
-          <p className="pointer-events-auto rounded-full bg-black/80 px-4 py-1.5 text-center text-sm text-white">
-            {shot.caption?.text ?? shot.alt} · {i + 1} / {n}
-          </p>
-        </div>
-        ) : null}
-        <button type="button" onClick={() => setFull(false)} aria-label="Close full-screen view" className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
-          <X size={20} aria-hidden />
-        </button>
-        {n > 1 ? (
-          <>
-            <button type="button" onClick={() => go(i - 1)} aria-label="Previous screenshot" className="absolute top-1/2 left-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
-              <ChevronLeft size={22} aria-hidden />
-            </button>
-            <button type="button" onClick={() => go(i + 1)} aria-label="Next screenshot" className="absolute top-1/2 right-3 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">
-              <ChevronRight size={22} aria-hidden />
-            </button>
-          </>
-        ) : null}
-      </dialog>
+      <Lightbox shots={shots} index={i} open={full} name={name} onIndex={setI} onClose={() => setFull(false)} />
     </div>
   );
 }

@@ -150,7 +150,7 @@ describe("project assets at the boundary", () => {
     gz.name = { ...gz.name, status: "verified" }; // pretend the project itself were public
     const pub = await import("./public");
     const p = pub.publicProject("gozayaan")!;
-    expect(p.assets).toEqual({ icon: null, shots: [], source: null });
+    expect(p.assets).toEqual({ icon: null, shots: [], storeShots: [], source: null });
   });
 
   it("shows pending assets in preview, flagged as not approved, with size from the file name", async () => {
@@ -159,5 +159,22 @@ describe("project assets at the boundary", () => {
     const shot = pub.publicProject("gozayaan")!.assets.shots[0];
     expect(shot).toMatchObject({ webp: "/projects/gozayaan/preview/home.1179x2556.webp", width: 1179, height: 2556, widths: [480], approved: false, kind: "home" });
     expect(pub.publicProject("hometown")!.assets.shots).toEqual([]); // fallback: wireframes
+  });
+});
+
+describe("App Store listing images", () => {
+  afterEach(() => vi.restoreAllMocks());
+  it("are kept out of device frames and offered separately", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "store-"));
+    for (const f of ["appstore-1.1242x2208.webp", "appstore-1.1242x2208.avif"]) {
+      mkdirSync(path.join(root, "public/projects/myprime/preview"), { recursive: true });
+      writeFileSync(path.join(root, "public/projects/myprime/preview", f), "");
+    }
+    vi.spyOn(process, "cwd").mockReturnValue(root);
+    const pub = await load("preview");
+    const a = pub.publicProject("myprime")!.assets;
+    expect(a.shots).toEqual([]); // device mockups keep their wireframes
+    expect(a.storeShots.map((s) => [s.kind, s.approved])).toEqual([["store", false]]);
+    rmSync(root, { recursive: true, force: true });
   });
 });

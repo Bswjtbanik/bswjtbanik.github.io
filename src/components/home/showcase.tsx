@@ -12,6 +12,7 @@ import { ScreenDots, SwipeableScreens } from "@/components/device/swipeable-scre
 import type { PublicProject } from "@/content/public";
 import { deviceAspect, toDevice } from "@/lib/device";
 import { categoryLabel } from "@/lib/taxonomy";
+import { isLongWord } from "@/lib/text";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -67,12 +68,13 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
                   <span className="project-ink font-serif text-4xl leading-none italic lg:text-5xl" style={{ ["--ink" as string]: p.accent }}>
                     {String(active + 1).padStart(2, "0")}
                   </span>
+                  <AppIcon icon={p.assets.icon} size={30} className="self-center" />
                   <span className="type-eyebrow">
                     {categoryLabel[p.category]} · <C p={p.markets} />
                   </span>
                 </p>
-                <h3 className="type-display mt-3 flex items-center gap-[0.25em] text-[clamp(2.3rem,5.6vw,5.2rem)] lg:mt-5">
-                  <AppIcon icon={p.assets.icon} size="0.9em" />
+                {/* Long single-word names (e.g. ShahjalalTouchPay) cannot wrap, so they get a smaller scale. */}
+                <h3 className={`type-display mt-3 lg:mt-5 ${isLongWord(p.name.text) ? "text-[clamp(2rem,4.4vw,4.4rem)]" : "text-[clamp(2.3rem,5.6vw,5.2rem)]"}`}>
                   <C p={p.name} />
                 </h3>
                 {p.tagline ? (

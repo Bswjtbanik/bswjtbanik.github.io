@@ -75,15 +75,22 @@ function findImage(slug: string, file: string, approved: boolean): AssetImage | 
 
 function projectAssets(p: Project, name: string) {
   const m = assetManifest.projects[p.slug];
-  if (!m) return { icon: null, shots: [] as Shot[], source: null };
+  if (!m) return { icon: null, shots: [] as Shot[], storeShots: [] as Shot[], source: null };
   const icon = findImage(p.slug, m.icon.file, isApproved(m.icon));
-  const shots = m.screenshots.flatMap((s, i): Shot[] => {
+  const all = m.screenshots.flatMap((s): Shot[] => {
+    const i = m.screenshots.filter((x) => x.kind === s.kind).indexOf(s); // numbered within its kind
     const img = findImage(p.slug, s.file, isApproved(s));
     if (!img) return [];
     const caption = pub(s.caption);
-    return [{ ...img, kind: s.kind, caption, alt: `${name} — ${caption?.text ?? (s.kind === "home" ? "home screen" : `screenshot ${i + 1}`)}` }];
+    const fallback = s.kind === "home" ? "home screen" : s.kind === "store" ? `App Store screenshot ${i + 1}` : `screenshot ${i + 1}`;
+    // Placeholder captions ("[Caption …]") never become alt text.
+    const label = caption && caption.status !== "missing" ? caption.text : fallback;
+    return [{ ...img, kind: s.kind, caption: caption?.status === "missing" ? null : caption, alt: `${name} — ${label}` }];
   });
-  return { icon, shots, source: icon || shots.length ? pub(m.source) : null };
+  // Raw screens go into device frames; App Store marketing images are kept apart, unmodified.
+  const device = all.filter((s) => s.kind !== "store");
+  const store = all.filter((s) => s.kind === "store");
+  return { icon, shots: device, storeShots: store, source: icon || all.length ? pub(m.source) : null };
 }
 
 /* ── Projects ────────────────────────────────────────────────────────── */

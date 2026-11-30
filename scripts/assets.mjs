@@ -101,7 +101,7 @@ export async function processAssets({ root = process.cwd(), mode = "production",
         state = "missing";
       }
       report[state === "published" ? "published" : state === "missing" ? "missing" : "preview"].push(`${slug}/${e.file}`);
-      rows.push({ slug, kind: e.kind, file: e.file, have, permission: e.permission.status, review: e.review.status, state });
+      rows.push({ slug, kind: e.kind, file: e.file, have, permission: e.permission.status, review: e.review.status, note: e.review.note ?? "", state });
     }
 
     report.removed.push(...prune(pubDir, approvedNames).map((f) => `${slug}/${f}`));
@@ -129,11 +129,11 @@ function writeChecklist(root, manifest, rows) {
     "and record permission and review in `src/content/assets.json`. An asset is published only when",
     "both are verified; everything else stays out of the production export.",
     "",
-    "| Project | Asset | File | Original | Permission | Privacy / authenticity review | Status |",
-    "|---|---|---|---|---|---|---|",
+    "| Project | Asset | File | Original | Permission | Privacy / authenticity review | Status | Review note |",
+    "|---|---|---|---|---|---|---|---|",
     ...rows.map(
       (r) =>
-        `| ${r.slug} | ${r.kind} | \`${r.file}\` | ${r.have ? "✅ provided" : "— not provided"} | ${tick(r.permission)} | ${tick(r.review)} | **${r.state}** |`,
+        `| ${r.slug} | ${r.kind} | \`${r.file}\` | ${r.have ? "✅ provided" : "— not provided"} | ${tick(r.permission)} | ${tick(r.review)} | **${r.state}** | ${r.note.replace(/\|/g, "/")} |`,
     ),
     "",
     `Projects: ${Object.keys(manifest.projects).length}. Fallback: illustrative wireframes are shown wherever no published screenshot exists.`,

@@ -23,6 +23,7 @@ Node 22+ and pnpm (`corepack enable`).
 | `pnpm test:export` | Leak check: fails if anything unverified is in `out/` (run after `pnpm build`) |
 | `pnpm check` | All of the above, in order |
 | `pnpm assets -- --mode preview\|production` | Optimise app icons/screenshots and refresh `assets/CHECKLIST.md` (runs automatically before dev and builds) |
+| `pnpm assets:fetch` | Collect official icons + App Store screenshots via Apple's Lookup API (identity-checked, preview only) |
 | `pnpm screens -- [routes]` | Playwright screenshots to `.screenshots/` (`--themes dark,light --stops 0,1.5 --reduced`) |
 
 ## Site map
@@ -58,6 +59,15 @@ Engineering diagrams and code are original and never taken from employer or clie
    deletes all preview-only copies, and removes anything whose approval was withdrawn.
 4. Commit the approved files in `public/projects/<slug>/` (CI builds from them). `assets/CHECKLIST.md`
    lists what is provided, approved or missing.
+
+`pnpm assets:fetch` (`scripts/fetch-app-assets.ts`) collects each app's official icon (1024 px PNG)
+and iPhone screenshots from Apple's public Lookup API. Every app is pinned by App Store ID, bundle ID,
+developer and listing name; a mismatch is reported and nothing is downloaded. Provenance (listing URL,
+developer, storefront, retrieval date, content hash) is recorded in `src/content/assets.json`, and
+permission is always left `missing` — downloading a public asset does not grant the right to
+republish it. A review survives a re-fetch only while the file is byte-identical. App Store
+screenshots are the publisher's marketing images (own device frames, headlines), so they are tagged
+`store` and shown unmodified in an "On the App Store" gallery — never inside the site's device frames.
 
 Without approved screenshots, a project keeps its illustrative wireframes; the two are never mixed
 in one device gallery. Icons are shown only when an approved official icon exists.
