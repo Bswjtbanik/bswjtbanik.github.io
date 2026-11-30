@@ -146,3 +146,20 @@ export const publicLabItems = () =>
     .map((i) => ({ kind: i.kind, tags: i.tags, title: pub(i.title), summary: pub(i.summary), url: pub(i.url) }))
     .filter((i): i is typeof i & { title: Pub } => i.title !== null);
 export type PublicLabItem = ReturnType<typeof publicLabItems>[number];
+
+/* ── Site structure ──────────────────────────────────────────────────── */
+/**
+ * Which sections have publishable content. Navigation, footer and the homepage only link to (or
+ * render) sections that exist, so production never shows empty sections or dead anchors.
+ */
+export const publicSections = () => {
+  const p = publicProfile();
+  return {
+    work: publicProjects().length > 0,
+    expertise: publicExpertise().length > 0,
+    journey: publicExperience().length > 0,
+    writing: publicArticles().length > 0,
+    contact: Boolean(p.email || p.linkedin || p.github),
+  };
+};
+export type PublicSections = ReturnType<typeof publicSections>;

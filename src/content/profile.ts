@@ -7,8 +7,8 @@ export const profile: Profile = ProfileSchema.parse({
   title: { value: "Senior Software Engineer — iOS", status: "unverified", note: BRIEF },
   experienceYears: { value: "8+", status: "unverified", note: BRIEF },
   location: { value: "Dhaka, Bangladesh", status: "unverified", note: BRIEF },
-  currentCompany: { value: "GoZayaan", status: "unverified", note: BRIEF },
-  previousCompany: { value: "CIBL Technology Consultants Ltd.", status: "unverified", note: BRIEF },
+  currentCompany: { value: "GoZayaan", status: "verified", note: "Confirmed by Biswajit, 30 Nov 2026 (final employment history)" },
+  previousCompany: { value: "CIBL Technology Consultants Ltd.", status: "verified", note: "Confirmed by Biswajit, 30 Nov 2026 (final employment history)" },
   github: { value: "https://github.com/Bswjtbanik", status: "unverified", note: BRIEF },
   linkedin: {
     value: "https://www.linkedin.com/in/biswajit-banik-1b418972",

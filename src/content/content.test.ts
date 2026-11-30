@@ -32,8 +32,8 @@ describe("content layer", () => {
       "hometown",
       "hometown-loan",
       "myprime",
-      "iconnect",
-      "nbl-ipower",
+      "connect-internet-banking",
+      "nblipower",
       "nrbc-planet",
       "shahjalal-touchpay",
     ]);
@@ -58,8 +58,11 @@ describe("content layer", () => {
     // Extend this list deliberately as Biswajit confirms more claims.
     expect(verified.map((c) => c.value).sort()).toEqual(
       [
-        "GoZayaan", "Sep 2021", "Present", // experience: GoZayaan — September 2021 to Present
-        "gozayaan", "gozayaan", "gozayaan", // GoZayaan, Hometown and Hometown Loan are GoZayaan projects
+        "GoZayaan", "CIBL Technology Consultants Ltd.", // profile: current and previous company
+        "GoZayaan", "Sep 2021", "Present", // GoZayaan: September 2021 – Present
+        "CIBL Technology Consultants Ltd.", "Aug 2018", "Sep 2021", // CIBL: August 2018 – September 2021
+        "gozayaan", "gozayaan", "gozayaan", // GoZayaan, Hometown, Hometown Loan
+        "cibl", "cibl", "cibl", "cibl", "cibl", // the five banking apps
         "https://apps.apple.com/us/app/myprime/id1351821868",
       ].sort(),
     );

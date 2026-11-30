@@ -17,6 +17,7 @@ import {
   publicExpertise,
   publicProfile,
   publicProjects,
+  publicSections,
 } from "@/content/public";
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
   const groups = publicExpertise();
   const education = publicEducation();
   const articles = publicArticles();
+  const sections = publicSections();
   const toDevice = (p: (typeof projects)[number]) => ({ slug: p.slug, domain: p.domain, accent: p.accent, name: p.name.text });
   // Front: first project. Behind it, a contrasting product (remittance if available).
   const front = projects[0];
@@ -126,6 +128,7 @@ export default function Home() {
         </section>
       ) : null}
 
+      {sections.contact ? (
       <section id="contact" aria-labelledby="contact-title" className="scroll-mt-16 border-t border-line py-28 sm:py-40">
         <Container>
           <p className="type-eyebrow">Contact</p>
@@ -163,6 +166,7 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+      ) : null}
     </main>
   );
 }

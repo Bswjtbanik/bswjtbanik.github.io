@@ -8,8 +8,14 @@ const DISCLOSURE =
 const CHECKED = "2026-11-30";
 /** Owner's clarification of 30 Nov 2026 (project list, employers, bank names). */
 const OWNER = "Confirmed by Biswajit, 30 Nov 2026";
-const BRAND = "Name from your 30 Nov 2026 list — publication waits on branding permission";
-const client = (value: string, extra = "") => ({ value, status: "unverified" as const, note: `${BRAND}${extra}` });
+const BRAND = "Display name confirmed 30 Nov 2026 — publication waits on branding permission";
+/** Banking clients, under their current official names. Employer (CIBL) is a separate, verified claim. */
+const client = (value: string, source: string) => ({
+  value,
+  status: "unverified" as const,
+  note: `Client bank, current official name (${source}) — publication waits on branding permission`,
+});
+const CIBL = { value: "cibl" as const, status: "verified" as const, note: `${OWNER}: built at CIBL Technology Consultants Ltd. for the client bank` };
 
 const old = (value: string) => ({ value, status: "unverified" as const, note: OLD });
 const draft = (value: string) => ({ value, status: "unverified" as const, note: DRAFT });
@@ -60,7 +66,7 @@ const nbl = listing("https://apps.apple.com/us/app/nbl-apps/id1529330952");
 const MYPRIME_URL = "https://apps.apple.com/us/app/myprime/id1351821868";
 const mp = listing(MYPRIME_URL);
 
-/** Order follows Biswajit's list of 30 Nov 2026: the GoZayaan family, then banking applications. */
+/** Order follows Biswajit's final list (30 Nov 2026): GoZayaan products, then CIBL banking clients. */
 export const projects: Project[] = z.array(ProjectSchema).parse([
   {
     slug: "gozayaan",
@@ -150,13 +156,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "myprime",
-    name: { value: "MyPrime", status: "unverified", note: `${BRAND}. Matches the App Store name.` },
+    name: { value: "MyPrime", status: "unverified", note: `${BRAND}. Official App Store name.` },
     tagline: draft("Prime Bank's accounts, cards and payments in one app."),
     domain: "banking",
     category: "digital-banking",
     accent: "#ff375f",
-    employer: { value: "cibl", status: "unverified", note: "Assumed from the June 2026 'PrimeBank' mention — your 30 Nov list does not name the employer; confirm" },
-    context: client("Prime Bank PLC", ". App Store seller: Prime Bank Limited."),
+    employer: CIBL,
+    context: client("Prime Bank PLC", "renamed from Prime Bank Limited; the App Store seller still reads Limited"),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
@@ -181,25 +187,18 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     disclosure: DISCLOSURE,
   },
   {
-    slug: "iconnect",
-    name: {
-      value: "iConnect",
-      status: "unverified",
-      note: "Your name for it. No app called 'iConnect' exists on the App Store or in web results (checked 30 Nov 2026); Shimanto Bank's app is listed as 'Connect Internet Banking' (bundle com.shimantobank.connect). Confirm which name to show.",
-    },
+    slug: "connect-internet-banking",
+    name: { value: "Connect Internet Banking", status: "unverified", note: `${BRAND}. Official App Store name.` },
     tagline: draft("Internet banking for Shimanto Bank customers."),
     domain: "banking",
     category: "digital-banking",
     accent: "#ffd60a",
-    employer: { value: "[employer]", status: "missing", note: "Which company was iConnect built under? Not assumed." },
-    context: client("Shimanto Bank PLC", ". App Store seller: SHIMANTO BANK LIMITED."),
+    employer: CIBL,
+    context: client("Shimanto Bank PLC", "renamed from Shimanto Bank Limited, Dec 2023"),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
-    appStore: {
-      ...sb.appStore,
-      note: "Assumed to be iConnect because it is Shimanto Bank's only internet-banking app (the other, EasyAccount, is eKYC account opening). Confirm.",
-    },
+    appStore: sb.appStore,
     product: sb.product({
       listedAs: "Connect Internet Banking",
       publisher: "SHIMANTO BANK LIMITED",
@@ -220,22 +219,14 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     disclosure: DISCLOSURE,
   },
   {
-    slug: "nbl-ipower",
-    name: {
-      value: "NBL iPower",
-      status: "unverified",
-      note: `${BRAND}. App Store name is 'NBL Apps'; its description writes the product as 'NBLiPower' (no space). Confirm spacing.`,
-    },
+    slug: "nblipower",
+    name: { value: "NBLiPower", status: "unverified", note: `${BRAND}. The App Store listing is titled 'NBL Apps'.` },
     tagline: draft("Retail banking, transfers and QR payments."),
     domain: "banking",
     category: "digital-banking",
     accent: "#64d2ff",
-    employer: {
-      value: "cibl",
-      status: "unverified",
-      note: `${OLD}; your 30 Nov list does not name the employer. (The public bundle id is com.cibl.NBL-iPower — not treated as confirmation.)`,
-    },
-    context: client("National Bank PLC", ". App Store seller: National Bank Limited."),
+    employer: CIBL,
+    context: client("National Bank PLC", "renamed from National Bank Limited"),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [
@@ -265,13 +256,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "nrbc-planet",
-    name: { value: "NRBC Planet", status: "unverified", note: `${BRAND}. The App Store writes it 'NRBC PLANET'.` },
+    name: { value: "NRBC PLANET", status: "unverified", note: `${BRAND}. Official App Store capitalisation.` },
     tagline: draft("Everyday banking for NRBC Bank customers."),
     domain: "banking",
     category: "digital-banking",
     accent: "#bf5af2",
-    employer: { value: "cibl", status: "unverified", note: `${OLD}; your 30 Nov list does not name the employer` },
-    context: client("NRBC Bank PLC", ". App Store seller: NRB Commercial Bank Limited."),
+    employer: CIBL,
+    context: client("NRBC Bank PLC", "formerly NRB Commercial Bank Limited, renamed Sep 2023"),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [
@@ -301,13 +292,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "shahjalal-touchpay",
-    name: { value: "ShahjalalTouchPay", status: "unverified", note: `${BRAND}. Matches the App Store name.` },
+    name: { value: "ShahjalalTouchPay", status: "unverified", note: `${BRAND}. Official App Store name.` },
     tagline: draft("Mobile banking and payments for Shahjalal Islami Bank."),
     domain: "payments",
     category: "digital-banking",
     accent: "#00c7be",
-    employer: { value: "[employer]", status: "missing", note: "Which company was ShahjalalTouchPay built under? Not assumed." },
-    context: client("Shahjalal Islami Bank PLC", ". App Store seller: Shahjalal Islami Bank Limited."),
+    employer: CIBL,
+    context: client("Shahjalal Islami Bank PLC", "renamed from Shahjalal Islami Bank Limited"),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],

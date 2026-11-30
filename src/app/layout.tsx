@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/footer";
 import { Nav } from "@/components/site/nav";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { profile } from "@/content/profile";
-import { publicArticles, publicProfile } from "@/content/public";
+import { publicProfile, publicSections } from "@/content/public";
 import { isContentPreview, show } from "@/content/visibility";
 import "./globals.css";
 
@@ -55,7 +55,7 @@ export const viewport: Viewport = {
 
 const publicName = publicProfile().name?.text;
 const brand = publicName ? publicName.split(/\s+/).map((w) => w[0]).join("") : "Portfolio";
-const hasWriting = publicArticles().length > 0;
+const sections = publicSections();
 
 export default function RootLayout({
   children,
@@ -75,9 +75,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
-          <Nav brand={brand} hasWriting={hasWriting} />
+          <Nav brand={brand} sections={sections} />
           {children}
-          <Footer hasWriting={hasWriting} />
+          <Footer sections={sections} />
           {isContentPreview ? <PreviewBanner /> : null}
         </MotionProvider>
       </body>

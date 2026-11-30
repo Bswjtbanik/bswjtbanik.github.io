@@ -5,22 +5,25 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import type { PublicSections } from "@/content/public";
 
 type NavLink = { href: string; label: string; section?: string };
 
-export function Nav({ brand, hasWriting }: { brand: string; hasWriting: boolean }) {
+export function Nav({ brand, sections }: { brand: string; sections: PublicSections }) {
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  // Only sections with publishable content are linked.
   const links: NavLink[] = [
-    { href: "/#work", label: "Work", section: "work" },
-    { href: "/#expertise", label: "Expertise", section: "expertise" },
-    { href: "/#journey", label: "Journey", section: "journey" },
+    ...(sections.work ? [{ href: "/#work", label: "Work", section: "work" }] : []),
+    ...(sections.expertise ? [{ href: "/#expertise", label: "Expertise", section: "expertise" }] : []),
+    ...(sections.journey ? [{ href: "/#journey", label: "Journey", section: "journey" }] : []),
     { href: "/lab/", label: "Lab" },
-    ...(hasWriting ? [{ href: "/writing/", label: "Writing" }] : []),
+    ...(sections.writing ? [{ href: "/writing/", label: "Writing" }] : []),
   ];
+  const menu: NavLink[] = sections.contact ? [...links, { href: "/#contact", label: "Contact" }] : links;
 
   // Scroll-spy on the homepage.
   useEffect(() => {
@@ -72,9 +75,11 @@ export function Nav({ brand, hasWriting }: { brand: string; hasWriting: boolean 
           ))}
         </ul>
         <ThemeToggle className="ml-1 border-transparent" />
-        <Link href="/#contact" className="ml-1 hidden rounded-full bg-fg px-3.5 py-1.5 font-medium text-bg sm:block">
-          Contact
-        </Link>
+        {sections.contact ? (
+          <Link href="/#contact" className="ml-1 hidden rounded-full bg-fg px-3.5 py-1.5 font-medium text-bg sm:block">
+            Contact
+          </Link>
+        ) : null}
         <button
           type="button"
           className="ml-1 grid size-9 place-items-center rounded-full text-fg md:hidden"
@@ -93,7 +98,7 @@ export function Nav({ brand, hasWriting }: { brand: string; hasWriting: boolean 
           className="absolute inset-x-3 top-[4.25rem] rounded-3xl border border-line bg-bg/95 p-3 shadow-2xl backdrop-blur-xl md:hidden"
         >
           <ul className="grid">
-            {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
+            {menu.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

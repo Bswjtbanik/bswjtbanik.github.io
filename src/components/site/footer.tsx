@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { C } from "@/components/content/claim";
 import { Container } from "@/components/ui/primitives";
-import { publicProfile } from "@/content/public";
+import { publicProfile, type PublicSections } from "@/content/public";
 
-export function Footer({ hasWriting }: { hasWriting: boolean }) {
+export function Footer({ sections }: { sections: PublicSections }) {
   const p = publicProfile();
   return (
     <footer className="border-t border-line">
@@ -22,16 +22,19 @@ export function Footer({ hasWriting }: { hasWriting: boolean }) {
         </div>
         <nav aria-label="Footer">
           <ul className="grid gap-2 text-fg-muted">
-            <li><Link className="hover:text-fg" href="/#work">Work</Link></li>
+            {sections.work ? <li><Link className="hover:text-fg" href="/#work">Work</Link></li> : null}
+            {sections.journey ? <li><Link className="hover:text-fg" href="/#journey">Journey</Link></li> : null}
             <li><Link className="hover:text-fg" href="/lab/">Lab</Link></li>
-            {hasWriting ? <li><Link className="hover:text-fg" href="/writing/">Writing</Link></li> : null}
-            <li><Link className="hover:text-fg" href="/#contact">Contact</Link></li>
+            {sections.writing ? <li><Link className="hover:text-fg" href="/writing/">Writing</Link></li> : null}
+            {sections.contact ? <li><Link className="hover:text-fg" href="/#contact">Contact</Link></li> : null}
           </ul>
         </nav>
+        {p.github || p.linkedin ? (
         <ul className="grid content-start gap-2 text-fg-muted">
           {p.github ? <li><a className="hover:text-fg" href={p.github.text}>GitHub</a></li> : null}
           {p.linkedin ? <li><a className="hover:text-fg" href={p.linkedin.text}>LinkedIn</a></li> : null}
         </ul>
+        ) : null}
       </Container>
     </footer>
   );
