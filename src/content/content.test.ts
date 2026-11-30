@@ -19,8 +19,10 @@ const allClaims = (): Claim<string>[] => [
     p.tagline,
     p.context,
     p.markets,
+    p.appStore,
+    p.employer,
     ...p.contributions,
-  ]),
+  ]) as Claim<string>[],
 ];
 
 describe("content layer", () => {
@@ -30,10 +32,10 @@ describe("content layer", () => {
       "hometown",
       "hometown-loan",
       "myprime",
-      "shimanto-bank",
+      "iconnect",
+      "nbl-ipower",
       "nrbc-planet",
       "shahjalal-touchpay",
-      "national-bank",
     ]);
     expect(new Set(projects.map((p) => p.accent)).size).toBe(projects.length);
   });
@@ -51,9 +53,17 @@ describe("content layer", () => {
     }
   });
 
-  it("does not mark anything verified until the owner confirms it", () => {
-    // Flip this expectation deliberately once claims are confirmed.
-    expect(allClaims().filter((c) => c.status === "verified")).toHaveLength(0);
+  it("marks only owner-confirmed facts as verified, each citing the confirmation", () => {
+    const verified = allClaims().filter((c) => c.status === "verified");
+    // Extend this list deliberately as Biswajit confirms more claims.
+    expect(verified.map((c) => c.value).sort()).toEqual(
+      [
+        "GoZayaan", "Sep 2021", "Present", // experience: GoZayaan — September 2021 to Present
+        "gozayaan", "gozayaan", "gozayaan", // GoZayaan, Hometown and Hometown Loan are GoZayaan projects
+        "https://apps.apple.com/us/app/myprime/id1351821868",
+      ].sort(),
+    );
+    for (const c of verified) expect(c.note).toMatch(/(Confirmed|Provided) by Biswajit/);
   });
 });
 

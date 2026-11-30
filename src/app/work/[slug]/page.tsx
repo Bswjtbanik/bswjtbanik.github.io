@@ -34,10 +34,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const facts: [string, Pub | null | string][] = [
     ["Category", categoryLabel[p.category]],
     ["Industry", p.product.industry],
+    ["Client", p.context],
+    ["Employer", p.employerName],
     ["Platform", p.product.platforms ?? "iOS"],
+    ["App Store name", p.product.appStoreName && p.product.appStoreName.text !== p.name.text ? p.product.appStoreName : null],
     ["Publisher", p.product.publisher],
     ["Markets", p.markets],
-    ["Context", p.context],
     ["Role", p.role],
     ["Period", p.period],
   ];

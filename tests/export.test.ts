@@ -33,7 +33,7 @@ const claims: Claim<string>[] = [
   ...projects.flatMap((p) => [
     p.name, p.tagline, p.context, p.markets, p.role, p.period, p.overview, p.outcome, p.appStore, p.architecture,
     p.permissions.branding, p.permissions.screenshots,
-    p.product.publisher, p.product.industry, p.product.platforms, p.product.summary, ...p.product.features,
+    p.product.appStoreName, p.product.publisher, p.product.industry, p.product.platforms, p.product.summary, ...p.product.features,
     ...p.stack, ...p.contributions, ...p.challenges.flatMap((c) => [c.title, c.detail]),
   ]),
   ...expertise.flatMap((g) => [g.summary, ...g.items]),
@@ -53,8 +53,11 @@ const ALLOWED = new Set([
   "Travel", // category / domain UI label
 ]);
 
+/** A string verified anywhere is public (e.g. "GoZayaan" as employer and as a product name). */
+const published = new Set(claims.filter((c) => c.status === "verified").map((c) => c.value.trim()));
+
 const forbidden = [
-  ...claims.filter((c) => c.status !== "verified").map((c) => c.value),
+  ...claims.filter((c) => c.status !== "verified" && !published.has(c.value.trim())).map((c) => c.value),
   ...claims.flatMap((c) => (c.note ? [c.note] : [])),
   ...articles.filter((a) => a.status !== "verified").flatMap((a) => [a.title, a.dek, ...(a.note ? [a.note] : [])]),
 ]

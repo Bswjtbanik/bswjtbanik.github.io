@@ -51,6 +51,15 @@ export const publicCopy = () => ({
 export type PublicCopy = ReturnType<typeof publicCopy>;
 
 /* ── Projects ────────────────────────────────────────────────────────── */
+const RANK: Record<ClaimStatus, number> = { verified: 2, unverified: 1, missing: 0 };
+/** The employer shown on a case study is only as verified as both the link and the company name. */
+function employerClaim(p: Project): Claim<string> {
+  if (p.employer.value === "[employer]") return { ...p.employer, value: "[Employer]" };
+  const company = experience.find((r) => r.id === p.employer.value)!.company;
+  const status = RANK[company.status] < RANK[p.employer.status] ? company.status : p.employer.status;
+  return { value: company.value, status, note: p.employer.note };
+}
+
 function toPublicProject(p: Project) {
   const name = pub(p.name);
   if (!name) return null; // a project without a publishable name is not published at all
@@ -65,6 +74,7 @@ function toPublicProject(p: Project) {
     name,
     tagline: pub(p.tagline),
     employer: isPublishable(p.employer) && p.employer.value !== "[employer]" ? p.employer.value : null,
+    employerName: pub(employerClaim(p)),
     context: pub(p.context),
     markets: pub(p.markets),
     role: pub(p.role),
@@ -77,6 +87,7 @@ function toPublicProject(p: Project) {
     outcome: pub(p.outcome),
     appStore: pub(p.appStore),
     product: {
+      appStoreName: pub(p.product.appStoreName),
       publisher: pub(p.product.publisher),
       industry: pub(p.product.industry),
       platforms: pub(p.product.platforms),

@@ -18,7 +18,10 @@ describe("public boundary — production", () => {
   it("publishes nothing that is not verified", async () => {
     const pub = await load("production");
     expect(pub.publicProjects()).toEqual([]);
-    expect(pub.publicExperience()).toEqual([]);
+    // Only the owner-confirmed GoZayaan company and dates are public; title, highlights and stack are not.
+    expect(pub.publicExperience()).toEqual([
+      expect.objectContaining({ id: "gozayaan", company: { text: "GoZayaan", status: "verified" }, title: null, highlights: [], stack: [], projects: [] }),
+    ]);
     expect(pub.publicExpertise()).toEqual([]);
     expect(pub.publicArticles()).toEqual([]);
     expect(pub.publicLabItems()).toEqual([]);
@@ -33,9 +36,9 @@ describe("public boundary — preview", () => {
     const pub = await load("preview");
     const projects = pub.publicProjects();
     expect(projects.map((p) => p.slug)).toEqual([
-      "gozayaan", "hometown", "hometown-loan", "myprime", "shimanto-bank", "nrbc-planet", "shahjalal-touchpay", "national-bank",
+      "gozayaan", "hometown", "hometown-loan", "myprime", "iconnect", "nbl-ipower", "nrbc-planet", "shahjalal-touchpay",
     ]);
-    expect(projects[0].name.note).toBeUndefined(); // GoZayaan name has no note
+    expect(projects[0].name.note).toMatch(/branding permission/);
     expect(projects.some((p) => p.contributions.some((c) => c.note))).toBe(true);
   });
 
@@ -58,9 +61,12 @@ describe("public boundary — preview", () => {
       for (const c of [...p.stack, ...p.contributions]) expect(c.status, p.slug).not.toBe("verified");
       for (const f of [p.product.summary, ...p.product.features]) expect(f.note, p.slug).toMatch(/App Store listing/);
     }
-    const shimanto = projects.find((p) => p.slug === "shimanto-bank")!;
-    expect(shimanto.employer.status).toBe("missing");
-    expect(shimanto.contributions.every((c) => c.status === "missing")).toBe(true);
+    for (const slug of ["iconnect", "shahjalal-touchpay"]) {
+      const p = projects.find((x) => x.slug === slug)!;
+      expect(p.employer.status, slug).toBe("missing"); // not named in the owner's list
+      expect(p.contributions.every((c) => c.status === "missing"), slug).toBe(true);
+    }
+    for (const p of projects) expect(p.name.status, p.slug).not.toBe("verified"); // branding permission pending
   });
 
   it("publishes the owner-supplied MyPrime App Store link verbatim", async () => {
@@ -69,17 +75,33 @@ describe("public boundary — preview", () => {
     expect(mp.appStore).toMatchObject({ value: "https://apps.apple.com/us/app/myprime/id1351821868", status: "verified" });
   });
 
-  it("never invents a GoZayaan joining date", async () => {
+  it("uses the owner-confirmed GoZayaan dates and leaves the CIBL overlap flagged, not adjusted", async () => {
+    const pub = await load("preview");
+    const [gz, cibl] = ["gozayaan", "cibl"].map((id) => pub.publicExperience().find((r) => r.id === id)!);
+    expect(gz.start).toMatchObject({ text: "Sep 2021", status: "verified" });
+    expect(gz.end).toMatchObject({ text: "Present", status: "verified" });
+    expect(cibl.end).toMatchObject({ text: "Sep 2025", status: "unverified" });
+    expect(cibl.end?.note).toMatch(/OVERLAP/);
+  });
+
+  it("files Hometown and Hometown Loan under GoZayaan", async () => {
     const pub = await load("preview");
     const gz = pub.publicExperience().find((r) => r.id === "gozayaan")!;
-    expect(gz.start?.status).toBe("missing");
-    expect(gz.start?.text).toMatch(/^\[.+\]$/);
+    expect(gz.projects.map((p) => p.slug)).toEqual(["gozayaan", "hometown", "hometown-loan"]);
+    const ht = pub.publicProject("hometown")!;
+    expect(ht.employerName).toMatchObject({ text: "GoZayaan", status: "verified" });
+  });
+
+  it("never shows an employer as more verified than the company name itself", async () => {
+    const pub = await load("preview");
+    expect(pub.publicProject("myprime")!.employerName?.status).toBe("unverified");
+    expect(pub.publicProject("iconnect")!.employerName?.status).toBe("missing");
   });
 
   it("links projects to roles only through the employer claim", async () => {
     const pub = await load("preview");
     const cibl = pub.publicExperience().find((r) => r.id === "cibl")!;
-    expect(cibl.projects.map((p) => p.slug).sort()).toEqual(["myprime", "national-bank", "nrbc-planet"]);
+    expect(cibl.projects.map((p) => p.slug).sort()).toEqual(["myprime", "nbl-ipower", "nrbc-planet"]);
   });
 });
 

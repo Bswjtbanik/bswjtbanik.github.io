@@ -69,6 +69,8 @@ export const ProjectCategory = z.enum(["travel-tech", "fintech", "digital-bankin
  * app, never Biswajit's part in it, and still stay unverified until he confirms them.
  */
 export const ProductInfoSchema = z.object({
+  /** The name exactly as the App Store lists it, which can differ from the product's common name. */
+  appStoreName: StringClaim,
   publisher: StringClaim,
   industry: StringClaim,
   platforms: StringClaim,

@@ -6,6 +6,10 @@ const DRAFT = "Drafted copy — provisional until reviewed";
 const DISCLOSURE =
   "Screens are illustrative wireframes, not the production app. Product names, logos and screenshots await usage permission.";
 const CHECKED = "2026-11-30";
+/** Owner's clarification of 30 Nov 2026 (project list, employers, bank names). */
+const OWNER = "Confirmed by Biswajit, 30 Nov 2026";
+const BRAND = "Name from your 30 Nov 2026 list — publication waits on branding permission";
+const client = (value: string, extra = "") => ({ value, status: "unverified" as const, note: `${BRAND}${extra}` });
 
 const old = (value: string) => ({ value, status: "unverified" as const, note: OLD });
 const draft = (value: string) => ({ value, status: "unverified" as const, note: DRAFT });
@@ -18,7 +22,8 @@ const listing = (url: string) => {
   const fact = (value: string) => ({ value, status: "unverified" as const, note });
   return {
     appStore: { value: url, status: "unverified" as const, note: `Found by research (${CHECKED}) — confirm this is the app you worked on` },
-    product: (p: { publisher: string; industry: string; platforms: string; summary: string; features: string[] }) => ({
+    product: (p: { listedAs: string; publisher: string; industry: string; platforms: string; summary: string; features: string[] }) => ({
+      appStoreName: fact(p.listedAs),
       publisher: fact(p.publisher),
       industry: fact(p.industry),
       platforms: fact(p.platforms),
@@ -55,17 +60,17 @@ const nbl = listing("https://apps.apple.com/us/app/nbl-apps/id1529330952");
 const MYPRIME_URL = "https://apps.apple.com/us/app/myprime/id1351821868";
 const mp = listing(MYPRIME_URL);
 
-/** Order follows Biswajit's project list (30 Nov 2026). */
+/** Order follows Biswajit's list of 30 Nov 2026: the GoZayaan family, then banking applications. */
 export const projects: Project[] = z.array(ProjectSchema).parse([
   {
     slug: "gozayaan",
-    name: { value: "GoZayaan", status: "unverified" },
+    name: { value: "GoZayaan", status: "unverified", note: BRAND },
     tagline: draft("Flights, hotels and travel, booked in a few taps."),
     domain: "travel",
     category: "travel-tech",
     accent: "#3d7bff",
-    employer: { value: "gozayaan", status: "unverified" },
-    context: { value: "GoZayaan · current role", status: "unverified" },
+    employer: { value: "gozayaan", status: "verified", note: OWNER },
+    context: { value: "GoZayaan", status: "unverified", note: BRAND },
     markets: old("Bangladesh · Singapore · Malaysia"),
     ...caseStudyGaps,
     contributions: [
@@ -75,6 +80,7 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     ],
     appStore: gz.appStore,
     product: gz.product({
+      listedAs: "GoZayaan",
       publisher: "Go Zayaan PTE Limited",
       industry: "Travel",
       platforms: IPHONE,
@@ -87,17 +93,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "hometown",
-    name: { value: "Hometown", status: "unverified", note: "App Store name: 'Hometown - Remittance & More'. Confirm the name to show." },
+    name: { value: "Hometown", status: "unverified", note: `${BRAND}. App Store name: 'Hometown - Remittance & More'.` },
     tagline: draft("Remittance and travel for people living away from home."),
     domain: "remittance",
     category: "fintech",
     accent: "#ff9f0a",
-    employer: {
-      value: "[employer]",
-      status: "missing",
-      note: "Which company was Hometown built under? The App Store seller is Go Zayaan PTE Limited, but that is not assumed to be your employment context.",
-    },
-    context: missing("Company / client"),
+    employer: { value: "gozayaan", status: "verified", note: `${OWNER}: Hometown is a GoZayaan project` },
+    context: { value: "GoZayaan", status: "unverified", note: BRAND },
     markets: old("Singapore · Malaysia"),
     ...caseStudyGaps,
     contributions: [
@@ -107,6 +109,7 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     ],
     appStore: ht.appStore,
     product: ht.product({
+      listedAs: "Hometown - Remittance & More",
       publisher: "Go Zayaan PTE Limited",
       industry: "Remittance and travel",
       platforms: IPHONE,
@@ -119,17 +122,13 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "hometown-loan",
-    name: { value: "Hometown Loan", status: "unverified" },
+    name: { value: "Hometown Loan", status: "unverified", note: BRAND },
     tagline: draft("A focused lending experience for migrant workers."),
     domain: "lending",
     category: "fintech",
     accent: "#30d158",
-    employer: {
-      value: "[employer]",
-      status: "missing",
-      note: "Which company was Hometown Loan built under? The App Store seller is GO HOMETOWN SDN. BHD.",
-    },
-    context: missing("Company / client"),
+    employer: { value: "gozayaan", status: "verified", note: `${OWNER}: Hometown Loan is a GoZayaan project` },
+    context: { value: "GoZayaan", status: "unverified", note: BRAND },
     markets: old("Singapore · Malaysia"),
     ...caseStudyGaps,
     contributions: [
@@ -138,6 +137,7 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     ],
     appStore: hl.appStore,
     product: hl.product({
+      listedAs: "Hometown Loan",
       publisher: "GO HOMETOWN SDN. BHD.",
       industry: "Consumer lending",
       platforms: IPHONE,
@@ -150,18 +150,19 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "myprime",
-    name: { value: "MyPrime", status: "unverified", note: "Named in your 30 Nov 2026 project list as 'MyPrime — Prime Bank'; confirm display name and usage permission" },
+    name: { value: "MyPrime", status: "unverified", note: `${BRAND}. Matches the App Store name.` },
     tagline: draft("Prime Bank's accounts, cards and payments in one app."),
     domain: "banking",
     category: "digital-banking",
     accent: "#ff375f",
-    employer: { value: "cibl", status: "unverified", note: "Assumed from the June 2026 'PrimeBank' mention — confirm" },
-    context: { value: "CIBL Technology Consultants · client project", status: "unverified", note: "Assumed from the June 2026 'PrimeBank' mention — confirm" },
+    employer: { value: "cibl", status: "unverified", note: "Assumed from the June 2026 'PrimeBank' mention — your 30 Nov list does not name the employer; confirm" },
+    context: client("Prime Bank PLC", ". App Store seller: Prime Bank Limited."),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
     appStore: { value: MYPRIME_URL, status: "verified", note: "Provided by Biswajit, 30 Nov 2026" },
     product: mp.product({
+      listedAs: "MyPrime",
       publisher: "Prime Bank Limited",
       industry: "Digital banking",
       platforms: IPHONE_IPAD,
@@ -180,22 +181,27 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     disclosure: DISCLOSURE,
   },
   {
-    slug: "shimanto-bank",
-    name: { value: "Shimanto Bank App", status: "unverified", note: "Named in your 30 Nov 2026 project list; confirm the public product name" },
+    slug: "iconnect",
+    name: {
+      value: "iConnect",
+      status: "unverified",
+      note: "Your name for it. No app called 'iConnect' exists on the App Store or in web results (checked 30 Nov 2026); Shimanto Bank's app is listed as 'Connect Internet Banking' (bundle com.shimantobank.connect). Confirm which name to show.",
+    },
     tagline: draft("Internet banking for Shimanto Bank customers."),
     domain: "banking",
     category: "digital-banking",
     accent: "#ffd60a",
-    employer: { value: "[employer]", status: "missing", note: "Which company was this built under? Not assumed." },
-    context: missing("Company / client"),
+    employer: { value: "[employer]", status: "missing", note: "Which company was iConnect built under? Not assumed." },
+    context: client("Shimanto Bank PLC", ". App Store seller: SHIMANTO BANK LIMITED."),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
     appStore: {
       ...sb.appStore,
-      note: "Shimanto Bank publishes 'Connect Internet Banking' (this link) and 'EasyAccount' (id6479411040, eKYC account opening). Which one did you work on?",
+      note: "Assumed to be iConnect because it is Shimanto Bank's only internet-banking app (the other, EasyAccount, is eKYC account opening). Confirm.",
     },
     product: sb.product({
+      listedAs: "Connect Internet Banking",
       publisher: "SHIMANTO BANK LIMITED",
       industry: "Digital banking",
       platforms: IPHONE_IPAD,
@@ -214,14 +220,58 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     disclosure: DISCLOSURE,
   },
   {
+    slug: "nbl-ipower",
+    name: {
+      value: "NBL iPower",
+      status: "unverified",
+      note: `${BRAND}. App Store name is 'NBL Apps'; its description writes the product as 'NBLiPower' (no space). Confirm spacing.`,
+    },
+    tagline: draft("Retail banking, transfers and QR payments."),
+    domain: "banking",
+    category: "digital-banking",
+    accent: "#64d2ff",
+    employer: {
+      value: "cibl",
+      status: "unverified",
+      note: `${OLD}; your 30 Nov list does not name the employer. (The public bundle id is com.cibl.NBL-iPower — not treated as confirmation.)`,
+    },
+    context: client("National Bank PLC", ". App Store seller: National Bank Limited."),
+    markets: { value: "Bangladesh", status: "unverified" },
+    ...caseStudyGaps,
+    contributions: [
+      old("QR payments"),
+      old("NPSB / BEFTN / RTGS transfers and beneficiary management"),
+      old("Fixed-deposit open and close flows"),
+    ],
+    appStore: nbl.appStore,
+    product: nbl.product({
+      listedAs: "NBL Apps",
+      publisher: "National Bank Limited",
+      industry: "Digital banking",
+      platforms: IPHONE_IPAD,
+      summary: "National Bank's round-the-clock mobile banking app: balances and statements, transfers, bills and recharge, and card controls for account and card holders.",
+      features: [
+        "Accounts, cards, loans and deposits overview",
+        "Transfers within NBL and over NPSB",
+        "Utility bills and mobile recharge",
+        "OTP security and card lock",
+        "Branch and ATM locator",
+        "Exchange rates and product applications",
+      ],
+    }),
+    stack: ["Swift", "UIKit", "Alamofire"].map(tech),
+    visuals: "illustrative",
+    disclosure: DISCLOSURE,
+  },
+  {
     slug: "nrbc-planet",
-    name: { value: "NRBC Planet", status: "unverified", note: "App Store name is 'NRBC PLANET'" },
+    name: { value: "NRBC Planet", status: "unverified", note: `${BRAND}. The App Store writes it 'NRBC PLANET'.` },
     tagline: draft("Everyday banking for NRBC Bank customers."),
     domain: "banking",
     category: "digital-banking",
     accent: "#bf5af2",
-    employer: { value: "cibl", status: "unverified", note: OLD },
-    context: { value: "CIBL Technology Consultants · client project", status: "unverified", note: OLD },
+    employer: { value: "cibl", status: "unverified", note: `${OLD}; your 30 Nov list does not name the employer` },
+    context: client("NRBC Bank PLC", ". App Store seller: NRB Commercial Bank Limited."),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [
@@ -231,6 +281,7 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
     ],
     appStore: nrbc.appStore,
     product: nrbc.product({
+      listedAs: "NRBC PLANET",
       publisher: "NRB Commercial Bank Limited",
       industry: "Digital banking",
       platforms: IPHONE_IPAD,
@@ -250,18 +301,19 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
   },
   {
     slug: "shahjalal-touchpay",
-    name: { value: "ShahjalalTouchPay", status: "unverified", note: "Confirm public product name" },
+    name: { value: "ShahjalalTouchPay", status: "unverified", note: `${BRAND}. Matches the App Store name.` },
     tagline: draft("Mobile banking and payments for Shahjalal Islami Bank."),
     domain: "payments",
     category: "digital-banking",
     accent: "#00c7be",
-    employer: { value: "[employer]", status: "missing" },
-    context: missing("Company / client"),
+    employer: { value: "[employer]", status: "missing", note: "Which company was ShahjalalTouchPay built under? Not assumed." },
+    context: client("Shahjalal Islami Bank PLC", ". App Store seller: Shahjalal Islami Bank Limited."),
     markets: { value: "Bangladesh", status: "unverified" },
     ...caseStudyGaps,
     contributions: [missing("Verified contribution")],
     appStore: sj.appStore,
     product: sj.product({
+      listedAs: "ShahjalalTouchPay",
       publisher: "Shahjalal Islami Bank Limited",
       industry: "Digital banking and payments",
       platforms: IPHONE_IPAD,
@@ -276,41 +328,6 @@ export const projects: Project[] = z.array(ProjectSchema).parse([
       ],
     }),
     stack: [missing("Technologies you used")],
-    visuals: "illustrative",
-    disclosure: DISCLOSURE,
-  },
-  {
-    slug: "national-bank",
-    name: { value: "National Bank PLC", status: "unverified", note: "The App Store app is 'NBL Apps' (NBLiPower). Confirm this is the app and the name to show." },
-    tagline: draft("Retail banking, transfers and QR payments."),
-    domain: "banking",
-    category: "digital-banking",
-    accent: "#64d2ff",
-    employer: { value: "cibl", status: "unverified", note: OLD },
-    context: { value: "CIBL Technology Consultants · client project", status: "unverified", note: OLD },
-    markets: { value: "Bangladesh", status: "unverified" },
-    ...caseStudyGaps,
-    contributions: [
-      old("QR payments"),
-      old("NPSB / BEFTN / RTGS transfers and beneficiary management"),
-      old("Fixed-deposit open and close flows"),
-    ],
-    appStore: nbl.appStore,
-    product: nbl.product({
-      publisher: "National Bank Limited",
-      industry: "Digital banking",
-      platforms: IPHONE_IPAD,
-      summary: "National Bank's round-the-clock mobile banking app: balances and statements, transfers, bills and recharge, and card controls for account and card holders.",
-      features: [
-        "Accounts, cards, loans and deposits overview",
-        "Transfers within NBL and over NPSB",
-        "Utility bills and mobile recharge",
-        "OTP security and card lock",
-        "Branch and ATM locator",
-        "Exchange rates and product applications",
-      ],
-    }),
-    stack: ["Swift", "UIKit", "Alamofire"].map(tech),
     visuals: "illustrative",
     disclosure: DISCLOSURE,
   },
