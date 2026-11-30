@@ -45,13 +45,15 @@ export function Journey({
                 <C p={r.about} />
               </p>
             ) : null}
+            {r.stack.length ? (
             <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Stack">
               {r.stack.map((s) => (
-                <li key={s} className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-fg-muted">
-                  {s}
+                <li key={s.text} className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-fg-muted">
+                  <C p={s} />
                 </li>
               ))}
             </ul>
+            ) : null}
           </div>
           <div className="grid gap-4 lg:col-span-8">
             {r.highlights.length ? (

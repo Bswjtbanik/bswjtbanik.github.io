@@ -8,10 +8,10 @@ import { C } from "@/components/content/claim";
 import { IPhone } from "@/components/device/iphone";
 import { ScreenDots, SwipeableScreens } from "@/components/device/swipeable-screens";
 import type { PublicProject } from "@/content/public";
+import { categoryLabel } from "@/lib/taxonomy";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const domainLabel = { travel: "Travel", remittance: "Remittance", lending: "Lending", banking: "Banking", payments: "Payments" };
 
 /**
  * Pinned, scroll-driven product showcase: the device stays centred while projects advance
@@ -64,7 +64,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
                     {String(active + 1).padStart(2, "0")}
                   </span>
                   <span className="type-eyebrow">
-                    {domainLabel[p.domain]} · <C p={p.markets} />
+                    {categoryLabel[p.category]} · <C p={p.markets} />
                   </span>
                 </p>
                 <h3 className="type-display mt-3 text-[clamp(2.3rem,5.6vw,5.2rem)] lg:mt-5">

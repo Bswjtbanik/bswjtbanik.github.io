@@ -2,6 +2,7 @@ import { z } from "zod";
 import { RoleSchema, type Role } from "./schema";
 
 const OLD_PAGE = "From the June 2026 page — awaiting confirmation";
+const tech = (value: string) => ({ value, status: "unverified" as const, note: "Technology from the June 2026 page — confirm" });
 const BRIEF = "Owner's working profile (Nov 2026 brief) — awaiting final confirmation";
 
 export const experience: Role[] = z.array(RoleSchema).parse([
@@ -28,7 +29,7 @@ export const experience: Role[] = z.array(RoleSchema).parse([
       { value: "Multi-target Xcode builds for staging, development and production", status: "unverified", note: OLD_PAGE },
       { value: "iOS hiring, take-home task design and code reviews", status: "unverified", note: `${OLD_PAGE} — leadership claim, confirm wording` },
     ],
-    stack: ["Swift", "UIKit", "SwiftUI", "Combine", "MVVM"],
+    stack: ["Swift", "UIKit", "SwiftUI", "Combine", "MVVM"].map(tech),
   },
   {
     id: "cibl",
@@ -47,6 +48,6 @@ export const experience: Role[] = z.array(RoleSchema).parse([
       { value: "QR payments and NPSB / BEFTN / RTGS fund transfers", status: "unverified", note: OLD_PAGE },
       { value: "Encrypted API communication, liveness check and biometric login", status: "unverified", note: OLD_PAGE },
     ],
-    stack: ["Swift", "UIKit", "Alamofire", "Core Data"],
+    stack: ["Swift", "UIKit", "Alamofire", "Core Data"].map(tech),
   },
 ]);

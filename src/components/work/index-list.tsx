@@ -8,14 +8,22 @@ import { C } from "@/components/content/claim";
 import { IPhone } from "@/components/device/iphone";
 import { ProjectScreen } from "@/components/device/screens";
 import type { PublicProject } from "@/content/public";
+import { categoryLabel, categoryOrder } from "@/lib/taxonomy";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-const domainLabel = { travel: "Travel", remittance: "Remittance", lending: "Lending", banking: "Banking", payments: "Payments" };
+type Filter = PublicProject["category"] | "all";
 
-/** Editorial index of work (Concept C). On fine pointers a device preview follows the cursor. */
+/**
+ * Editorial index of work (Concept C) with category filtering. On fine pointers a device preview
+ * follows the cursor. Numbering stays tied to the full catalogue so it matches the case studies.
+ */
 export function IndexList({ projects }: { projects: PublicProject[] }) {
   const reduce = useReducedMotion();
+  const [filter, setFilter] = useState<Filter>("all");
   const [hover, setHover] = useState<number | null>(null);
+  const counts = Object.fromEntries(categoryOrder.map((c) => [c, projects.filter((p) => p.category === c).length]));
+  const filters: Filter[] = ["all", ...categoryOrder.filter((c) => counts[c] > 0)];
+  const shown = projects.map((p, i) => ({ p, i })).filter(({ p }) => filter === "all" || p.category === filter);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 260, damping: 28 });
@@ -29,9 +37,41 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
       }}
       onPointerLeave={() => setHover(null)}
     >
+      <div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">
+        {filters.map((f) => {
+          const on = filter === f;
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setFilter(f);
+                setHover(null);
+              }}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${on ? "border-fg bg-fg text-bg" : "border-line-strong text-fg-muted hover:bg-surface-2 hover:text-fg"}`}
+            >
+              {f === "all" ? "All work" : categoryLabel[f]}
+              <span className={`font-mono text-[11px] ${on ? "opacity-70" : "text-fg-subtle"}`}>{f === "all" ? projects.length : counts[f]}</span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {shown.length} {shown.length === 1 ? "project" : "projects"} shown
+      </p>
       <ol className="border-t border-fg/70">
-        {projects.map((p, i) => (
-          <li key={p.slug} className="border-b border-line">
+        <AnimatePresence initial={false} mode="popLayout">
+        {shown.map(({ p, i }) => (
+          <motion.li
+            key={p.slug}
+            layout={!reduce}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="border-b border-line"
+          >
             <Link
               href={`/work/${p.slug}/`}
               onPointerEnter={(e) => {
@@ -52,14 +92,15 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
               <span className="type-display text-[clamp(2rem,5vw,4.2rem)] transition-transform duration-500 group-hover:translate-x-2">
                 <C p={p.name} />
               </span>
-              <span className="hidden text-sm text-fg-muted sm:block">{domainLabel[p.domain]}</span>
+              <span className="hidden text-sm text-fg-muted sm:block">{categoryLabel[p.category]}</span>
               <span className="hidden text-sm text-fg-muted sm:block">
                 <C p={p.markets} />
               </span>
               <ArrowUpRight size={20} aria-hidden className="text-fg-subtle transition-colors group-hover:text-fg" />
             </Link>
-          </li>
+          </motion.li>
         ))}
+        </AnimatePresence>
       </ol>
       <AnimatePresence>
         {hover !== null && !reduce ? (

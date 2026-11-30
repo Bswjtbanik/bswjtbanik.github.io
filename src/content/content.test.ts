@@ -24,16 +24,18 @@ const allClaims = (): Claim<string>[] => [
 ];
 
 describe("content layer", () => {
-  it("covers the seven featured projects with unique slugs", () => {
+  it("covers the eight featured projects with unique slugs", () => {
     expect(projects.map((p) => p.slug)).toEqual([
       "gozayaan",
       "hometown",
       "hometown-loan",
+      "myprime",
+      "shimanto-bank",
       "nrbc-planet",
       "shahjalal-touchpay",
-      "myprime",
       "national-bank",
     ]);
+    expect(new Set(projects.map((p) => p.accent)).size).toBe(projects.length);
   });
 
   it("labels every project visual as illustrative until screenshots are authorised", () => {

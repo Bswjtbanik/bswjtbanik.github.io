@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Info, Plus } from "lucide-react";
 import { C } from "@/components/content/claim";
 import { Container } from "@/components/ui/primitives";
+import { FlowDiagram } from "@/components/diagrams/flow-diagram";
+import { referenceArchitectures } from "@/components/diagrams/reference-architectures";
 import { PhoneSpread } from "@/components/work/phone-spread";
 import { publicProject, publicProjects, type Pub } from "@/content/public";
 import { staticSlugs } from "@/lib/static-params";
+import { categoryLabel, domainLabel } from "@/lib/taxonomy";
 
-const domainLabel = { travel: "Travel", remittance: "Remittance", lending: "Lending", banking: "Banking", payments: "Payments" };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => staticSlugs(publicProjects());
@@ -30,12 +32,26 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const device = { slug: p.slug, domain: p.domain, accent: p.accent, name: p.name.text };
 
   const facts: [string, Pub | null | string][] = [
+    ["Category", categoryLabel[p.category]],
+    ["Industry", p.product.industry],
+    ["Platform", p.product.platforms ?? "iOS"],
+    ["Publisher", p.product.publisher],
+    ["Markets", p.markets],
+    ["Context", p.context],
     ["Role", p.role],
     ["Period", p.period],
-    ["Context", p.context],
-    ["Markets", p.markets],
-    ["Platform", "iOS"],
   ];
+  const visibleFacts = facts.filter(([, v]) => v !== null);
+  const reference = referenceArchitectures[p.domain];
+
+  const sections = [
+    { id: "product", label: "The product", show: Boolean(p.product.summary || p.product.features.length || p.overview) },
+    { id: "contributions", label: "My contributions", show: p.contributions.length > 0 },
+    { id: "technology", label: "Technology", show: p.stack.length > 0 },
+    { id: "engineering-challenges", label: "Engineering challenges", show: p.challenges.length > 0 },
+    { id: "architecture", label: "Architecture", show: true },
+    { id: "outcome", label: "Outcome", show: Boolean(p.outcome) },
+  ].filter((x) => x.show);
 
   return (
     <main id="main" style={{ ["--project" as string]: p.accent }}>
@@ -50,7 +66,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <span className="project-ink font-serif text-5xl leading-none italic" style={{ ["--ink" as string]: p.accent }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="type-eyebrow">{domainLabel[p.domain]} · case study</span>
+              <span className="type-eyebrow">
+                {categoryLabel[p.category]} · {domainLabel[p.domain]}
+              </span>
             </p>
             <h1 className="type-display mt-5 text-[clamp(3.2rem,8vw,7.5rem)]">
               <C p={p.name} />
@@ -65,7 +83,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 {p.appStore.status === "missing" ? (
                   <C p={p.appStore} />
                 ) : (
-                  <a href={p.appStore.text} className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 font-medium hover:bg-surface-2">
+                  <a
+                    href={p.appStore.text}
+                    rel="noopener"
+                    title={p.appStore.status === "unverified" ? `Unverified: ${p.appStore.note ?? "awaiting confirmation"}` : undefined}
+                    className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 font-medium hover:bg-surface-2 ${p.appStore.status === "unverified" ? "border-dashed border-swift/60" : "border-line-strong"}`}
+                  >
                     View on the App Store <ArrowUpRight size={15} aria-hidden />
                   </a>
                 )}
@@ -74,6 +97,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </div>
           <div className="lg:col-span-6">
             <PhoneSpread project={device} />
+            <p className="mt-2 text-center font-mono text-[11px] text-fg-subtle">Illustrative wireframes · swipe the centre device</p>
           </div>
         </Container>
       </section>
@@ -81,23 +105,13 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       {/* At a glance */}
       <section aria-label="At a glance" className="mt-16 border-y border-line">
         <Container>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 py-8 sm:grid-cols-3 lg:grid-cols-6">
-            {facts.map(([k, v]) => (
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 py-8 sm:grid-cols-4">
+            {visibleFacts.map(([k, v]) => (
               <div key={k}>
                 <dt className="type-eyebrow">{k}</dt>
                 <dd className="mt-2 text-[15px]">{typeof v === "string" ? v : <C p={v} />}</dd>
               </div>
             ))}
-            <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-              <dt className="type-eyebrow">Stack</dt>
-              <dd className="mt-2 flex flex-wrap gap-1">
-                {p.stack.map((s) => (
-                  <span key={s} className="rounded-full border border-line px-2 py-0.5 font-mono text-[11px] text-fg-muted">
-                    {s}
-                  </span>
-                ))}
-              </dd>
-            </div>
           </dl>
         </Container>
       </section>
@@ -107,11 +121,11 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         <aside className="lg:col-span-3">
           <nav aria-label="On this page" className="sticky top-28 hidden lg:block">
             <ol className="space-y-2 text-sm text-fg-muted">
-              {["Overview", "Contributions", "Engineering challenges", "Outcome"].map((h, n) => (
-                <li key={h}>
-                  <a href={`#${h.toLowerCase().replace(/\s/g, "-")}`} className="hover:text-fg">
+              {sections.map((h, n) => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`} className="hover:text-fg">
                     <span className="mr-2 font-mono text-[11px] text-fg-subtle">{String(n + 1).padStart(2, "0")}</span>
-                    {h}
+                    {h.label}
                   </a>
                 </li>
               ))}
@@ -119,59 +133,141 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </nav>
         </aside>
 
-        <article className="grid gap-20 lg:col-span-8">
-          <section id="overview" aria-labelledby="overview-h" className="scroll-mt-28">
-            <h2 id="overview-h" className="type-eyebrow">Overview</h2>
-            <p className="mt-5 font-serif text-[1.65rem] leading-[1.35] sm:text-[2rem]">
-              <C p={p.overview} />
-            </p>
-          </section>
+        <article className="grid min-w-0 gap-20 lg:col-span-9 xl:col-span-8">
+          {sections.some((x) => x.id === "product") ? (
+            <section id="product" aria-labelledby="product-h" className="scroll-mt-28">
+              <h2 id="product-h" className="type-eyebrow">The product</h2>
+              {p.product.summary ? (
+                <p className="mt-5 font-serif text-[1.65rem] leading-[1.35] sm:text-[2rem]">
+                  <C p={p.product.summary} />
+                </p>
+              ) : null}
+              {p.product.features.length ? (
+                <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                  {p.product.features.map((f) => (
+                    <li key={f.text} className="flex gap-3 rounded-2xl border border-line bg-surface-1 p-4 text-[15px] text-fg-muted">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ background: p.accent }} aria-hidden />
+                      <C p={f} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {p.product.summary || p.product.features.length ? (
+                <p className="mt-4 font-mono text-[11px] text-fg-subtle">
+                  Summarised from the public App Store listing. It describes the app, not my scope.
+                </p>
+              ) : null}
+              {p.overview ? (
+                <div className="mt-10 border-l-2 pl-5" style={{ borderColor: p.accent }}>
+                  <p className="type-eyebrow">My scope</p>
+                  <p className="mt-3 text-lg">
+                    <C p={p.overview} />
+                  </p>
+                </div>
+              ) : null}
+            </section>
+          ) : null}
 
-          <section id="contributions" aria-labelledby="contrib-h" className="scroll-mt-28">
-            <h2 id="contrib-h" className="type-display text-3xl sm:text-4xl">
-              Contributions
-            </h2>
-            <ol className="mt-8 border-t border-line">
-              {p.contributions.map((c, n) => (
-                <li key={c.text} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5 text-lg">
-                  <span className="font-mono text-xs leading-7 text-fg-subtle">{String(n + 1).padStart(2, "0")}</span>
-                  <C p={c} />
-                </li>
-              ))}
-            </ol>
-          </section>
+          {p.contributions.length ? (
+            <section id="contributions" aria-labelledby="contrib-h" className="scroll-mt-28">
+              <h2 id="contrib-h" className="type-display text-3xl sm:text-4xl">
+                My contributions
+              </h2>
+              <ol className="mt-8 border-t border-line">
+                {p.contributions.map((c, n) => (
+                  <li key={c.text} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5 text-lg">
+                    <span className="font-mono text-xs leading-7 text-fg-subtle">{String(n + 1).padStart(2, "0")}</span>
+                    <C p={c} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
 
-          <section id="engineering-challenges" aria-labelledby="challenges-h" className="scroll-mt-28">
-            <h2 id="challenges-h" className="type-display text-3xl sm:text-4xl">
-              Engineering challenges
+          {p.stack.length ? (
+            <section id="technology" aria-labelledby="tech-h" className="scroll-mt-28">
+              <h2 id="tech-h" className="type-display text-3xl sm:text-4xl">
+                Technology
+              </h2>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {p.stack.map((s) => (
+                  <li key={s.text} className="rounded-full border border-line bg-surface-1 px-3.5 py-1.5 font-mono text-[13px]">
+                    <C p={s} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {p.challenges.length ? (
+            <section id="engineering-challenges" aria-labelledby="challenges-h" className="scroll-mt-28">
+              <h2 id="challenges-h" className="type-display text-3xl sm:text-4xl">
+                Engineering challenges
+              </h2>
+              <div className="mt-8 grid gap-3">
+                {p.challenges.map((c) => (
+                  <details key={c.title.text} className="group rounded-2xl border border-line bg-surface-1 open:border-line-strong">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                      <C p={c.title} />
+                      <Plus size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-45" style={{ color: p.accent }} />
+                    </summary>
+                    <div className="px-5 pb-5 text-fg-muted">
+                      <C p={c.detail} />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section id="architecture" aria-labelledby="arch-h" className="scroll-mt-28">
+            <h2 id="arch-h" className="type-display text-3xl sm:text-4xl">
+              Architecture
             </h2>
-            <div className="mt-8 grid gap-3">
-              {p.challenges.map((c) => (
-                <details key={c.title.text} className="group rounded-2xl border border-line bg-surface-1 open:border-line-strong">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
-                    <C p={c.title} />
-                    <Plus size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-45" style={{ color: p.accent }} />
-                  </summary>
-                  <div className="px-5 pb-5 text-fg-muted">
-                    <C p={c.detail} />
-                  </div>
-                </details>
-              ))}
+            {p.architecture ? (
+              <p className="mt-6 text-lg text-fg-muted">
+                <C p={p.architecture} />
+              </p>
+            ) : null}
+            <div className="mt-8">
+              <FlowDiagram spec={reference.spec} accent={p.accent} stacked label={reference.title} />
             </div>
-          </section>
-
-          <section id="outcome" aria-labelledby="outcome-h" className="scroll-mt-28">
-            <h2 id="outcome-h" className="type-display text-3xl sm:text-4xl">
-              Outcome
-            </h2>
-            <p className="mt-6 text-lg text-fg-muted">
-              <C p={p.outcome} />
+            <p className="mt-4 flex gap-2 font-mono text-[11px] text-fg-subtle">
+              <Info size={13} className="mt-px shrink-0" aria-hidden />
+              {reference.title}: a generic, original pattern for this kind of product — not the production design of {p.name.text}.
             </p>
           </section>
+
+          {p.outcome ? (
+            <section id="outcome" aria-labelledby="outcome-h" className="scroll-mt-28">
+              <h2 id="outcome-h" className="type-display text-3xl sm:text-4xl">
+                Outcome
+              </h2>
+              <p className="mt-6 text-lg text-fg-muted">
+                <C p={p.outcome} />
+              </p>
+            </section>
+          ) : null}
 
           <aside className="flex gap-3 rounded-2xl border border-line bg-surface-1 p-5 text-sm text-fg-muted">
             <Info size={16} className="mt-0.5 shrink-0 text-fg-subtle" aria-hidden />
-            <p>{p.disclosure} Implementation details are kept at a level that respects client confidentiality.</p>
+            <div className="space-y-2">
+              <p>{p.disclosure} Implementation details are kept at a level that respects client confidentiality.</p>
+              {p.permissions.branding || p.permissions.screenshots ? (
+                <p className="flex flex-wrap gap-x-4 gap-y-1">
+                  {p.permissions.branding ? (
+                    <span>
+                      Branding: <C p={p.permissions.branding} />
+                    </span>
+                  ) : null}
+                  {p.permissions.screenshots ? (
+                    <span>
+                      Screenshots: <C p={p.permissions.screenshots} />
+                    </span>
+                  ) : null}
+                </p>
+              ) : null}
+            </div>
           </aside>
         </article>
       </Container>

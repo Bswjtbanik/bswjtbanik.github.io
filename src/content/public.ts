@@ -57,8 +57,9 @@ function toPublicProject(p: Project) {
   return {
     slug: p.slug,
     domain: p.domain,
+    category: p.category,
     accent: p.accent,
-    stack: p.stack,
+    stack: pubs(p.stack),
     visuals: p.visuals,
     disclosure: p.disclosure,
     name,
@@ -75,6 +76,15 @@ function toPublicProject(p: Project) {
       .filter((c): c is { title: Pub; detail: Pub } => c.title !== null && c.detail !== null),
     outcome: pub(p.outcome),
     appStore: pub(p.appStore),
+    product: {
+      publisher: pub(p.product.publisher),
+      industry: pub(p.product.industry),
+      platforms: pub(p.product.platforms),
+      summary: pub(p.product.summary),
+      features: pubs(p.product.features),
+    },
+    architecture: pub(p.architecture),
+    permissions: { branding: pub(p.permissions.branding), screenshots: pub(p.permissions.screenshots) },
   };
 }
 export type PublicProject = NonNullable<ReturnType<typeof toPublicProject>>;
@@ -96,7 +106,7 @@ export const publicExperience = () =>
       end: pub(r.end),
       location: pub(r.location),
       highlights: pubs(r.highlights),
-      stack: r.stack,
+      stack: pubs(r.stack),
       projects: publicProjects().filter((p) => p.employer === r.id).map((p) => ({ slug: p.slug, name: p.name, accent: p.accent })),
     }))
     .filter((r) => r.company !== null);

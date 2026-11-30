@@ -49,7 +49,8 @@ export const RoleSchema = z.object({
   end: StringClaim,
   location: StringClaim,
   highlights: z.array(StringClaim),
-  stack: z.array(z.string()),
+  /** Technologies are claims too: nothing about Biswajit's stack is published until confirmed. */
+  stack: z.array(StringClaim),
 });
 
 export const EducationSchema = z.object({
@@ -58,7 +59,22 @@ export const EducationSchema = z.object({
   period: StringClaim,
 });
 
+/** Drives the illustrative wireframes and reference architecture. */
 export const ProjectDomain = z.enum(["travel", "remittance", "lending", "banking", "payments"]);
+/** Editorial grouping used for filtering on this site. */
+export const ProjectCategory = z.enum(["travel-tech", "fintech", "digital-banking"]);
+
+/**
+ * Public facts about the product itself (App Store listing, official site). These describe the
+ * app, never Biswajit's part in it, and still stay unverified until he confirms them.
+ */
+export const ProductInfoSchema = z.object({
+  publisher: StringClaim,
+  industry: StringClaim,
+  platforms: StringClaim,
+  summary: StringClaim,
+  features: z.array(StringClaim),
+});
 
 export const ChallengeSchema = z.object({ title: StringClaim, detail: StringClaim });
 
@@ -67,6 +83,7 @@ export const ProjectSchema = z.object({
   name: StringClaim,
   tagline: StringClaim,
   domain: ProjectDomain,
+  category: ProjectCategory,
   /** Project accent chosen for this site — not a reproduction of the client's brand palette. */
   accent: z.string().regex(/^#[0-9a-f]{6}$/i),
   employer: claim(z.union([CompanyId, z.literal("[employer]")])),
@@ -79,9 +96,14 @@ export const ProjectSchema = z.object({
   challenges: z.array(ChallengeSchema),
   outcome: StringClaim,
   appStore: UrlClaim,
-  stack: z.array(z.string()),
+  product: ProductInfoSchema,
+  stack: z.array(StringClaim),
+  /** Non-confidential notes on how Biswajit's part of the app was structured. */
+  architecture: StringClaim,
   /** Screens are illustrative wireframes until authorised public screenshots exist. */
   visuals: z.enum(["illustrative", "authorised-screenshots"]),
+  /** Written permission to show the product's name/logo and official screenshots. */
+  permissions: z.object({ branding: StringClaim, screenshots: StringClaim }),
   disclosure: z.string(),
 });
 

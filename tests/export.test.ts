@@ -29,10 +29,12 @@ const claims: Claim<string>[] = [
   ...Object.values(profile),
   ...Object.values(education),
   ...Object.values(copy).flat(),
-  ...experience.flatMap((r) => [r.company, r.about, r.title, r.start, r.end, r.location, ...r.highlights]),
+  ...experience.flatMap((r) => [r.company, r.about, r.title, r.start, r.end, r.location, ...r.highlights, ...r.stack]),
   ...projects.flatMap((p) => [
-    p.name, p.tagline, p.context, p.markets, p.role, p.period, p.overview, p.outcome, p.appStore,
-    ...p.contributions, ...p.challenges.flatMap((c) => [c.title, c.detail]),
+    p.name, p.tagline, p.context, p.markets, p.role, p.period, p.overview, p.outcome, p.appStore, p.architecture,
+    p.permissions.branding, p.permissions.screenshots,
+    p.product.publisher, p.product.industry, p.product.platforms, p.product.summary, ...p.product.features,
+    ...p.stack, ...p.contributions, ...p.challenges.flatMap((c) => [c.title, c.detail]),
   ]),
   ...expertise.flatMap((g) => [g.summary, ...g.items]),
   ...labItems.flatMap((i) => [i.title, i.summary, i.url]),
@@ -48,6 +50,7 @@ const ALLOWED = new Set([
   "Combine",
   "MVVM",
   "TestFlight", // generic CI/CD diagram in the Lab
+  "Travel", // category / domain UI label
 ]);
 
 const forbidden = [

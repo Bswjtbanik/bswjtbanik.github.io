@@ -29,12 +29,44 @@ describe("public boundary — production", () => {
 });
 
 describe("public boundary — preview", () => {
-  it("exposes all seven projects with notes for review", async () => {
+  it("exposes all eight projects, in the owner's order, with notes for review", async () => {
     const pub = await load("preview");
     const projects = pub.publicProjects();
-    expect(projects).toHaveLength(7);
+    expect(projects.map((p) => p.slug)).toEqual([
+      "gozayaan", "hometown", "hometown-loan", "myprime", "shimanto-bank", "nrbc-planet", "shahjalal-touchpay", "national-bank",
+    ]);
     expect(projects[0].name.note).toBeUndefined(); // GoZayaan name has no note
     expect(projects.some((p) => p.contributions.some((c) => c.note))).toBe(true);
+  });
+
+  it("groups projects into the three site categories", async () => {
+    const pub = await load("preview");
+    const by = (c: string) => pub.publicProjects().filter((p) => p.category === c).map((p) => p.slug);
+    expect(by("travel-tech")).toEqual(["gozayaan"]);
+    expect(by("fintech")).toEqual(["hometown", "hometown-loan"]);
+    expect(by("digital-banking")).toHaveLength(5);
+  });
+
+  it("keeps scope, stack, employment and permissions gated rather than inferred from public listings", async () => {
+    const { projects } = await import("./projects");
+    for (const p of projects) {
+      expect(p.permissions.branding.status, p.slug).toBe("missing");
+      expect(p.permissions.screenshots.status, p.slug).toBe("missing");
+      expect(p.visuals, p.slug).toBe("illustrative");
+      expect(p.architecture.status, p.slug).toBe("missing");
+      expect(p.role.status, p.slug).toBe("missing");
+      for (const c of [...p.stack, ...p.contributions]) expect(c.status, p.slug).not.toBe("verified");
+      for (const f of [p.product.summary, ...p.product.features]) expect(f.note, p.slug).toMatch(/App Store listing/);
+    }
+    const shimanto = projects.find((p) => p.slug === "shimanto-bank")!;
+    expect(shimanto.employer.status).toBe("missing");
+    expect(shimanto.contributions.every((c) => c.status === "missing")).toBe(true);
+  });
+
+  it("publishes the owner-supplied MyPrime App Store link verbatim", async () => {
+    const { projects } = await import("./projects");
+    const mp = projects.find((p) => p.slug === "myprime")!;
+    expect(mp.appStore).toMatchObject({ value: "https://apps.apple.com/us/app/myprime/id1351821868", status: "verified" });
   });
 
   it("never invents a GoZayaan joining date", async () => {

@@ -24,7 +24,7 @@ export const copy = z
     heroSummary: d(
       "I design and build iOS apps for travel, remittance and banking — products where trust, security and craft matter as much as features.",
     ),
-    workIntro: d("Seven products across travel and finance, used by people moving money and moving countries."),
+    workIntro: d("Eight products across travel technology, fintech and digital banking, used by people moving money and moving countries."),
     expertiseIntro: d("The toolkit behind the work — deep in native iOS, careful with security, pragmatic about delivery."),
     engineeringIntro: d(
       "Original, interactive walkthroughs of the patterns I reach for. Step through them, then open the Lab for the source.",

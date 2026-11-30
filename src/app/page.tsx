@@ -40,7 +40,7 @@ export default function Home() {
       {projects.length ? (
         <section id="work" aria-labelledby="work-title" className="scroll-mt-16 pt-24 sm:pt-32">
           <Container>
-            <SectionHeading id="work-title" eyebrow="Featured iOS projects" title="Selected work." muted="Travel and finance." intro={copy.workIntro} />
+            <SectionHeading id="work-title" eyebrow="Featured iOS projects" title="Selected work." muted="Travel, fintech and banking." intro={copy.workIntro} />
           </Container>
           <Showcase projects={projects} />
         </section>
@@ -172,9 +172,9 @@ function LabPreview() {
   return (
     <Link
       href="/lab/"
-      aria-label="Open the Lab"
       className="group block overflow-hidden rounded-2xl border border-line-strong bg-surface-1 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.7)] transition-transform duration-500 hover:-translate-y-1 lg:col-span-7"
     >
+      <span className="sr-only">Open the Lab</span>
       <div className="flex h-10 items-center gap-1.5 border-b border-line bg-surface-2 px-4" aria-hidden>
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />

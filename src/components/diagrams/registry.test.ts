@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tokenize } from "@/components/code/swift";
+import { referenceArchitectures } from "./reference-architectures";
 import { topics } from "./registry";
 
 describe("engineering topics", () => {
@@ -20,5 +21,16 @@ describe("engineering topics", () => {
 
   it("source samples tokenize losslessly", () => {
     for (const t of topics) expect(tokenize(t.code, t.language).map((x) => x.text).join("")).toBe(t.code);
+  });
+});
+
+describe("case-study reference architectures", () => {
+  it("cover every domain with valid, in-canvas flows", () => {
+    expect(Object.keys(referenceArchitectures).sort()).toEqual(["banking", "lending", "payments", "remittance", "travel"]);
+    for (const [domain, { spec }] of Object.entries(referenceArchitectures)) {
+      const ids = new Set(spec.nodes.map((n) => n.id));
+      for (const s of spec.steps) expect(ids.has(s.from) && ids.has(s.to), `${domain}: ${s.from}→${s.to}`).toBe(true);
+      for (const n of spec.nodes) expect(n.x >= 5 && n.x <= 95 && n.y >= 5 && n.y <= 95).toBe(true);
+    }
   });
 });
