@@ -1,12 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { useState } from "react";
 import { C } from "@/components/content/claim";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { IPhone } from "./iphone";
-import { Lightbox } from "./lightbox";
+import dynamic from "next/dynamic";
+
+/** The full-screen viewer's code loads the first time it is opened. */
+const Lightbox = dynamic(() => import("./lightbox").then((m) => m.Lightbox), { ssr: false });
 import type { Shot } from "./media";
 import { ShotImage } from "./shot-image";
 
@@ -21,6 +24,7 @@ export function ScreenshotGallery({ shots, name, accent }: { shots: Shot[]; name
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   const [full, setFull] = useState(false);
+  const [used, setUsed] = useState(false); // viewer stays mounted after first open so focus returns on close
   const n = shots.length;
   const go = (k: number) => setI(((k % n) + n) % n);
   const shot = shots[i];
@@ -43,7 +47,7 @@ export function ScreenshotGallery({ shots, name, accent }: { shots: Shot[]; name
       >
         <IPhone width="min(300px, 70vw)" interactive glow={accent} screenAspect={aspect} label={shot.alt}>
           <AnimatePresence initial={false} mode="popLayout">
-            <motion.div
+            <m.div
               key={i}
               className="absolute inset-0"
               initial={reduce ? { opacity: 0 } : { opacity: 0, x: 36 }}
@@ -59,7 +63,7 @@ export function ScreenshotGallery({ shots, name, accent }: { shots: Shot[]; name
               }}
             >
               <ShotImage shot={shot} />
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </IPhone>
       </div>
@@ -100,13 +104,16 @@ export function ScreenshotGallery({ shots, name, accent }: { shots: Shot[]; name
               </button>
             </>
           ) : null}
-          <button type="button" onClick={() => setFull(true)} className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface-2">
+          <button type="button" onClick={() => {
+              setUsed(true);
+              setFull(true);
+            }} className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium hover:bg-surface-2">
             <Expand size={14} aria-hidden /> View full screen
           </button>
         </div>
       </div>
 
-      <Lightbox shots={shots} index={i} open={full} name={name} onIndex={setI} onClose={() => setFull(false)} />
+      {used ? <Lightbox shots={shots} index={i} open={full} name={name} onIndex={setI} onClose={() => setFull(false)} /> : null}
     </div>
   );
 }

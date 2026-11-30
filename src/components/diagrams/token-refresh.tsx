@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Play, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -210,7 +210,7 @@ function Wire({
       style={{ background: active ? color : "var(--line-strong)" }}
     >
       {active && !reduce ? (
-        <motion.span
+        <m.span
           className="absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full"
           style={{ background: color }}
           initial={{ left: "0%" }}

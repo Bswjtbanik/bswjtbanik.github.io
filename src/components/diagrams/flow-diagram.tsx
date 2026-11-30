@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Pause, Play, StepForward } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -76,7 +76,7 @@ export function FlowDiagram({
             );
           })}
         </svg>
-        <motion.span
+        <m.span
           key={step}
           aria-hidden
           className="absolute z-10 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"

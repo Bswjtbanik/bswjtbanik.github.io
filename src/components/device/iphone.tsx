@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { m, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useRef, type ReactNode } from "react";
 
@@ -79,7 +79,7 @@ export function IPhone({
           }}
         />
       ) : null}
-      <motion.figure
+      <m.figure
         role="img"
         aria-label={label}
         className="relative h-full w-full [transform-style:preserve-3d]"
@@ -121,14 +121,14 @@ export function IPhone({
             />
           ) : null}
           {tilt ? (
-            <motion.div
+            <m.div
               aria-hidden
               className="pointer-events-none absolute inset-0 z-30 mix-blend-soft-light"
               style={{ background: sheen }}
             />
           ) : null}
         </div>
-      </motion.figure>
+      </m.figure>
     </div>
   );
 }

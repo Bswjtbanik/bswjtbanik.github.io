@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useState } from "react";
 import { DeviceScreen, hasShots, screenCount, screenLabel, type DeviceProject } from "./screens";
@@ -44,7 +44,7 @@ export function SwipeableScreens({
       }}
     >
       <AnimatePresence initial={false} mode="popLayout">
-        <motion.div
+        <m.div
           key={`${project.slug}-${index}`}
           className="absolute inset-0"
           initial={reduce ? { opacity: 0 } : { opacity: 0, x: 40 }}
@@ -65,7 +65,7 @@ export function SwipeableScreens({
           aria-label={`${screenLabel(project, index)} (${index + 1} of ${count})`}
         >
           <DeviceScreen project={project} index={index} appearance={appearance} eager={index === 0} />
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

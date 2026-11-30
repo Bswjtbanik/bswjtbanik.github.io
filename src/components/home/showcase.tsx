@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { C } from "@/components/content/claim";
@@ -57,7 +57,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
         <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 content-center items-center gap-5 px-5 pt-20 pb-3 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-24">
           <div className="lg:col-span-5" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
-              <motion.article
+              <m.article
                 key={p.slug}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -98,7 +98,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
                   Read the case study
                   <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
-              </motion.article>
+              </m.article>
             </AnimatePresence>
           </div>
 
@@ -146,7 +146,7 @@ export function Showcase({ projects }: { projects: PublicProject[] }) {
             {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
           <div className="h-px flex-1 bg-line">
-            <motion.div className="h-px origin-left" style={{ scaleX: scrollYProgress, background: p.accent }} />
+            <m.div className="h-px origin-left" style={{ scaleX: scrollYProgress, background: p.accent }} />
           </div>
         </div>
       </div>

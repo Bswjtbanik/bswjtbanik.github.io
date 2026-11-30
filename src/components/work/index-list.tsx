@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import { AnimatePresence, m, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { C } from "@/components/content/claim";
@@ -67,7 +67,7 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
       <ol className="border-t border-fg/70">
         <AnimatePresence initial={false} mode="popLayout">
         {shown.map(({ p, i }) => (
-          <motion.li
+          <m.li
             key={p.slug}
             layout={!reduce}
             initial={{ opacity: 0 }}
@@ -103,13 +103,13 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
               </span>
               <ArrowUpRight size={20} aria-hidden className="text-fg-subtle transition-colors group-hover:text-fg" />
             </Link>
-          </motion.li>
+          </m.li>
         ))}
         </AnimatePresence>
       </ol>
       <AnimatePresence>
         {hover !== null && !reduce ? (
-          <motion.div
+          <m.div
             aria-hidden
             className="pointer-events-none fixed top-0 left-0 z-30 hidden lg:block"
             style={{ x: sx, y: sy }}
@@ -123,7 +123,7 @@ export function IndexList({ projects }: { projects: PublicProject[] }) {
                 <DeviceScreen project={toDevice(projects[hover])} />
               </IPhone>
             </div>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </div>

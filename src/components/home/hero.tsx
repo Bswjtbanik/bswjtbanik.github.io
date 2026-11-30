@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { useRef } from "react";
 import { SwiftCode } from "@/components/code/swift-code";
@@ -52,7 +52,7 @@ export function Hero({
         style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent)" }}
       />
       <div className="mx-auto grid min-h-[100svh] max-w-[1400px] grid-cols-1 content-center gap-x-8 gap-y-8 px-5 pt-24 pb-16 sm:px-8 sm:pt-28 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-y-0 lg:pt-24 lg:pb-14">
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7 lg:self-end">
+        <m.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7 lg:self-end">
           <p className="type-eyebrow anim-rise flex flex-wrap items-center gap-x-3 gap-y-1">
             {profile.title ? (
               <span className="inline-flex items-center gap-2">
@@ -80,9 +80,9 @@ export function Hero({
               <span className="anim-rise block">Portfolio</span>
             )}
           </h1>
-        </motion.div>
+        </m.div>
 
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="order-3 lg:order-none lg:col-span-7 lg:row-start-2">
+        <m.div style={{ y: textY, opacity: textOpacity }} className="order-3 lg:order-none lg:col-span-7 lg:row-start-2">
           {copy.heroSummary ? (
             <p className="anim-rise max-w-xl text-lg text-fg-muted [--d:0.32s] sm:text-xl lg:mt-7">
               {profile.name ? (
@@ -133,17 +133,17 @@ export function Hero({
               )}
             </dl>
           ) : null}
-        </motion.div>
+        </m.div>
 
         {front ? (
-          <motion.div
+          <m.div
             style={{ scale: stageScale, y: stageY }}
             // Over a real screenshot, decorations tuck behind the device so the app's UI stays fully visible.
             data-real={hasShots(front) || undefined}
             className="relative order-2 mx-auto h-[400px] w-full max-w-[400px] sm:h-[600px] sm:max-w-[600px] lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:mr-0 lg:h-[660px] lg:max-w-none lg:self-center"
           >
             {back ? (
-              <motion.div
+              <m.div
                 style={{ x: backX }}
                 className="anim-device absolute top-[3%] right-[4%] z-0 [--d:0.35s] sm:right-[8%] lg:right-[3%]"
               >
@@ -152,14 +152,14 @@ export function Hero({
                     <DeviceScreen project={back} appearance="light" />
                   </IPhone>
                 </div>
-              </motion.div>
+              </m.div>
             ) : null}
             <div className="anim-device absolute bottom-[1%] left-[6%] z-10 [--d:0.2s] sm:left-[12%] lg:left-[8%]">
-              <motion.div animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}>
+              <m.div animate={reduce ? undefined : { y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}>
                 <IPhone width="clamp(170px, 46vw, 290px)" interactive glow={front.accent} screenAspect={deviceAspect(front)} label={`${front.name} — ${hasShots(front) ? "screenshots" : "illustrative wireframe"}, swipeable`}>
                   <SwipeableScreens project={front} />
                 </IPhone>
-              </motion.div>
+              </m.div>
             </div>
             <div className={`anim-rise absolute top-[12%] hidden items-center ${overlayZ} ${front && hasShots(front) ? "-left-[26%]" : "-left-[14%]"} gap-2 rounded-full border border-line-strong bg-bg/80 px-3 py-1.5 font-mono text-[11px] text-fg-muted backdrop-blur-md [--d:0.9s] lg:flex`}>
               <Check size={12} className="text-success" aria-hidden /> Build Succeeded
@@ -173,7 +173,7 @@ export function Hero({
               </div>
               <SwiftCode code={heroSnippet} typing speed={24} startDelay={1200} className="text-[11px]" />
             </div>
-          </motion.div>
+          </m.div>
         ) : null}
       </div>
       <a

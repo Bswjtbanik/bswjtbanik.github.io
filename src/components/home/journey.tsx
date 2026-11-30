@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll } from "motion/react";
+import { m, useScroll } from "motion/react";
 import { GraduationCap } from "lucide-react";
 import { useRef } from "react";
 import { C } from "@/components/content/claim";
@@ -25,7 +25,7 @@ export function Journey({
   return (
     <ol ref={ref} className="relative mt-16 grid gap-20 pl-9 sm:pl-14">
       <div className="absolute top-2 bottom-2 left-[7px] w-px bg-line sm:left-[11px]" aria-hidden>
-        <motion.div className="h-full w-px origin-top bg-accent" style={{ scaleY: scrollYProgress }} />
+        <m.div className="h-full w-px origin-top bg-accent" style={{ scaleY: scrollYProgress }} />
       </div>
 
       {roles.map((r) => (

@@ -9,8 +9,7 @@ import { FlowDiagram } from "@/components/diagrams/flow-diagram";
 import { referenceArchitectures } from "@/components/diagrams/reference-architectures";
 import { AppIcon } from "@/components/device/app-icon";
 import { srcSet } from "@/components/device/media";
-import { ScreenshotGallery } from "@/components/device/screenshot-gallery";
-import { StoreGallery } from "@/components/device/store-gallery";
+import { LazyScreenshotGallery, LazyStoreGallery } from "@/components/device/lazy-galleries";
 import { PhoneSpread } from "@/components/work/phone-spread";
 import { publicProject, publicProjects, type Pub } from "@/content/public";
 import { toDevice } from "@/lib/device";
@@ -164,7 +163,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 Screens
               </h2>
               <div className="mt-10 rounded-[2rem] border border-line p-6 sm:p-10" style={{ background: `color-mix(in srgb, ${p.accent} 6%, var(--surface-1))` }}>
-                <ScreenshotGallery shots={shots} name={p.name.text} accent={p.accent} />
+                <LazyScreenshotGallery shots={shots} name={p.name.text} accent={p.accent} />
               </div>
               {p.assets.source ? (
                 <p className="mt-4 font-mono text-[11px] text-fg-subtle">
@@ -188,7 +187,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 ) : null}
               </div>
               <div className="mt-8 min-w-0">
-                <StoreGallery shots={storeShots} name={p.name.text} />
+                <LazyStoreGallery shots={storeShots} name={p.name.text} />
               </div>
               <p className="mt-3 font-mono text-[11px] text-fg-subtle">
                 {p.product.publisher ? (

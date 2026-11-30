@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ChevronDown, ChevronRight, Circle, FileCode2, FileText, Folder, Hammer, Play, Smartphone, Square, TerminalSquare } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SwiftCode } from "@/components/code/swift-code";
@@ -226,7 +226,7 @@ export function Workspace({ items }: { items: PublicLabItem[] }) {
           </div>
           <div className="min-h-0 flex-1 overflow-auto p-4 sm:p-6" tabIndex={-1}>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={selected.id}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -253,7 +253,7 @@ export function Workspace({ items }: { items: PublicLabItem[] }) {
                     </p>
                   </article>
                 )}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>

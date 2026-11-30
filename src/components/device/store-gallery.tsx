@@ -2,7 +2,10 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState } from "react";
-import { Lightbox } from "./lightbox";
+import dynamic from "next/dynamic";
+
+/** The full-screen viewer's code loads the first time it is opened. */
+const Lightbox = dynamic(() => import("./lightbox").then((m) => m.Lightbox), { ssr: false });
 import { srcSet, type Shot } from "./media";
 
 /**
@@ -14,6 +17,7 @@ import { srcSet, type Shot } from "./media";
 export function StoreGallery({ shots, name }: { shots: Shot[]; name: string }) {
   const rail = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
+  const [used, setUsed] = useState(false);
   const [i, setI] = useState(0);
   const scroll = (dir: number) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
 
@@ -26,6 +30,7 @@ export function StoreGallery({ shots, name }: { shots: Shot[]; name: string }) {
               type="button"
               onClick={() => {
                 setI(k);
+                setUsed(true);
                 setOpen(true);
               }}
               className="group relative block overflow-hidden rounded-[1.4rem] border border-line bg-surface-2 transition-transform duration-300 hover:-translate-y-1"
@@ -55,7 +60,7 @@ export function StoreGallery({ shots, name }: { shots: Shot[]; name: string }) {
           </button>
         </div>
       ) : null}
-      <Lightbox shots={shots} index={i} open={open} name={name} onIndex={setI} onClose={() => setOpen(false)} />
+      {used ? <Lightbox shots={shots} index={i} open={open} name={name} onIndex={setI} onClose={() => setOpen(false)} /> : null}
     </div>
   );
 }

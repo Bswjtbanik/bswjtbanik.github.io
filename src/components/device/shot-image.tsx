@@ -29,7 +29,7 @@ export function ShotImage({
           height={shot.height}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
-          decoding={eager ? "auto" : "async"}
+          decoding="async"
           draggable={false}
           className="block h-full w-full object-contain select-none"
         />

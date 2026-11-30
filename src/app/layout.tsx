@@ -16,10 +16,13 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+// Mono and serif are accents (code, numbers, pull quotes) and never the LCP: no preload, so they
+// don't compete with the hero for bandwidth on slow connections.
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 const instrument = Instrument_Serif({
   subsets: ["latin"],
@@ -27,6 +30,7 @@ const instrument = Instrument_Serif({
   style: ["normal", "italic"],
   variable: "--font-instrument",
   display: "swap",
+  preload: false,
 });
 
 // Metadata goes through the same verification gate as page content.
